@@ -7,7 +7,8 @@
  * Each app is its own dynamic-import chunk. The desktop shell only ships the
  * registry + window manager on first load; opening an app fetches its chunk
  * on demand and shows `<WindowSkeleton>` until ready. This keeps First Load
- * JS small (the build budget is ≤ 120 KB gzip).
+ * JS small. The actual ceiling is stated once, in the Build invariants section
+ * of `CLAUDE.md`; do not restate a number here.
  *
  * Adding a new app
  * ----------------

@@ -10,7 +10,7 @@ import {
 } from "@/lib/registry";
 import { WindowSkeleton } from "./WindowSkeleton";
 import { cn } from "@/lib/utils";
-import { AUTHOR_SHORT } from "@/lib/site-config";
+import { AUTHOR_SHORT, COPYRIGHT_YEAR } from "@/lib/site-config";
 
 /**
  * `<MobileLayout>`, fallback shell for narrow viewports (< 768px).
@@ -106,7 +106,7 @@ export function MobileLayout({ autoOpen }: { autoOpen?: AutoOpenTarget }) {
       </main>
 
       <footer className="border-t border-[var(--color-border)] px-4 py-3 text-center text-[11px] text-[var(--color-fg-muted)]">
-        © {new Date().getFullYear()} {AUTHOR_SHORT}. All rights reserved.
+        © {COPYRIGHT_YEAR} {AUTHOR_SHORT}. All rights reserved.
       </footer>
     </div>
   );

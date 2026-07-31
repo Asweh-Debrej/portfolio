@@ -30,6 +30,17 @@ export const SITE_DESCRIPTION =
 export const AUTHOR_NAME = "Muhamad Farhan Syakir, S.T.";
 export const AUTHOR_SHORT = "Aan";
 
+/**
+ * Copyright year shown in the mobile footer. Deliberately a constant, not
+ * `new Date().getFullYear()`: under `output: "export"` the year would be baked
+ * into the HTML at build time and recomputed on the client, so the two would
+ * disagree after any New Year and React would flag a hydration mismatch.
+ * `Taskbar`'s clock solves the same problem with a null placeholder, but a
+ * copyright line has to be in the crawled HTML. Bump this by hand each January;
+ * it must match the license header in `README.md`.
+ */
+export const COPYRIGHT_YEAR = 2026;
+
 export const GITHUB_URL = "https://github.com/Asweh-Debrej";
 export const LINKEDIN_URL = "https://linkedin.com/in/muhamadfarhansyakir";
 export const EMAIL = "aswehdebrej@gmail.com";

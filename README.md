@@ -1,7 +1,7 @@
 # portfolio
 
 [![GitHub](https://img.shields.io/badge/GitHub-Asweh--Debrej-181717?logo=github&logoColor=white)](https://github.com/Asweh-Debrej)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-muhamadfarhansyakir-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/muhamadfarhansyakir)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-muhamadfarhansyakir-0A66C2?logo=linkedin&logoColor=white)](https://linkedin.com/in/muhamadfarhansyakir)
 [![Email](https://img.shields.io/badge/Email-aswehdebrej%40gmail.com-EA4335?logo=gmail&logoColor=white)](mailto:aswehdebrej@gmail.com)
 [![Website](https://img.shields.io/badge/Website-asweh.com-000000?logo=vercel&logoColor=white)](https://asweh.com)
 
@@ -34,7 +34,7 @@ npm run build          # produces ./out (static export)
 |---|---|
 | Email | [aswehdebrej@gmail.com](mailto:aswehdebrej@gmail.com) |
 | GitHub | [github.com/Asweh-Debrej](https://github.com/Asweh-Debrej) |
-| LinkedIn | [linkedin.com/in/muhamadfarhansyakir](https://www.linkedin.com/in/muhamadfarhansyakir) |
+| LinkedIn | [linkedin.com/in/muhamadfarhansyakir](https://linkedin.com/in/muhamadfarhansyakir) |
 | Website | [asweh.com](https://asweh.com) |
 
 ## License
