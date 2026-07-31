@@ -16,24 +16,25 @@ links:
 
 ## Problem
 
-The IF4031 cryptography course covers a lot of theory, but theory without
+The II4031 cryptography course covers a lot of theory, but theory without
 hands-on implementation tends to slide off. We wanted a single web playground
 where students could *use* the ciphers they had just learned, and where the
-implementations were written from scratch rather than imported from a library.
+classical ciphers were written from scratch rather than imported from a library.
 
 ## What I built
 
-Led a team of 3 (myself, Ehan, Vester). My contributions:
+Led a team of 3 (myself, Ehan, Vester), and wrote 69% of the commits.
 
 - From-scratch implementations of **Vigenère**, **Vigenère extended**,
   **Playfair**, **Affine**, **Autokey**, and a **Product cipher**.
+- **RC4**, **RSA**, **AES**, and **SHA-3** implemented or integrated on top of
+  those, the last two via `aes-js` and `js-sha3` rather than hand-rolled
+  primitives.
 - Polished UI/UX for every cipher with consistent inputs, mode toggles, and
   copy-friendly output.
 - End-to-end **academic transcript workflow**:
   create → hash → sign → encrypt → submit → decrypt → validate → PDF download.
 - Vercel deployment + Mongo persistence for the transcript workflow.
-
-Teammates handled SHA-3, RSA, and a modified RC4.
 
 ## Outcomes
 

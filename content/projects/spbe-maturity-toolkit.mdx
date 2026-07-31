@@ -1,0 +1,68 @@
+---
+title: "SPBE Maturity Toolkit"
+slug: "spbe-maturity-toolkit"
+year: 2026
+role: "Solo Developer & Researcher"
+stack: ["Next.js 15", "React 19", "TypeScript", "Turborepo", "pnpm", "shadcn/ui", "Tailwind", "Prisma 5", "PostgreSQL 16", "MinIO", "NextAuth v5", "Vitest", "Playwright", "Docker", "Dokploy"]
+summary: "Web platform for assessing software process maturity in Indonesian government agencies, with a computed rating engine and multi-assessor reconciliation."
+tags: ["government", "assessment", "full-stack", "research"]
+featured: true
+links:
+  - { label: "Live", href: "https://spbe.asweh.com" }
+---
+
+# SPBE Maturity Toolkit
+
+## Problem
+
+Indonesian government agencies are assessed on SPBE maturity, but the
+assessment itself is usually done in a spreadsheet. Spreadsheets let an
+assessor type a rating directly, offer no way to attach evidence to the claim,
+and give no signal when two assessors disagree. The result is a number nobody
+can audit and nobody can reproduce.
+
+This is the applied half of my master's thesis: the framework needed a tool
+before anyone could actually run it in the field.
+
+## What I built
+
+A web platform where an assessment is a workflow, not a document.
+
+- **Three roles with hard separation of duties.** The researcher creates
+  assessments and assigns them but cannot fill in a checklist; the assessor
+  fills in the checklist with evidence and submits; the reviewer consolidates
+  and finalizes but never fills anything in. Nobody can rate their own work.
+- **A lifecycle**, `DRAFT` to `IN_REVIEW` to `FINALIZED` to `ARCHIVED`, so a
+  finalized rating is frozen and traceable rather than editable in place.
+- **Computed ratings only.** N/P/L/F is always the output of the assessment
+  engine. There is no field anywhere in the product that lets a human type a
+  rating in.
+- **Multi-assessor reconciliation** under a single `KAPPA_REVIEW` policy, with
+  Cohen and Gwet agreement statistics surfacing exactly where two assessors
+  diverged, plus a robustness module and Monte Carlo uncertainty so a result
+  reports its own confidence.
+
+## Outcomes
+
+- Live at [spbe.asweh.com](https://spbe.asweh.com), self-hosted on
+  Dokploy, seeded with three demo agencies at different maturity levels so the
+  full researcher to assessor to reviewer flow can be walked end to end.
+- Serves as the instrument for the thesis validation study, replacing the
+  conceptual spreadsheet that preceded it.
+
+## Tech highlights
+
+- **The engine is a pure package.** `@spbe-mt/engine` is TypeScript with zero
+  side effects, a faithful port of the Python calculator that defines the
+  scoring rules in the research repo. Keeping it dependency-free is what makes
+  the scoring testable in isolation and impossible to bypass from the UI.
+- **A parity gate in CI.** Every build runs both sides: the Python self-test
+  (15 capability, 11 staging, 3 integration cases) and the TypeScript suite
+  against committed JSON fixtures. Any domain-logic change that lands on one
+  side without the other fails the build. This is the guard that stops the
+  shipped tool from quietly drifting away from the thesis it implements.
+- **Server actions instead of a separate API.** One deployable, no duplicated
+  validation layer, and authorization enforced centrally through a single
+  capability check rather than scattered across route handlers.
+- **Unauthorized access redirects rather than dead-ends**, so a role that
+  wanders into the wrong page lands back on its dashboard with an explanation.

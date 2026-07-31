@@ -3,33 +3,50 @@
     "category": "Languages",
     "items": [
       { "name": "JavaScript", "level": 5 },
-      { "name": "TypeScript", "level": 4 },
+      { "name": "TypeScript", "level": 5 },
       { "name": "Python", "level": 4 },
       { "name": "SQL", "level": 4 },
       { "name": "HTML/CSS", "level": 4 },
-      { "name": "C#", "level": 2 }
+      { "name": "C#", "level": 3 },
+      { "name": "Rust", "level": 2 }
     ]
   },
   {
     "category": "Frontend",
     "items": [
-      { "name": "Next.js", "level": 4 },
+      { "name": "Next.js", "level": 5 },
       { "name": "React", "level": 4 },
       { "name": "Tailwind CSS", "level": 4 },
+      { "name": "shadcn/ui", "level": 4 },
+      { "name": "Radix", "level": 4 },
       { "name": "HeroUI", "level": 4 },
-      { "name": "shadcn/ui", "level": 3 },
-      { "name": "Framer Motion", "level": 2 }
+      { "name": "Zustand", "level": 4 },
+      { "name": "Motion", "level": 3 }
     ]
   },
   {
     "category": "Backend",
     "items": [
       { "name": "Express", "level": 4 },
-      { "name": "Hono", "level": 3 },
-      { "name": "MongoDB", "level": 4 },
+      { "name": "Prisma", "level": 4 },
       { "name": "PostgreSQL", "level": 4 },
+      { "name": "MongoDB", "level": 4 },
+      { "name": "Zod", "level": 4 },
       { "name": "Redis", "level": 3 },
-      { "name": "Prisma", "level": 4 }
+      { "name": "Hono", "level": 3 },
+      { "name": "Auth.js", "level": 3 },
+      { "name": "FastAPI", "level": 3 }
+    ]
+  },
+  {
+    "category": "Data & ML",
+    "items": [
+      { "name": "pandas", "level": 4 },
+      { "name": "XGBoost", "level": 3 },
+      { "name": "scikit-learn", "level": 3 },
+      { "name": "SHAP", "level": 3 },
+      { "name": "PyTorch", "level": 3 },
+      { "name": "Selenium", "level": 3 }
     ]
   },
   {
@@ -38,14 +55,26 @@
       { "name": "CI/CD", "level": 5 },
       { "name": "Dokploy", "level": 5 },
       { "name": "Docker", "level": 4 },
-      { "name": "DevOps", "level": 4 }
+      { "name": "DevOps", "level": 4 },
+      { "name": "Turborepo", "level": 3 },
+      { "name": "MinIO", "level": 3 }
     ]
   },
   {
-    "category": "Other",
+    "category": "Desktop, Game & XR",
     "items": [
       { "name": "Unity", "level": 3 },
-      { "name": "PyTorch", "level": 3 }
+      { "name": "Tauri", "level": 3 },
+      { "name": "MRTK", "level": 2 },
+      { "name": "Embedded C++", "level": 2 }
+    ]
+  },
+  {
+    "category": "Testing",
+    "items": [
+      { "name": "Vitest", "level": 4 },
+      { "name": "Testing Library", "level": 3 },
+      { "name": "Playwright", "level": 3 }
     ]
   }
 ]

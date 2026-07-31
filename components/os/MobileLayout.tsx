@@ -2,7 +2,12 @@
 
 import { useState, useEffect, type ComponentType } from "react";
 import { ChevronRight } from "lucide-react";
-import { listApps, getAppMeta, type AppMeta } from "@/lib/registry";
+import {
+  listApps,
+  getAppMeta,
+  type AppMeta,
+  type AutoOpenTarget,
+} from "@/lib/registry";
 import { WindowSkeleton } from "./WindowSkeleton";
 import { cn } from "@/lib/utils";
 import { AUTHOR_SHORT } from "@/lib/site-config";
@@ -19,11 +24,20 @@ import { AUTHOR_SHORT } from "@/lib/site-config";
  * ----------
  * - The CSS media query (`md:hidden` / `hidden md:block`) decides which shell
  *   renders, so SSR output is layout-stable and no hydration flash occurs.
+ *
+ * Deep links
+ * ----------
+ * `DesktopRoot` forwards the whole `AutoOpenTarget`, so a route like
+ * `/projects/<slug>/` seeds both `activeId` and `activeParam` below. Seeding
+ * from `useState` initializers is enough only because the site has no
+ * client-side soft navigation: every arrival is a full document load, which
+ * remounts this component. If a `<Link>` between project routes is ever
+ * added, add an effect that re-syncs both values from `autoOpen`.
  */
-export function MobileLayout({ initialAppId }: { initialAppId?: string }) {
+export function MobileLayout({ autoOpen }: { autoOpen?: AutoOpenTarget }) {
   const apps = listApps().filter((a) => !a.hidden);
-  const [activeId, setActiveId] = useState<string | null>(initialAppId ?? null);
-  const [activeParam, setActiveParam] = useState<string | undefined>(undefined);
+  const [activeId, setActiveId] = useState<string | null>(autoOpen?.id ?? null);
+  const [activeParam, setActiveParam] = useState<string | undefined>(autoOpen?.param);
   const [Component, setComponent] = useState<ComponentType<{ param?: string }> | null>(null);
 
   // Lazy-load the active app's component.
@@ -110,7 +124,7 @@ function AppRow({
     <li>
       <button
         type="button"
-        onClick={() => onSelect()}
+        onClick={() => onSelect(app.defaultParam)}
         className={cn(
           "flex w-full items-center gap-3 rounded-lg border border-[var(--color-border)] p-3 text-left",
           "transition-colors hover:bg-[color-mix(in_oklch,var(--color-fg)_5%,transparent)]",

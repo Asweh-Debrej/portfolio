@@ -12,6 +12,15 @@ title: "Resume"
 
 ## Experience
 
+### Lab Assistant & XR Project Contributor at Laboratorium Metaverse STEI ITB · Bandung, Indonesia
+*Part-time · Sep 2025 – present*
+
+- Contribute to STEI ITB's XR projects including **MindVerse XR**; refactored
+  and stabilized the system-wide architecture to support production-ready
+  mixed-reality experiences on HoloLens 2.
+- Demonstrated XR projects to visitors across 5+ campus events, and assisted
+  students with XR hardware operation and lab maintenance.
+
 ### Tech Lead at Inspektorat Daerah Provinsi Jawa Barat (IRBAN IV) · Bandung, Indonesia
 *Contract · Jun 2024 – Sep 2024*
 
@@ -19,45 +28,83 @@ title: "Resume"
   internal web-based audit platform for Inspektorat Daerah Provinsi Jawa Barat
   IRBAN IV, featuring a document viewer, audit workflow, and email notifications.
 - Owned architecture, technology selection, audit workflow data model, and
-  client communication; shipped from kickoff to internal go-live in 3 months.
+  client communication; shipped from kickoff to internal go-live in 3 months,
+  and the system is now in internal production at Pemprov Jabar.
 
 ### Full-stack Developer at Inspektorat Daerah Provinsi Jawa Barat (IRBAN IV) · Bandung, Indonesia
 *Internship · Nov 2023 – Sep 2024*
 
-- Built an internal HR & competency management system (IHCD) for Inspektorat
-  IRBAN IV, including employee data management, training scheduling, and
-  performance reporting features.
-- Delivered solo across the full stack (Next.js + HeroUI + ApexCharts on the
-  frontend; Express + MongoDB on the backend) over 11 months.
+- Built **IHCD**, the unit's human-capital management platform, solo across the
+  full stack (Next.js + HeroUI + ApexCharts on the frontend; Express + MongoDB
+  on the backend): employee data management, training scheduling, competency
+  tracking, certification, and analytics dashboards.
+- Contributed to the design and implementation of the unit's audit and
+  compliance internal tooling on the same stack, adding JWT auth, document
+  signing with node-forge, and structured logging with Winston.
 
 ### Control Engineer (Electrical & Programming) at Unit Robotika ITB (URO), KRAI Team · Bandung, Indonesia
 *Apprenticeship · Aug 2022 – Jun 2024*
 
-- Built the autonomous elephant robot for KRAI 2023: motor control, 3-encoder
-  odometry, and path tracking (Stanley Pursuit + Sliding Mode Control) on
-  STM32 Blue Pill with mbed-OS C++.
-- Reached **national finals** of KRAI 2023 with the team.
-
-### Lab Assistant & XR Contributor at Metaverse ITB · Bandung, Indonesia
-*Sep 2025 – present*
-
-- Contributed to XR project development at Metaverse ITB lab, including
-  refactor work on **MindVerse XR** for HoloLens 2.
-- Demonstrated XR projects at 5+ campus exhibition events, and supported
-  students with hands-on XR device usage in the lab.
+- Built the autonomous elephant robot for KRAI 2023: motor control (PID),
+  3-encoder odometry, path tracking (Stanley Pursuit + Sliding Mode Control),
+  and sensor fusion (TFMini ToF, CMPS12 IMU, PS3 joystick) on STM32 Blue Pill
+  with mbed-OS C++.
+- 2nd most-active contributor on the team's master robot repository
+  (Master_Elephant2), co-developing the slave robot firmware (Slave_Elephant)
+  for coordinated master–slave operation; reached the **national finals** of
+  KRAI 2023 with the team.
 
 ---
 
 ## Education
 
-### Institut Teknologi Bandung at Master of Informatics (S2)
-*Sep 2025 – Aug 2026 (expected)*
+### Master of Informatics (S2) at Institut Teknologi Bandung
+*Sep 2025 – Sep 2026 (expected) · defense Aug 2026*
 
-### Institut Teknologi Bandung at B.Sc. Information System and Technology (S1)
-*Sep 2021 – Aug 2025 · GPA 3.43*
+- Thesis: *A Software Process Maturity Assessment Instrument Integrating SPBE,
+  CMMI 2.0, and ISO/IEC 33020.* Supervised by Dr. Yani Widyani.
+- Delivered as a deployed assessment platform, the
+  [SPBE Maturity Toolkit](https://spbe.asweh.com), gated in CI against the
+  reference calculator that defines the scoring rules.
+
+### B.Sc. Information System and Technology (S1) at Institut Teknologi Bandung
+*Sep 2021 – Aug 2025 · GPA 3.43/4.00*
 
 - Thesis: *Supporting Academic Engagement through a Student-Initiated
   Web-Based Utility.*
+
+---
+
+## Projects
+
+- **[TanoshiGo](https://tanoshigo.com)**, JLPT learning platform combining
+  spaced repetition (modified SM-2) and real-time multiplayer Versus across 7
+  game modes. Flat 19-tier MMR ladder replacing per-mode ELO, with a 7-match
+  calibration phase and a database-versioned 19x5 weight matrix, plus a
+  teacher-student classroom, grammar SRS, and tiered subscriptions with
+  idempotent payment webhooks. Currently in public beta.
+- **[SPBE Maturity Toolkit](https://spbe.asweh.com)**, assessment platform for
+  the master's thesis above: three roles with enforced separation of duties, a
+  DRAFT–IN_REVIEW–FINALIZED–ARCHIVED lifecycle, and multi-assessor
+  reconciliation via Cohen/Gwet kappa with Monte Carlo uncertainty. CI runs the
+  TypeScript engine and the reference Python calculator against shared fixtures.
+- **Asisten Akademik Next-Gen**, collaborative academic management platform for
+  ITB students (scheduling, planning, ICS calendar, task tracking, feedback) as
+  a 5-package monorepo. Ran live for 6 months with 150 active users, with Azure
+  AD SSO via MSAL and a bilingual UI.
+- **Juragan Properti / Multi-Source Housing Market XAI**, property price
+  prediction and exploration platform behind the IJHMA publication below. Led
+  scraping, EDA, facility-based feature engineering, and the Mapbox frontend.
+- **IHCD**, human-capital management platform for an Inspektorat client, solo
+  across the full SDLC (125 commits between January and September 2024).
+- **[Crypto Playground](https://ii-4031-aan-ehan-vester-crypto.vercel.app)**,
+  interactive cryptography education platform. Wrote Vigenère, Vigenère
+  extended, Playfair, Affine, Autokey, and Product ciphers from scratch, and
+  implemented or integrated RC4, RSA, AES, and SHA-3 on top of them, with an
+  end-to-end signed-PDF transcript workflow.
+- **[Pixel Range Measure](https://pixel-range-measure.asweh.com)**, tool for
+  measuring tile distance and attack range on 2D game maps, built on a Konva.js
+  scene graph with sub-pixel calibration.
 
 ---
 
@@ -65,29 +112,33 @@ title: "Resume"
 
 - **Integrating Multi-Source Data and Explainable AI for Housing Market
   Analysis in Indonesia.** *International Journal of Housing Markets and
-  Analysis* (Emerald), Mar 2026.
+  Analysis* (IJHMA), Emerald Publishing, Mar 2026.
   DOI: [10.1108/IJHMA-01-2026-0006](https://doi.org/10.1108/IJHMA-01-2026-0006).
   Authors: Ivan Aldy Ganesen, **Muhamad Farhan Syakir**, Fawwaz Abrial Saffa,
   Ayu Purwarianti, Nugraha Priya Utama.
 
 ---
 
-## Awards & Certifications
+## Awards & Scholarships
 
-- **Ganesha Talent Assistanship (GTA) Scholarship 2025**, Institut Teknologi
+- **Ganesha Talent Assistantship (GTA) Scholarship 2025**, Institut Teknologi
   Bandung, Aug 2025.
 - **34 Mathematics Olympiad awards (2014–2020)**, national, regional, and
   school-level competitions.
-  [Portfolio](https://drive.google.com/file/d/15OSyzEfoumeEOVvfV5zH4Ov3KwE3rl_h/view?usp=sharing).
+  [Credentials](https://drive.google.com/file/d/15OSyzEfoumeEOVvfV5zH4Ov3KwE3rl_h/view?usp=sharing).
 
 ---
 
 ## Skills
 
-**Languages**:  Python, TypeScript, JavaScript, C#, SQL, HTML, CSS
+**Languages**:  TypeScript, JavaScript, Python, Rust, C#, SQL, HTML, CSS
 
-**Technologies**:  Next.js, React, Tailwind, Express, Hono, Prisma, Docker,
-Redis, PostgreSQL, MongoDB, Zod, Auth.js, MSAL
+**Technologies**:  Next.js, React, Tailwind CSS, shadcn/ui, HeroUI, Material-UI,
+Motion, Konva, Recharts, Express, Hono, Prisma, Mongoose, PostgreSQL, MongoDB,
+Redis, BullMQ, MinIO, Tauri, FastAPI, Docker, Zod, Auth.js, MSAL,
+i18n (next-intl), Unity
+
+**Data & ML**:  XGBoost, PyTorch, scikit-learn, SHAP, pandas, Selenium
 
 **Methodologies**:  Agile, Scrum, OOP, Functional Programming, CI/CD, DevOps, TDD
 
@@ -96,4 +147,4 @@ Redis, PostgreSQL, MongoDB, Zod, Auth.js, MSAL
 ## Spoken Languages
 
 Indonesian (Native proficiency) · English (Full professional proficiency) ·
-Japanese (Basic proficiency, JLPT N5)
+Japanese (Basic proficiency; JLPT N5)

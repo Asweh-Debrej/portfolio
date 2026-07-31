@@ -1,0 +1,60 @@
+---
+title: "Aan Converter"
+slug: "aan-converter"
+year: 2026
+role: "Solo Developer"
+stack: ["Tauri 2", "Rust", "React", "TypeScript", "Vite", "Tailwind", "shadcn/ui", "SQLite", "FFmpeg", "Pandoc", "pdfium", "Vitest"]
+summary: "Fully offline desktop file converter for images, video, audio, documents, archives, and fonts, with a Rust core and no uploads."
+tags: ["tool", "desktop", "utility"]
+featured: false
+---
+
+# Aan Converter
+
+## Problem
+
+Converting a file usually means uploading it to a stranger's server. That is a
+poor trade for a CV, a contract, or a RAW photo, and it fails entirely without
+a connection. The offline alternative is a pile of command-line tools with
+flags nobody remembers.
+
+## What I built
+
+A desktop app where you drop a file, pick a preset, and get a result. Nothing
+leaves the device: no telemetry, no uploads, no accounts.
+
+- **Images** convert natively in Rust with no external binary, across 27+ input
+  formats including SVG rasterisation, JPEG XL, camera RAW (CR2, NEF, ARW,
+  DNG), HEIC/HEIF, and PSD, into ten output formats.
+- **Video and audio** go through a bundled FFmpeg sidecar with live progress,
+  ETA, and cancellation.
+- **Documents** go through a bundled Pandoc sidecar covering Markdown, HTML,
+  DOCX, ODT, EPUB, LaTeX, and PDF, with a readable error when a conversion
+  needs a LaTeX install that is not present.
+- **PDF** rendering and assembly via pdfium, **archives** in five formats with
+  zip-slip protection, **fonts** between TTF/OTF and WOFF in pure Rust, and
+  **spreadsheets** across XLSX, XLS, ODS, CSV, and TSV.
+- 35+ built-in presets plus unlimited user-defined ones, a filterable job queue
+  with batch retry, and opt-in completion notifications.
+
+## Outcomes
+
+- Alpha. The conversion paths work and the app is usable daily, but presets and
+  APIs are still moving.
+- Built as a deliberate change of register: after a run of TypeScript web
+  platforms, a Rust desktop binary with a real job queue and real filesystem
+  failure modes.
+
+## Tech highlights
+
+- **Crash safety is a design constraint, not a feature.** Writes are atomic, so
+  a killed process leaves no half-written output; the SQLite-backed job queue
+  is restart-safe and detects orphaned jobs left behind by a hard exit.
+- **Sidecars are bundled, not assumed.** FFmpeg and Pandoc ship with the app
+  rather than relying on whatever is on PATH, which is what makes the offline
+  promise hold on a clean machine.
+- **The dangerous paths are the ones with tests.** Archive extraction validates
+  entry paths against zip-slip before touching disk, and format detection runs
+  on content rather than trusting the file extension.
+- A configurable parallel-job limit, so a batch of RAW conversions does not
+  make the rest of the machine unusable.

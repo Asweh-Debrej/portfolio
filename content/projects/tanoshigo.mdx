@@ -3,9 +3,9 @@ title: "TanoshiGo"
 slug: "tanoshigo"
 year: 2026
 role: "Founder & Solo Developer"
-stack: ["Next.js", "React", "Tailwind v4", "Express 5", "Prisma 6", "PostgreSQL", "Redis", "MinIO", "shadcn/ui", "Radix", "kuromoji", "Docker", "Dokploy"]
-summary: "Full-stack JLPT learning platform with study and play modes, spaced repetition, real-time versus matches, and an ELO ranked ladder."
-tags: ["education", "language-learning", "full-stack", "spaced-repetition"]
+stack: ["Next.js 16", "React 19", "Tailwind v4", "Express 5", "Prisma 6", "PostgreSQL", "Redis 7", "Socket.IO", "Zod 4", "MinIO", "shadcn/ui", "Radix", "kuromoji", "Midtrans", "Docker", "Dokploy"]
+summary: "Full-stack JLPT learning platform with spaced repetition, real-time versus matches on an MMR ladder, a teacher-student classroom, and tiered subscriptions."
+tags: ["education", "language-learning", "full-stack", "spaced-repetition", "real-time"]
 featured: true
 links:
   - { label: "Live", href: "https://tanoshigo.com" }
@@ -17,37 +17,77 @@ links:
 
 JLPT study resources are fragmented: dictionaries here, drill apps there,
 flashcard tools elsewhere. None of them combine high-quality study with the
-social, competitive loop that keeps people coming back day after day.
+social, competitive loop that keeps people coming back day after day. And none
+of them give a teacher any way to see whether their students actually studied.
 
 ## What I built
 
-A single platform with two modes:
+A JLPT platform (N5 to N1) that covers the whole loop, from first kana to a
+ranked ladder, in one product. The domain invariant that shapes everything: the
+unit of study is a **word sense**, not a word, so a polysemous word schedules
+one review rather than five.
 
-- **Study mode**, a ~7.1k-word JMdict-backed dictionary with SM-2 spaced
-  repetition, five quiz types covering N5–N1, and a sibling-sense deduplication
-  fix so words with multiple meanings don't double-count in your queue.
-- **Play mode**, real-time versus matches across seven gamemodes
-  (`SPEED_QUIZ`, `KANA_BLITZ`, `VOCAB_SHOWDOWN`, `READING_SPRINT`,
-  `SENTENCE_BUILDER`, `PARTICLE_WAR`, `WEEKLY_TOURNAMENT`) with an ELO ranked
-  ladder (Bronze → Apex 頂点) and seasonal MMR resets.
+**Study.** A JMdict-backed dictionary where the offline pipeline, not the
+backend, merges identical sub-senses and drops archaic readings. On top of it
+sit SM-2 flashcards, kana SRS, graded reading, translation, kanji and kana
+drawing, and a curriculum of learning tracks split into chapters with timed
+exams.
 
-An admin dashboard (TipTap + Recharts + cmdk) lets me edit content, monitor
-match health, and triage user reports without leaving the browser.
+**Grammar SRS.** A Bunpro-style layer that reuses the shared SRS engine
+verbatim, currently a 60-point bilingual deck (47 N5 plus 13 N4). Cloze items
+answer in two modes: four-option recognition, and free-typed production with
+tolerant Japanese normalization.
+
+**Play.** Seven real-time versus modes, six of them queue-eligible, plus a
+`WEEKLY_TOURNAMENT` with automated orchestration. Separately, Word Practice
+carries **Gokaido Conquest**, a campaign across five Edo-period highways, one
+per JLPT level. A road splits into stations of 40 words grouped into regions of
+eight, and stars come from whole-zone accuracy at 60, 80, and 95 percent so
+quitting early cannot cheese them.
+
+**Juku.** A teacher-student classroom, Sensei and Murid in the UI, with four
+membership roles and thirteen documented domain invariants. Two of them carry
+the design: the app grades and the sensei annotates, so completion is always
+computed from the learner's own progress tables and never fabricated; and
+students own their progress, so leaving a class never rewinds a single card.
+
+**Speaking and video.** Premium pronunciation practice scored server-side with
+per-mora feedback, plus a video lesson phase.
+
+**Everything around it.** A three-tier subscription model, a Help Center with
+guided tours and screenshot-driven manuals, a persona-driven mascot rig with
+TTS, and an admin dashboard for content, moderation, competitive operations,
+and runtime config.
 
 ## Outcomes
 
-- ~3 months of focused development to closed beta (Mar 2026).
-- 15 alpha testers actively playing through Study + Play loops.
-- Live at [tanoshigo.com](https://tanoshigo.com) on Dokploy across GCP +
-  DigitalOcean VPS, with CI/CD on every push.
+- Public beta, live at [tanoshigo.com](https://tanoshigo.com) with the API,
+  admin, and CDN on their own subdomains.
+- Solo build across four workspaces (frontend, backend, admin, shared) plus an
+  offline Python pipeline over JMdict, Tanos JLPT lists, and Tatoeba.
+- Self-hosted on Dokploy across GCP and DigitalOcean, with CI/CD that detects
+  changed services and builds conditionally, plus Docker-based backups.
 
 ## Tech highlights
 
-- **SM-2 sibling-sense dedup** so polysemous words schedule one review, not five.
-- **2-D weighted question pool** (`match_type × tier_level`) keeps every versus
-  match within a player's skill band while still varying question shape.
-- **kuromoji** token-level scoring drives Reading Sprint, partial credit by
-  morpheme rather than whole-string matching.
-- 30-game **calibration phase** before placement, then seasonal ranked tiers
-  named after Japanese folklore.
-- Redis-backed match state + MinIO for user-generated audio.
+- **Flat MMR ladder.** The original per-mode, per-level ELO rating was retired
+  in favour of one `UserMmr` row per user: a single overall rating on a
+  nineteen-tier ladder. It fixed three problems at once, level shopping, sparse
+  per-level queues, and five confusing ratings per mode.
+- **Database-versioned difficulty.** A 19x5 weight matrix maps each tier to a
+  distribution over N5 to N1, and the matchmaker samples question level from
+  that row. It lives in Postgres with exactly one active version, so retuning
+  difficulty is an admin action rather than a redeploy.
+- **Placement without a cliff.** Seven calibration matches, during which
+  placement is capped below the upper tiers and the tier stays hidden, and the
+  top tier is a snapshot recomputed per region every 24 hours so nobody demotes
+  mid-day.
+- **Payments that survive retries.** The verified webhook is the only trusted
+  writer of a user's tier, mounted above the JSON body parser because providers
+  sign raw bytes. Idempotency is durable in Postgres rather than Redis, since
+  providers retry across process restarts.
+- **kuromoji** token-level scoring drives Reading Sprint, awarding partial
+  credit by morpheme instead of whole-string matching.
+- **Computed, never stored.** Conquest zone membership is a deterministic slice
+  of the live word list, so a dictionary re-import self-heals instead of
+  orphaning progress.

@@ -1,0 +1,69 @@
+---
+title: "SPBE Maturity Assessment Framework, S2 Thesis"
+slug: "spbe-maturity-thesis"
+year: 2026
+role: "Researcher (S2 Thesis)"
+stack: ["LaTeX", "Python", "Kitchenham SLR", "CMMI 2.0", "ISO/IEC 33020", "Permenpan RB 59/2020", "Quasi-Experiment", "SUS"]
+summary: "Master's thesis at ITB integrating the Indonesian SPBE regulation with CMMI 2.0 and ISO/IEC 33020 into one auditable process-maturity instrument."
+tags: ["research", "government", "thesis"]
+featured: false
+---
+
+# SPBE Maturity Assessment Framework
+
+## Problem
+
+Indonesia evaluates government agencies on SPBE maturity under Permenpan RB
+59/2020, but the regulation describes what to measure without specifying how to
+measure it repeatably. Two assessors reading the same evidence can land on
+different levels, and nothing in the process makes that disagreement visible.
+Meanwhile the international standards that do specify measurement rigorously,
+CMMI 2.0 and ISO/IEC 33020, are not written against Indonesian regulation.
+
+The thesis asks whether the three can be integrated into a single instrument
+that is both compliant with the regulation and defensible as measurement.
+
+## What I built
+
+A process-maturity assessment framework for the software development domain of
+SPBE, plus the instruments needed to validate it.
+
+- **A three-standard mapping** that keeps ISO/IEC 33020:2019 process attribute
+  structure verbatim, including Process Assurance, rather than paraphrasing it
+  into something conveniently similar.
+- **Deliberately narrowed scope.** Eight SPBE indicators covering application
+  development, with the remaining thirty-nine documented as future work.
+  Narrowing was a methodological decision, not an omission: a framework
+  validated properly on eight indicators is worth more than one asserted across
+  forty-seven.
+- **A separated weighting model.** Analytic Hierarchy Process weights were
+  reclassified as reporting only, driving gap priority and a weighted index,
+  while the SPBE level itself is derived through an independent staging rule.
+  This keeps a subjective weighting exercise from silently moving the
+  regulatory number.
+- **Validation instruments**: a Kitchenham systematic literature review
+  protocol, an expert review rubric, a quasi-experiment protocol, a
+  Bahasa Indonesia System Usability Scale, and explicit evidence requirements.
+- **A reference calculator in Python** that encodes the scoring rules and acts
+  as the specification the deployed tool is tested against.
+
+## Outcomes
+
+- Thesis defense scheduled for August 2026, graduation September 2026, at the
+  Master of Informatics program, Institut Teknologi Bandung.
+- The framework is implemented and deployed as the
+  [SPBE Maturity Toolkit](/projects/spbe-maturity-toolkit/), which is the
+  instrument used for validation rather than a separate side project.
+- Derived artifacts in progress: a journal manuscript and a policy brief aimed
+  at the ministry that owns the regulation.
+
+## Method notes
+
+- **Manuscript revision runs on evidence, not assertion.** Every round produces
+  a machine-generated LaTeX diff against a labelled baseline alongside a written
+  change summary, so an advisor reviews what changed rather than rereading the
+  whole document. The tooling refuses to snapshot a dirty working tree, which
+  forces each round to start from a commit that actually marks a point in time.
+- **The Python calculator and the deployed engine are gated against each other
+  in CI**, so the artifact demonstrated at the defense cannot drift from the
+  rules the thesis describes.

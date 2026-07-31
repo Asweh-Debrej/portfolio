@@ -17,15 +17,19 @@ import {
   WALLPAPERS,
   type DesktopIconPos,
 } from "@/lib/store/settingsStore";
-import { listDesktopShortcuts, getAppMeta } from "@/lib/registry";
+import {
+  listDesktopShortcuts,
+  getAppMeta,
+  type AutoOpenTarget,
+} from "@/lib/registry";
 import { cn } from "@/lib/utils";
 
 /** Stable hash for a grid cell, used as a Set key for occupancy checks. */
 const key = (col: number, row: number) => `${col},${row}`;
 
 interface DesktopRootProps {
-  /** App id to auto-open after hydration. Comes from route component. */
-  autoOpen?: { id: string; param?: string };
+  /** App to auto-open after hydration. Comes from route component. */
+  autoOpen?: AutoOpenTarget;
 }
 
 /**
@@ -285,7 +289,7 @@ export function DesktopRoot({ autoOpen }: DesktopRootProps) {
 
       {/* Mobile shell */}
       <div className="md:hidden">
-        <MobileLayout initialAppId={autoOpen?.id} />
+        <MobileLayout autoOpen={autoOpen} />
       </div>
     </>
   );

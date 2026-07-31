@@ -44,6 +44,18 @@ export interface AppProps {
   param?: string;
 }
 
+/**
+ * Address of an app to auto-open from a route: app id plus its optional param.
+ *
+ * Always pass this as one object. Both shells (`DesktopRoot` and
+ * `MobileLayout`) consume it, and forwarding `id` without `param` silently
+ * renders the wrong project on a deep link.
+ */
+export interface AutoOpenTarget {
+  id: string;
+  param?: string;
+}
+
 export interface AppMeta {
   id: string;
   title: string;

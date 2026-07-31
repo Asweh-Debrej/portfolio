@@ -12,12 +12,21 @@ export const SITE_URL =
 export const SITE_NAME = "Aan Portfolio";
 
 /**
- * ~156 chars, within the 160-char SERP display limit.
+ * 155 chars, within the 160-char SERP display limit. Recount before editing:
+ * anything past 160 is silently truncated in results, and this string is
+ * reused verbatim by layout.tsx and every per-route generateMetadata().
  * Includes name, location, and key domains for keyword relevance.
  */
 export const SITE_DESCRIPTION =
-  "Portfolio of Muhamad Farhan Syakir, software engineer from Bandung, Indonesia. Full-stack web apps, robotics, and XR projects in an interactive desktop UI.";
+  "Portfolio of Muhamad Farhan Syakir, software engineer and researcher in Bandung, Indonesia. Full-stack platforms, applied ML, and XR in a desktop-style UI.";
 
+/**
+ * Stays `S.T.` (the S1 title) until the S2 actually completes: defense is
+ * Aug 2026, graduation Sep 2026. Changing it early would be a false claim on
+ * every page's `authors` metadata and in the Person / SoftwareSourceCode
+ * JSON-LD. Do not make this date-conditional either, the static export must
+ * stay deterministic. See docs/content.md.
+ */
 export const AUTHOR_NAME = "Muhamad Farhan Syakir, S.T.";
 export const AUTHOR_SHORT = "Aan";
 
@@ -26,8 +35,10 @@ export const LINKEDIN_URL = "https://linkedin.com/in/muhamadfarhansyakir";
 export const EMAIL = "aswehdebrej@gmail.com";
 
 /**
- * Base keyword list applied to every page.
- * Per-route generateMetadata() extends this with project-specific tags/stack.
+ * Base keyword list applied to every page. Keep it to site-wide angles.
+ * Per-route generateMetadata() already merges each project's `tags` and
+ * `stack`, so per-project tech (Rust, Tauri, SHAP, ...) is covered there and
+ * does not need repeating here.
  */
 export const DEFAULT_KEYWORDS: string[] = [
   "Muhamad Farhan Syakir",
@@ -45,6 +56,10 @@ export const DEFAULT_KEYWORDS: string[] = [
   "Institut Teknologi Bandung",
   "Bandung",
   "Indonesia",
+  "machine learning",
+  "explainable AI",
+  "education technology",
+  "applied research",
   "robotics",
   "XR",
   "interactive portfolio",
