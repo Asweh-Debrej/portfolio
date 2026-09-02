@@ -7,8 +7,7 @@
       { "name": "Python", "level": 4 },
       { "name": "SQL", "level": 4 },
       { "name": "HTML/CSS", "level": 4 },
-      { "name": "C#", "level": 3 },
-      { "name": "Rust", "level": 2 }
+      { "name": "C#", "level": 3 }
     ]
   },
   {
@@ -75,6 +74,13 @@
       { "name": "Vitest", "level": 4 },
       { "name": "Testing Library", "level": 3 },
       { "name": "Playwright", "level": 3 }
+    ]
+  },
+  {
+    "category": "Agentic & AI-Assisted",
+    "items": [
+      { "name": "Go", "level": 2 },
+      { "name": "Rust", "level": 2 }
     ]
   }
 ]
