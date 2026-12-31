@@ -1,60 +1,110 @@
 ---
 title: "Aan Converter"
+name: "Aan Converter"
 slug: "aan-converter"
 year: 2026
-role: "Solo Developer"
-stack: ["Tauri 2", "Rust", "React", "TypeScript", "Vite", "Tailwind", "shadcn/ui", "SQLite", "FFmpeg", "Pandoc", "pdfium", "Vitest"]
-summary: "Fully offline desktop file converter for images, video, audio, documents, archives, and fonts, with a Rust core and no uploads."
-tags: ["tool", "desktop", "utility"]
-featured: false
+rank: 18
+accent: "#ff8a1f"
+what: "File converter without uploads"
+lead: "A Windows app that converts images, video, audio, documents and more on your own computer. Nothing is uploaded."
+stage: "Alpha, not released"
+status: "Alpha, not released yet."
+role: "Sole developer"
+part: "On my own"
+audience: "Everyone"
+summary: "Offline file converter for Windows with a Rust core: images, video, audio, documents, PDFs, archives, fonts and spreadsheets. Nothing is uploaded."
+stack: ["Rust", "Tauri", "React", "TypeScript", "SQLite", "FFmpeg", "Pandoc", "pdfium"]
+tags: ["desktop", "privacy", "tools"]
+relation: "Also a Windows program"
+related: ["wira-truckscale"]
 ---
 
-# Aan Converter
+import { Formats } from "@/components/instruments/Formats";
 
-## Problem
+<Formats />
 
-Converting a file usually means uploading it to a stranger's server. That is a
-poor trade for a CV, a contract, or a RAW photo, and it fails entirely without
-a connection. The offline alternative is a pile of command-line tools with
-flags nobody remembers.
+<Intro />
 
-## What I built
+## The queue
 
-A desktop app where you drop a file, pick a preset, and get a result. Nothing
-leaves the device: no telemetry, no uploads, no accounts.
+You pick a preset first and then drop the files on the window. Up to 16 of them are converted side by side.
 
-- **Images** convert natively in Rust with no external binary, across 27+ input
-  formats including SVG rasterisation, JPEG XL, camera RAW (CR2, NEF, ARW,
-  DNG), HEIC/HEIF, and PSD, into ten output formats.
-- **Video and audio** go through a bundled FFmpeg sidecar with live progress,
-  ETA, and cancellation.
-- **Documents** go through a bundled Pandoc sidecar covering Markdown, HTML,
-  DOCX, ODT, EPUB, LaTeX, and PDF, with a readable error when a conversion
-  needs a LaTeX install that is not present.
-- **PDF** rendering and assembly via pdfium, **archives** in five formats with
-  zip-slip protection, **fonts** between TTF/OTF and WOFF in pure Rust, and
-  **spreadsheets** across XLSX, XLS, ODS, CSV, and TSV.
-- 35+ built-in presets plus unlimited user-defined ones, a filterable job queue
-  with batch retry, and opt-in completion notifications.
+<div className="jobs">
+<Detail
+  name="converter-running"
+  alt="Three running jobs, a sound file and two videos, with their progress and the time left."
+  whole="converter-queue"
+  wholeAlt="The app with its list of presets on the left. On the right, three jobs are running at 38, 29 and 42 percent."
+>
+  Each job can be stopped. The interface is the real one, the files are made up and their conversion is simulated.
+</Detail>
+<Detail
+  name="converter-finished"
+  alt="A finished job, opened: the sound file, the result in another folder, the preset and three times."
+  whole="converter-details"
+>
+  The first of the three, finished and opened. It keeps its preset, its times and the place of the result.
+</Detail>
+<Detail
+  name="converter-message"
+  alt="A failed job that should have turned a presentation into a PDF."
+  whole="converter-failed"
+  wholeAlt="A failed job. It turned a presentation into a PDF, and the message says that LibreOffice is required and where to get it."
+>
+  Presentations need LibreOffice. Without it the job fails with this message and can be tried again later.
+</Detail>
+</div>
 
-## Outcomes
+## The programs behind it
 
-- Alpha. The conversion paths work and the app is usable daily, but presets and
-  APIs are still moving.
-- Built as a deliberate change of register: after a run of TypeScript web
-  platforms, a Rust desktop binary with a real job queue and real filesystem
-  failure modes.
+Rust code in the app converts most images. FFmpeg does video and audio, Pandoc does documents, and both come with the app. A converted image loses its EXIF data unless a preset of your own keeps it.
 
-## Tech highlights
+## Limits of the alpha version
 
-- **Crash safety is a design constraint, not a feature.** Writes are atomic, so
-  a killed process leaves no half-written output; the SQLite-backed job queue
-  is restart-safe and detects orphaned jobs left behind by a hard exit.
-- **Sidecars are bundled, not assumed.** FFmpeg and Pandoc ship with the app
-  rather than relying on whatever is on PATH, which is what makes the offline
-  promise hold on a clean machine.
-- **The dangerous paths are the ones with tests.** Archive extraction validates
-  entry paths against zip-slip before touching disk, and format detection runs
-  on content rather than trusting the file extension.
-- A configurable parallel-job limit, so a batch of RAW conversions does not
-  make the rest of the machine unusable.
+- Folders that are dropped on it are not opened.
+- Only the first sheet of a workbook is converted.
+- Scanned pages stay pictures, because there is no OCR.
+- After a crash, unfinished jobs are marked as failed, and you start them again yourself.
+
+## My part
+
+I designed and wrote it in May and June 2026, with AI helping on the Rust part.
+
+## All screens
+
+Version 0.1.0 with the same made-up files.
+
+<Screens
+  shots={[
+    {
+      tab: "New files",
+      name: "converter-added",
+      alt: "Five images have just been added with the preset Image to WebP. Two are running, the others are waiting.",
+      text: "Five images, just dropped on the window. Each already has the name of its result.",
+    },
+    {
+      tab: "Queue",
+      name: "converter-queue",
+      alt: "The app with its list of presets on the left. On the right, three jobs are running at 38, 29 and 42 percent.",
+      text: "The presets on the left, three running jobs on the right.",
+    },
+    {
+      tab: "Finished",
+      name: "converter-done",
+      alt: "A list of finished jobs: a workbook, a text file and a sound file, each with its size before and after.",
+      text: "Finished jobs with the size before and after.",
+    },
+    {
+      tab: "Details",
+      name: "converter-details",
+      alt: "A finished job, opened: where the file came from, where the result is, the preset and the times.",
+      text: "One finished job, opened.",
+    },
+    {
+      tab: "Failed",
+      name: "converter-failed",
+      alt: "A failed job. It turned a presentation into a PDF, and the message says that LibreOffice is required and where to get it.",
+      text: "A presentation without LibreOffice, above the jobs that went well.",
+    },
+  ]}
+/>

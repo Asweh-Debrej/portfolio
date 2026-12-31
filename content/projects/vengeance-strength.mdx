@@ -1,0 +1,167 @@
+---
+title: "Vengeance Strength"
+name: "Vengeance Strength"
+slug: "vengeance-strength"
+year: 2026
+rank: 7
+accent: "#16130c"
+what: "A strength coach’s website"
+lead: "The website of a strength coach in Bali: what he offers, what it costs, and a guided way to write to him."
+stage: "Live"
+status: "Live since December 2026."
+role: "Design and development for a client"
+part: "On my own"
+audience: "Companies"
+summary: "Website for strength coach Dimas Hidayat in Bali: online coaching, a 12-week program, sessions in Bali and a guided application that drafts the visitor’s message."
+stack: ["Astro", "TypeScript", "Playwright", "Cloudflare Pages"]
+tags: ["client work", "web", "fitness"]
+relation: "Also for companies"
+related: ["wira-truckscale", "fmb-monitoring"]
+links:
+  - { label: "vengeancestrength.com", href: "https://vengeancestrength.com" }
+---
+
+import { Application } from "@/components/instruments/Application";
+import { Still } from "@/components/instruments/Stills";
+
+<Still
+  name="vengeance-hero"
+  whole="vengeance-home"
+  alt="Home page with a large portrait of the coach and the words: Build strength. Earn confidence. Own your power."
+>
+  The home page in December 2026.
+</Still>
+
+<Intro />
+
+## The brief
+
+Dimas Hidayat kept answering the same questions in his direct messages, often without knowing who was asking or what they wanted to train for. The site should bring him applications he can act on, sell his 12-week program, and answer the repeated questions itself.
+
+It is written for people outside Indonesia, in English and with prices in dollars.
+
+## A form that writes the message
+
+Change an answer, and the message changes with it.
+
+<Application />
+
+The form on the site asks these questions in three short steps. Visitors can still change every word of the message, and they send it from their own mail program.
+
+<Beside
+  figure={
+    <Detail
+      name="vengeance-plan"
+      alt="The Standard: 3 months for 750 dollars, 250 per month, with four things that come on top of the smaller plan."
+      whole="vengeance-plans"
+      wholeAlt="Three coaching plans next to each other: one month for 300 dollars, three months for 750, six months for 1,250."
+    />
+  }
+>
+
+## Prices on the page
+
+All three coaching plans show their price, so nobody has to write just to ask what it costs.
+
+There is no checkout yet. Every order starts as a message to Dimas, and he replies with the payment details.
+
+</Beside>
+
+## The 12-week program
+
+People follow the program on their own. Its page says that it comes without personal support, so that nobody buys it by mistake for coaching. Sessions in Bali have a page of their own too, with other questions in the form.
+
+<Still
+  name="vengeance-cover"
+  whole="vengeance-program"
+  alt="Page of the 12-week powerbuilding program, 30 dollars, with a photo of the coach from behind."
+/>
+
+## My part
+
+I took the site from the brief to the release: structure, drafts, design and code, with AI helping on all of them. Dimas supplied the logo, the photos, the prices and the program, and approved the text.
+
+The first three directions were rejected. They shared one layout and showed almost no people. The one that was built starts from his photos, his words and the way he works through a week.
+
+After visitors said there was too much to choose from, I took buttons out again. There are no figures yet on how many people apply.
+
+## All screens
+
+Pictures of December 2026. The answers in the form are made up.
+
+<Screens
+  shots={[
+    {
+      tab: "Home",
+      name: "vengeance-home",
+      alt: "Home page with a large portrait of the coach and the words: Build strength. Earn confidence. Own your power.",
+      text: "The home page, with one button.",
+    },
+    {
+      tab: "Plans",
+      name: "vengeance-plans",
+      alt: "Three coaching plans next to each other: one month for 300 dollars, three months for 750, six months for 1,250.",
+      text: "Three plans for online coaching.",
+    },
+    {
+      tab: "Goal",
+      name: "vengeance-goal",
+      alt: "First step of the application: powerlifting, squat, intermediate, and a note about losing depth.",
+      text: "First step: the goal, the lift to work on, the level, and what is going wrong.",
+    },
+    {
+      tab: "Days",
+      name: "vengeance-days",
+      alt: "Second step: Monday, Wednesday and Saturday are chosen, at a gym.",
+      text: "Second step: which days, and where.",
+    },
+    {
+      tab: "Plan",
+      name: "vengeance-choice",
+      alt: "Summary of the answers with the three plans and a fourth option: Help me choose.",
+      text: "The answers as a summary, next to the plans. “Help me choose” is an answer too.",
+    },
+    {
+      tab: "Message",
+      name: "vengeance-message",
+      alt: "The finished message with all answers in it, still editable, and a button to open it in an e-mail.",
+      text: "The finished message, which can still be edited.",
+    },
+    {
+      tab: "Program",
+      name: "vengeance-program",
+      alt: "Page of the 12-week powerbuilding program, 30 dollars, with a photo of the coach from behind.",
+      text: "The page of the 12-week program.",
+    },
+    {
+      tab: "Bali",
+      name: "vengeance-bali",
+      alt: "Page for strength coaching in Bali, with a photo of the coach at the gym.",
+      text: "Sessions in person, at a gym in Canggu.",
+    },
+  ]}
+/>
+
+<Screens
+  shape="phone"
+  shots={[
+    {
+      tab: "Home",
+      name: "vengeance-home-phone",
+      alt: "Home page on a phone, with the portrait of the coach.",
+      text: "The home page on a phone.",
+    },
+    {
+      tab: "Goal",
+      name: "vengeance-goal-phone",
+      alt: "First step of the application on a phone.",
+      text: "First step of the application on a phone.",
+    },
+    {
+      tab: "Message",
+      name: "vengeance-message-phone",
+      alt: "The finished message on a phone.",
+      text: "The finished message on a phone.",
+    },
+  ]}
+/>

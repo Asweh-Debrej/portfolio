@@ -1,53 +1,139 @@
 ---
-title: "II4031 Cryptography Playground"
+title: "Cryptography Playground"
+name: "Cryptography"
 slug: "ii4031-crypto"
 year: 2024
-role: "Lead Developer (team of 3)"
-stack: ["Next.js 14", "React 18", "TypeScript", "NextUI", "Tailwind", "jsPDF", "aes-js", "js-sha3", "MongoDB", "Mongoose"]
-summary: "Interactive cryptography platform with cipher implementations from scratch and an end-to-end academic transcript encryption workflow."
-tags: ["cryptography", "education", "full-stack"]
-featured: false
+rank: 17
+accent: "#00a565"
+what: "Ciphers written from scratch"
+lead: "Eight ciphers you can try in the browser, and a student transcript that gets signed, encrypted and checked."
+stage: "Course project, 2024"
+status: "Course project by three students, 2024."
+role: "Main developer, team of three"
+part: "In a team"
+audience: "Learners"
+summary: "Course project at ITB: eight ciphers to try in the browser, most of them written from scratch, and a transcript that is signed and encrypted."
+stack: ["Next.js", "React", "JavaScript", "NextUI", "MongoDB", "jsPDF"]
+tags: ["cryptography", "education"]
+relation: "Also a course project"
+related: ["laksha-horror-game"]
 links:
-  - { label: "Live", href: "https://ii-4031-aan-ehan-vester-crypto.vercel.app" }
-  - { label: "GitHub", href: "https://github.com/Asweh-Debrej/II4031-aan-ehan-vester-crypto" }
+  - { label: "Open it", href: "https://ii-4031-aan-ehan-vester-crypto.vercel.app/cipher/playfair" }
+  - { label: "Source", href: "https://github.com/Asweh-Debrej/II4031-aan-ehan-vester-crypto" }
 ---
 
-# II4031 Cryptography Playground
+import { Transcript } from "@/components/instruments/Transcript";
+import { Wheels } from "@/components/instruments/Wheels";
 
-## Problem
+<Wheels />
 
-The II4031 cryptography course covers a lot of theory, but theory without
-hands-on implementation tends to slide off. We wanted a single web playground
-where students could *use* the ciphers they had just learned, and where the
-classical ciphers were written from scratch rather than imported from a library.
+<Intro />
 
-## What I built
+<Beside
+  figure={
+    <Detail
+      name="crypto-square"
+      alt="Five by five letters, beginning with P, L, A, Y, F, I, R, E, X, M."
+      whole="crypto-playfair"
+      wholeAlt="The Playfair page: a message, its encrypted form, the key and a square of 25 letters."
+    >
+      The square that Playfair makes from the key “PLAYFAIREXAMPLE”. It replaces letters in pairs.
+    </Detail>
+  }
+>
 
-Led a team of 3 (myself, Ehan, Vester), and wrote 69% of the commits.
+## Eight ciphers
 
-- From-scratch implementations of **Vigenère**, **Vigenère extended**,
-  **Playfair**, **Affine**, **Autokey**, and a **Product cipher**.
-- **RC4**, **RSA**, **AES**, and **SHA-3** implemented or integrated on top of
-  those, the last two via `aes-js` and `js-sha3` rather than hand-rolled
-  primitives.
-- Polished UI/UX for every cipher with consistent inputs, mode toggles, and
-  copy-friendly output.
-- End-to-end **academic transcript workflow**:
-  create → hash → sign → encrypt → submit → decrypt → validate → PDF download.
-- Vercel deployment + Mongo persistence for the transcript workflow.
+Every cipher has a page where you type a message and a key, or load them from a file. Vigenère comes twice, once for letters and once for any kind of file. The others are autokey, Playfair, affine, a product cipher, RC4 with a change of our own, and RSA as a chat between two people.
 
-## Outcomes
+</Beside>
 
-- Still live at the URL above and reused by later course cohorts as a
-  reference implementation.
-- Full feature parity with the course rubric.
+## A transcript, signed and checked
 
-## Tech highlights
+The second half of the site uses these ciphers on the grades of a student. The same record goes through four states.
 
-- **From-scratch classical ciphers** for the depth of understanding the course
-  was actually trying to teach.
-- **jsPDF transcript signing** makes the academic use case tangible, students
-  can sign, encrypt, and verify their own (fake) transcripts.
-- **UTF-8 clipboard workaround** so non-ASCII ciphertext round-trips through
-  the OS clipboard without corruption.
-- **NextUI** kept the UI polished without writing a custom design system.
+<div className="states">
+<Detail
+  name="crypto-form"
+  alt="Form fields for three courses with a code, a name and a grade."
+>
+  **Filled in.** A made-up student with five courses.
+</Detail>
+<Detail
+  name="crypto-hashed"
+  alt="The student’s number, name and first course in one line of a table."
+>
+  **Signed with RSA.** The signature is made from a hash of the whole record.
+</Detail>
+<Detail
+  name="crypto-unreadable"
+  alt="The same line. The number can still be read, the name has become a row of unrelated characters."
+>
+  **Encrypted with RC4.** Only the student number and the public key stay readable.
+</Detail>
+<Detail
+  name="crypto-match"
+  alt="The result of the check."
+>
+  **Checked.** Decrypted and hashed again. The two hashes are the same.
+</Detail>
+</div>
+
+<Band>
+
+## A mistake in the hash
+
+<Transcript />
+
+</Band>
+
+The page calls this hash SHA-3, which it is not. I wrote it and mistook the block size of 1,088 bits for 1,088 characters, so only the first 200 characters of each block count.
+
+## My part
+
+I wrote Vigenère, autokey, Playfair, affine, RSA, the change to RC4, the hash and most of the interface. Rayhan Nugraha Putra wrote the product cipher and RC4, and Silvester Kresna W. P. P. the PDF and its encryption.
+
+## All screens
+
+The version of 28 May 2024 with sample data.
+
+<Screens
+  shots={[
+    {
+      tab: "Playfair",
+      name: "crypto-playfair",
+      alt: "The Playfair page: a message, its encrypted form, the key and a square of 25 letters.",
+      text: "Playfair, with the message above and the square below.",
+    },
+    {
+      tab: "RSA",
+      name: "crypto-chat",
+      alt: "A chat with three messages. Two have been decrypted, the third is still unreadable.",
+      text: "Two people write to each other with RSA. The last message has not been decrypted yet.",
+    },
+    {
+      tab: "Form",
+      name: "crypto-transcript",
+      alt: "A form with a student’s number and name and rows for courses. Five rows are filled in.",
+      text: "The transcript before anything has happened to it.",
+    },
+    {
+      tab: "Signature",
+      name: "crypto-signed",
+      alt: "The transcript as one row, its hash, a pair of RSA keys and the signed hash.",
+      text: "The hash, the RSA keys and the signed hash.",
+    },
+    {
+      tab: "Encrypted",
+      name: "crypto-encrypted",
+      alt: "A table in which the name, the courses and the signature have turned into unreadable text.",
+      text: "The whole record after RC4.",
+    },
+    {
+      tab: "Check",
+      name: "crypto-checked",
+      alt: "The decrypted transcript. Below it are two equal hashes and the word Match in green.",
+      text: "The record decrypted again, and the comparison of the two hashes below it.",
+    },
+  ]}
+/>

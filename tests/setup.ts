@@ -63,12 +63,11 @@ if (typeof window !== "undefined" && !window.matchMedia) {
   }));
 }
 
-// Stub ResizeObserver.
-if (typeof window !== "undefined" && !window.ResizeObserver) {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  (window as any).ResizeObserver = class {
+// jsdom has no layout, so nothing ever scrolls into view.
+if (typeof window !== "undefined" && !window.IntersectionObserver) {
+  window.IntersectionObserver = class {
     observe() {}
     unobserve() {}
     disconnect() {}
-  };
+  } as unknown as typeof IntersectionObserver;
 }

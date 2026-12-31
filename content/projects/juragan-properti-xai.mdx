@@ -1,53 +1,67 @@
 ---
-title: "Juragan Properti, Multi-Source Housing Market XAI"
+title: "Juragan Properti"
+name: "Juragan Properti"
 slug: "juragan-properti-xai"
 year: 2026
-role: "Co-Author & Data/Backend Engineer"
-stack: ["Next.js 16", "React", "Tailwind v4", "Mapbox GL", "FastAPI", "PyTorch", "XGBoost", "Random Forest", "SHAP", "Selenium", "Python"]
-summary: "Indonesian housing price prediction using multi-source data scraping and Explainable AI, published in IJHMA (Emerald, 2026)."
-tags: ["ml", "xai", "research", "real-estate"]
-featured: true
+rank: 9
+accent: "#ff9cc8"
+what: "Estimating house asking prices"
+lead: "A study of house asking prices in Indonesia, and a small app that came out of it. Half a million listings from two sites were merged, and seven models learned to estimate the price."
+stage: "Published in 2026"
+status: "Published in the International Journal of Housing Markets and Analysis, 2026."
+role: "Second author, data and backend"
+part: "In a team"
+audience: "Research"
+summary: "Research on house asking prices in Indonesia: 533,142 cleaned listings from two sites, models that estimate the price, and the features they rely on."
+stack: ["Python", "BeautifulSoup", "pandas", "scikit-learn", "XGBoost", "PyTorch", "FastAPI", "Next.js", "Mapbox GL"]
+tags: ["machine learning", "explainable AI", "real estate", "research"]
+relation: "More research"
+related: ["spbe-maturity-thesis"]
 links:
-  - { label: "DOI", href: "https://doi.org/10.1108/IJHMA-01-2026-0006" }
+  - { label: "Read the paper", href: "https://doi.org/10.1108/IJHMA-01-2026-0006" }
 ---
 
-# Juragan Properti, Multi-Source Housing Market XAI
+import { Leanings } from "@/components/figures/Leanings";
+import { Merged } from "@/components/figures/Merged";
+import { ModelErrors } from "@/components/figures/ModelErrors";
+import { AskingPrice } from "@/components/instruments/AskingPrice";
 
-## Problem
+<AskingPrice />
 
-Indonesian property data is fragmented across listing sites with inconsistent
-schemas, and the few price-prediction models in academic literature are
-black-box regressors that don't explain *why* a price is what it is. We wanted
-both: a unified dataset and an interpretable model.
+<Intro />
 
-## What I built
+## The price a seller asks
 
-- **Scraping pipeline**, Selenium-driven crawler against
-  [99.co.id](https://99.co.id) with header rotation and headless retries to
-  collect listings across Indonesian metropolitan areas.
-- **EDA + feature engineering**, location clusters, neighborhood density,
-  derived ratios (price/m², land/building ratio), and segment tagging
-  (low/mid/high) since price drivers differ per segment.
-- **Modeling**, XGBoost and Random Forest baselines plus PyTorch MLPs,
-  evaluated per-segment so the high-end tail does not distort low-segment fit.
-- **XAI layer**, SHAP for global and per-listing feature attribution.
-- **FastAPI backend** serving model predictions and SHAP explanations to a
-  Next.js + Mapbox GL frontend with heat-map visualization.
+In Indonesia, asking prices are public and sale prices are not. The models learned asking prices, so what they estimate is an asking price too. That may not be what the house is worth.
 
-## Outcomes
+## One table from two sites
 
-- Published as **"Integrating Multi-Source Data and Explainable AI for Housing
-  Market Analysis in Indonesia"** in the
-  [International Journal of Housing Markets and Analysis](https://doi.org/10.1108/IJHMA-01-2026-0006)
-  (Emerald), March 2026.
-- Co-authored with Ivan Aldy Ganesen, Fawwaz Abrial Saffa, Ayu Purwarianti,
-  and Nugraha Priya Utama.
+The listings come from 99.co and Lamudi. They have different names for the same thing, and some details are one field on one site and three on the other.
 
-## Tech highlights
+<Merged />
 
-- **Per-segment models** beat the single-model baseline because property price
-  drivers behave differently across low/mid/high tiers.
-- **SHAP** turned the model from a black box into a usable analyst tool.
-- **Mapbox GL heat map** for spatial exploration of predicted vs actual.
-- **Selenium with rotating headers + headless retries** to survive anti-bot
-  measures on the source site.
+Place names were checked against lists of Indonesia’s cities, districts and villages. After cleaning and merging, 533,142 listings were left, each with more than 70 attributes. About 95 percent of the homes are on Java.
+
+## Seven models
+
+The listings were split into price classes first, and each class got models of its own. Tuned XGBoost had the smallest error in both classes shown here, just ahead of a random forest. In the app, whoever asks has to choose the class, and for a home without a price that is a guess.
+
+<ModelErrors />
+
+The paper also covers a third class, for the lowest prices.
+
+## The attributes the model relied on
+
+For cheaper homes the model relied first on the house itself: the garage, then the bathrooms. For expensive homes it relied on the address.
+
+<Leanings />
+
+This shows what the model used. It does not show whether something raises or lowers a price, or why one particular house got its estimate.
+
+## My part
+
+The paper is called “Integrating multi-source data and explainable AI for housing market analysis in Indonesia”. I am its second author. Ivan Aldy Ganesen trained the models and led the paper. The other authors are Fawwaz Abrial Saffa, Ayu Purwarianti and Nugraha Priya Utama.
+
+I wrote the scraper for 99.co, explored, cleaned and merged the data, and derived the attributes for facilities.
+
+We also made a small web app and called it Juragan Properti, roughly “property boss”. You choose a spot on a map, describe a house and get an estimate. I built the API and the input form, and Fawwaz built most of the map. It stayed a prototype.

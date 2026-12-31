@@ -1,0 +1,174 @@
+---
+title: "Heavy Equipment Monitoring"
+name: "Heavy equipment"
+slug: "fmb-monitoring"
+year: 2026
+rank: 6
+accent: "#ff8a1f"
+what: "Live monitoring of machines"
+lead: "Shows which excavators and bulldozers are working, idling, switched off or out of contact. Each one carries a tracker."
+stage: "On real machines"
+status: "Running with real machines since October 2026."
+role: "Software Engineer at Wira Utama"
+part: "In a team"
+audience: "Companies"
+summary: "Live monitoring for heavy equipment with Teltonika trackers: working, idle, off or offline, with a daily history, alarms and an API for each agency."
+stack: ["Node.js", "PostgreSQL", "MQTT", "Leaflet", "nginx", "Docker", "Teltonika trackers"]
+tags: ["telemetry", "iot", "fleet tracking"]
+relation: "From the same job"
+related: ["ritase", "wira-truckscale"]
+---
+
+import { MachineWatch } from "@/components/instruments/MachineWatch";
+
+<MachineWatch />
+
+<Intro />
+
+## The fleet
+
+<Detail
+  name="fmb-list"
+  alt="List of eight machines grouped as alarm, working, idle, off and offline, next to a satellite map with a coloured marker for each."
+  whole="fmb-fleet"
+  wholeAlt="Dashboard with counts per state, a list of eight machines grouped by state, and a satellite map with a coloured marker for each."
+>
+  “Bekerja” is working and “Mati” is off. Satellite picture: Esri.
+</Detail>
+
+Machines with an alarm come first in the list. On the map, every marker has the colour of its state.
+
+<Beside
+  figure={
+    <Detail
+      name="fmb-history"
+      alt="One day of a bulldozer: totals per state, a coloured strip of 24 hours, playback buttons, and a list of periods with their length."
+      whole="fmb-day"
+      wholeAlt="A day of the same bulldozer as a coloured strip, a list of periods with their length, and the route on the map."
+    />
+  }
+>
+
+## One day of one machine
+
+The strip shows this bulldozer’s day from midnight to midnight. It worked for 7 hours and 9 minutes, and it idled for an hour and a half.
+
+Any moment can be played back, with the place on the map, the speed and the battery at that time.
+
+Records that arrive late fill in the day they belong to. They never change what a machine is doing now.
+
+</Beside>
+
+<Beside
+  flip
+  figure={
+    <Detail
+      name="fmb-lost"
+      alt="An excavator that is working, with an orange alarm: GPS lost since 13:05, 21 minutes ago, and the last known position."
+      whole="fmb-gps-lost"
+      wholeAlt="An excavator that is still working while its position is 21 minutes old. Its marker is grey and an alarm says since when."
+    >
+      “GPS hilang”, GPS lost. The machine itself is still working.
+    </Detail>
+  }
+>
+
+## Three alarms
+
+- **No position** for five minutes, while the tracker keeps reporting.
+- **A low battery.**
+- **An engine that runs** outside working hours.
+
+They appear on the dashboard. It does not send messages yet.
+
+</Beside>
+
+<Beside
+  figure={
+    <Detail
+      name="fmb-approve"
+      alt="Form to approve a tracker: name, model, serial number, tracker type, site, voltage and a PIN."
+      whole="fmb-new-tracker"
+      wholeAlt="Form to approve a tracker that has started sending, over the dashboard with the waiting tracker in the list."
+    />
+  }
+>
+
+## New trackers
+
+A tracker nobody has registered is stored from its first message, but it stays off the map until somebody has approved it.
+
+A tracker only gets its receipt once the data is in the database. Without one, it sends the data again.
+
+Other systems read the same data through an API. Each agency has its own key, which opens only its own machines.
+
+</Beside>
+
+## My part
+
+A colleague built the first prototype on 20 October 2026. I rewrote the gateway and the dashboard the day after and have developed the system since, with AI agents on the code. It started with real machines that same week.
+
+The calculated engine hours have not been compared with the meters on the machines yet. A battery at 26 volts or more counts as a running engine, and I have measured that on one excavator only. A machine that only drives around counts as working, because the tracker detects movement.
+
+## All screens
+
+Gateway 2.1.0, with eight invented machines at a place I picked for the pictures.
+
+<Screens
+  shots={[
+    {
+      tab: "Fleet",
+      name: "fmb-fleet",
+      alt: "Dashboard with counts per state, a list of eight machines grouped by state, and a satellite map with a coloured marker for each.",
+      text: "The whole fleet, sorted by state.",
+    },
+    {
+      tab: "Machine",
+      name: "fmb-machine",
+      alt: "One bulldozer selected: engine hours, voltage, satellites and speed in a panel, and a blue trail on the map.",
+      text: "One bulldozer now, with its trail of today.",
+    },
+    {
+      tab: "Day",
+      name: "fmb-day",
+      alt: "A day of the same bulldozer as a coloured strip, a list of periods with their length, and the route on the map.",
+      text: "The day before, stopped at 13:10. The straight passes are the bulldozer pushing earth.",
+    },
+    {
+      tab: "GPS lost",
+      name: "fmb-gps-lost",
+      alt: "An excavator that is still working while its position is 21 minutes old. Its marker is grey and an alarm says since when.",
+      text: "The grey marker stands at the last known place, with the time next to it.",
+    },
+    {
+      tab: "New tracker",
+      name: "fmb-new-tracker",
+      alt: "Form to approve a tracker that has started sending: name, model, site, voltage and a PIN.",
+      text: "Approving a tracker that has been sending for a while.",
+    },
+  ]}
+/>
+
+<Screens
+  shape="phone"
+  shots={[
+    {
+      tab: "List",
+      name: "fmb-phone-list",
+      alt: "The list of machines on a phone, grouped by state.",
+      text: "The list on a phone.",
+    },
+    {
+      tab: "Machine",
+      name: "fmb-phone-machine",
+      alt: "Details of one bulldozer on a phone.",
+      text: "One bulldozer on a phone.",
+    },
+    {
+      tab: "Map",
+      name: "fmb-phone-map",
+      alt: "Map on a phone with today’s trail of the bulldozer.",
+      text: "Its trail of today on a phone.",
+    },
+  ]}
+/>

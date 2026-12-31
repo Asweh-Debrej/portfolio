@@ -1,0 +1,266 @@
+---
+title: "Ritase"
+name: "Ritase"
+slug: "ritase"
+year: 2026
+rank: 2
+accent: "#ff4326"
+what: "Waste truck operations"
+lead: "Operations software for hauling a region’s waste: where every truck is, which trips count, how many tonnes were tipped, and what happens when a rule is broken."
+stage: "Simulated trucks only"
+status: "Internal test version. It has only run with simulated trucks."
+role: "Software Engineer at Wira Utama"
+part: "On my own"
+audience: "Companies"
+summary: "Operations software for waste hauling: live trucks, trips that can be proved, weighed tonnes, quotas, violations and a driver app. Tested with simulated trucks."
+stack: ["TypeScript", "Node.js", "Fastify", "Kysely", "PostgreSQL", "TimescaleDB", "PostGIS", "React", "TanStack", "MapLibre", "Kotlin", "Jetpack Compose", "Teltonika"]
+tags: ["fleet tracking", "waste management", "geospatial", "real-time", "android"]
+relation: "From the same job"
+related: ["wira-truckscale", "fmb-monitoring"]
+---
+
+import { RitaseDay } from "@/components/instruments/RitaseDay";
+import { Visit } from "@/components/instruments/Visit";
+import { Route, Stop } from "@/components/panes/Route";
+
+<RitaseDay />
+
+<Intro />
+
+<Beside
+  figure={
+    <Detail
+      name="ritase-heads"
+      alt="Three large sentences in Indonesian: tonnes weighed so far, a quota that will run out, and a queue at the landfill."
+      whole="ritase-summary"
+      wholeAlt="Summary for the heads of the agency: three sentences about tonnes, quota and the queue, each with a chart."
+    >
+      At 08:31: 87.3 of about 720 expected tonnes are weighed, one region’s quota will run out on
+      Saturday, and the wait is about two hours.
+    </Detail>
+  }
+>
+
+## The people it is for
+
+- **The control room** follows every truck on a map, the queue at the gate and the loads on their way.
+- **The weighbridge** hands out tickets, which are matched to visits.
+- **Supervisors** review violations and the evidence for them.
+- **Drivers** see the expected wait, their place in the queue and their trips of the day.
+- **The heads of the agency** get three sentences, about tonnes, quota and the queue.
+
+</Beside>
+
+<Band>
+<Visit>
+
+## Counting trips
+
+</Visit>
+</Band>
+
+<Route>
+<Stop>
+
+“Ritase” is the Indonesian word for these trips there and back. The map, the driver’s app and the reports all count them with the same calculation. A count can be traced back to the positions behind it, and is worked out again when late data comes in.
+
+<Detail
+  name="ritase-days"
+  alt="Chart with a row for each day. Coloured bars show when the truck was on its way, in the queue, at the landfill and going back."
+  whole="ritase-truck"
+  wholeAlt="Page of one truck: thirty days with 18 trips and 95.4 tonnes, and how long each part of a trip takes compared with similar trucks."
+>
+  One truck over thirty days. “Menuju” is the way there, “antre” the queue, “TPA” the landfill and “kembali” the way back.
+</Detail>
+
+</Stop>
+<Stop>
+
+<Beside
+  figure={
+    <Detail
+      name="ritase-match"
+      alt="Ticket 803005 with 6.07 tonnes net, and below it three automatic matches with scores of 0.95 and 0.97."
+      whole="ritase-tickets"
+      wholeAlt="List of weighbridge tickets with ticket 803005 open. Some of the others have no visit yet."
+    >
+      6.07 tonnes, matched to its visit without anybody’s help.
+    </Detail>
+  }
+>
+
+## The weighbridge ticket
+
+Every load gets a ticket at the weighbridge. Ritase looks for the visit it belongs to by plate, time, region, usual load and order.
+
+It matches the two by itself only when one visit fits well and no other comes close. The rest wait for a person.
+
+</Beside>
+
+</Stop>
+<Stop>
+
+## The quota
+
+Each region may bring a fixed number of tonnes every fourteen days. Ritase shows who will run out early, and how much they can still send each day.
+
+<Detail
+  name="ritase-runs-out"
+  alt="Bars for four regions over fourteen days. Three reach the end of the period, and Talawangi stops around 19 December."
+  whole="ritase-quota"
+  wholeAlt="Quota per region over fourteen days. One region will run out around 19 December."
+>
+  Talawangi, a made-up region, has 420 tonnes left. They last until about Saturday, and the period ends on Sunday.
+</Detail>
+
+</Stop>
+<Stop>
+
+## The violation
+
+Ritase detects nine kinds of violation, including speeding, driving outside working hours and suspected illegal dumping. A detection counts only after a supervisor has reviewed the evidence and confirmed it.
+
+<Detail
+  name="ritase-speeding"
+  alt="Map with the truck’s track, the speeding stretch in red and its peak of 84 km/h, next to the details of the case."
+  whole="ritase-evidence"
+  wholeAlt="A violation under review: the truck’s track with the speeding stretch in red, a speed chart, and the buttons to confirm or dismiss it."
+>
+  Eight minutes and nine kilometres above a limit of 60 km/h, with a peak of 84. The track can be played back.
+</Detail>
+
+</Stop>
+<Stop>
+
+## The warning letter
+
+A confirmed case leads to a talk, a warning letter or a note. The letter is drafted from the same evidence, and it still needs a signature.
+
+<Detail
+  name="ritase-warning"
+  alt="Upper half of a written warning in Indonesian, with a table of three cases of 72, 79 and 84 km/h."
+  whole="ritase-letter"
+  wholeAlt="First page of a written warning in Indonesian, watermarked as a simulation."
+>
+  A second written warning, after nine cases of speeding in thirty days.
+</Detail>
+
+</Stop>
+<Stop>
+
+<Beside
+  flip
+  figure={
+    <Detail
+      name="ritase-wait"
+      alt="Driver’s screen: expected wait of about 2 hours and 5 minutes, and where the truck stands in the queue."
+    >
+      The version for the browser at 08:30, in the morning peak.
+    </Detail>
+  }
+>
+
+## The driver’s app
+
+There is an Android app in Kotlin, and a version for the browser.
+
+Neither sends the location of the phone. A truck’s position comes from its own tracker.
+
+</Beside>
+
+</Stop>
+</Route>
+
+## Design decisions
+
+- A tracker deletes a position once the server has confirmed it, so the server confirms only what it has stored.
+- Weighed tonnes and estimates are kept apart. In every chart, weighed is solid and estimated is hatched.
+- Quota entries are never edited, only added. A second person must approve an adjustment.
+- Zones, opening hours and limits carry a start date, so an old month is counted with the rules of that month.
+
+## My part
+
+I started Ritase at Wira Utama in October 2026, and I am the only developer. AI agents write much of the code. I specify what it should do, review the changes and test them on simulated days.
+
+No real fleet has used it yet. It has run with simulated trucks, on emulators and on one phone. It does not plan collection routes, and it does not keep track of fuel or maintenance.
+
+## All screens
+
+Test version 1.0.0 with simulated data.
+
+<Screens
+  shots={[
+    {
+      tab: "Flow",
+      name: "ritase-flow",
+      alt: "Trucks by stage at 10:44: 18 on their way, 5 in the queue, 6 at the landfill and 10 going back, with a list of arrivals.",
+      text: "Every truck by the stage of its trip, and who arrives next.",
+    },
+    {
+      tab: "Map at night",
+      name: "ritase-night",
+      alt: "Dark map of the landfill at 08:33 with a line of trucks in front of the gate.",
+      text: "The map in its dark theme, during the morning peak.",
+    },
+    {
+      tab: "Wall display",
+      name: "ritase-tv",
+      alt: "Large figures on black for a screen on the wall: queue, trucks by stage, tonnes and trips per region.",
+      text: "The same numbers for a television in the control room.",
+    },
+    {
+      tab: "Summary",
+      name: "ritase-summary",
+      alt: "Summary for the heads of the agency: three sentences about tonnes, quota and the queue, each with a chart.",
+      text: "Three sentences for the heads of the agency, with a chart for each.",
+    },
+    {
+      tab: "Tonnes",
+      name: "ritase-tonnes",
+      alt: "Tonnes at 10:45: 380.7 weighed, about 710 expected for the day. Weighed bars are solid, estimates are hatched.",
+      text: "Solid is weighed. Hatched is an estimate for trucks that have not reached the scale, with a range.",
+    },
+    {
+      tab: "Quota",
+      name: "ritase-quota",
+      alt: "Quota per region over fourteen days. One region will run out around 19 December.",
+      text: "Who will run out before the period ends, and how much a day is still safe.",
+    },
+    {
+      tab: "Tickets",
+      name: "ritase-tickets",
+      alt: "List of weighbridge tickets with ticket 803005 open: 6.07 tonnes net, matched to a visit with a score of 0.97.",
+      text: "The tickets marked “Tanpa kunjungan” have no visit yet and wait for a person.",
+    },
+    {
+      tab: "One truck",
+      name: "ritase-truck",
+      alt: "Page of one truck: thirty days with 18 trips and 95.4 tonnes, and how long each part of a trip takes.",
+      text: "Thirty days of one truck, next to trucks of the same kind.",
+    },
+    {
+      tab: "Violation",
+      name: "ritase-evidence",
+      alt: "A violation under review: the truck’s track with the speeding stretch in red, a speed chart, and the buttons to confirm or dismiss it.",
+      text: "The case with everything that proves it, before anybody has confirmed it.",
+    },
+    {
+      tab: "Discipline",
+      name: "ritase-discipline",
+      alt: "Board with kinds of violation by region, trucks that repeat them, and the steps from a talk to the head of the agency.",
+      text: "Violations by kind and region, and the trucks that repeat them.",
+    },
+    {
+      tab: "Letter",
+      name: "ritase-letter",
+      alt: "First page of a written warning in Indonesian, watermarked as a simulation. It lists three cases of 72, 79 and 84 km/h.",
+      text: "The letter that comes out of a confirmed case.",
+    },
+    {
+      tab: "Daily report",
+      name: "ritase-report",
+      alt: "Report of 15 December: 674.4 tonnes in 100 trips, a table per region and tonnes per hour.",
+      text: "One page about the day before, as a PDF.",
+    },
+  ]}
+/>

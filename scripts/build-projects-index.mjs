@@ -1,30 +1,22 @@
 #!/usr/bin/env node
 /**
- * build-projects-index.mjs
+ * Reads the frontmatter of `content/projects/*.mdx` and writes three files:
  *
- * Scans `/content/projects/*.mdx`, extracts the YAML frontmatter block, and
- * writes a TypeScript manifest at `lib/projects.generated.ts` that the rest
- * of the app consumes.
+ * - `lib/projects.generated.ts`, all metadata as plain data;
+ * - `lib/works.generated.ts`, the part the desk needs on every page;
+ * - `components/panes/bodies.generated.tsx`, the articles as lazy imports.
  *
- * Run via `predev` / `prebuild` hooks (see package.json scripts). Idempotent:
- * if the generated file already matches expected output, it is left alone
- * so file watchers don't fire.
- *
- * Why generate instead of `require.context` / glob-import?
- * - Turbopack (Next.js dev) doesn't support webpack's `require.context`.
- * - `import.meta.glob` is Vite-only.
- * - Manual static imports are visible to the bundler, work with Turbopack &
- *   webpack, and survive type-checking.
+ * They are separate so that a page never ships what it does not show. Runs
+ * before every dev, build, typecheck and test, and leaves a file alone when
+ * nothing changed, so file watchers stay quiet.
  */
 
-import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const ROOT = join(__dirname, "..");
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PROJECTS_DIR = join(ROOT, "content", "projects");
-const OUTPUT_FILE = join(ROOT, "lib", "projects.generated.ts");
 
 function parseFrontmatter(source) {
   const m = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -32,7 +24,6 @@ function parseFrontmatter(source) {
   const body = m[1];
   const lines = body.split(/\r?\n/);
   const obj = {};
-  let currentKey = null;
   let currentList = null;
   for (const raw of lines) {
     if (!raw.trim()) continue;
@@ -59,7 +50,6 @@ function parseFrontmatter(source) {
     if (idx === -1) continue;
     const key = raw.slice(0, idx).trim();
     const value = raw.slice(idx + 1).trim();
-    currentKey = key;
     if (value === "") {
       // Block list follows.
       currentList = [];
@@ -67,7 +57,10 @@ function parseFrontmatter(source) {
     } else if (value.startsWith("[") && value.endsWith("]")) {
       // Inline list.
       const inner = value.slice(1, -1);
-      obj[key] = inner.split(",").map((s) => stripQuotes(s.trim())).filter(Boolean);
+      obj[key] = inner
+        .split(",")
+        .map((s) => stripQuotes(s.trim()))
+        .filter(Boolean);
       currentList = null;
     } else if (value === "true" || value === "false") {
       obj[key] = value === "true";
@@ -91,96 +84,122 @@ function stripQuotes(s) {
   return s;
 }
 
+const PARTS = ["On my own", "Leading a team", "In a team"];
+const AUDIENCES = ["Companies", "Government", "Learners", "Research", "Players", "Everyone"];
+
 function validate(slug, meta) {
-  const required = ["title", "slug", "year", "role", "summary"];
-  for (const k of required) {
-    if (meta[k] === undefined || meta[k] === null || meta[k] === "") {
-      throw new Error(`[projects] ${slug}.mdx: missing required frontmatter "${k}"`);
-    }
+  const fail = (why) => {
+    throw new Error(`[projects] ${slug}.mdx: ${why}`);
+  };
+  for (const k of [
+    "title",
+    "name",
+    "what",
+    "lead",
+    "stage",
+    "status",
+    "role",
+    "part",
+    "audience",
+    "summary",
+    "accent",
+    "relation",
+  ]) {
+    if (typeof meta[k] !== "string" || !meta[k]) fail(`missing required frontmatter "${k}"`);
   }
-  if (meta.slug !== slug) {
-    throw new Error(
-      `[projects] ${slug}.mdx: frontmatter slug "${meta.slug}" must equal filename stem "${slug}"`,
-    );
-  }
-  if (typeof meta.year !== "number") {
-    throw new Error(`[projects] ${slug}.mdx: year must be a number`);
-  }
-  if (!/^[a-z0-9-]+$/.test(meta.slug)) {
-    throw new Error(`[projects] ${slug}.mdx: slug must be kebab-case`);
-  }
+  for (const k of ["year", "rank"]) if (typeof meta[k] !== "number") fail(`${k} must be a number`);
+  if (meta.slug !== slug) fail(`frontmatter slug "${meta.slug}" must equal the filename`);
+  if (!/^[a-z0-9-]+$/.test(slug)) fail("slug must be kebab-case");
+  if (!/^#[0-9a-f]{6}$/.test(meta.accent)) fail("accent must be a lowercase #rrggbb colour");
+  if (meta.stage.length > 22) fail("stage must fit on the strip, in 22 letters at most");
+  if (!PARTS.includes(meta.part)) fail(`part must be one of ${PARTS.join(", ")}`);
+  if (!AUDIENCES.includes(meta.audience)) fail(`audience must be one of ${AUDIENCES.join(", ")}`);
+  if (!Array.isArray(meta.related) || !meta.related.length) fail("related must name another work");
 }
 
-function camel(name) {
-  return name
-    .replace(/(^|-)(.)/g, (_, _dash, c) => c.toUpperCase())
-    .replace(/[^A-Za-z0-9]/g, "");
-}
-
-function main() {
-  if (!existsSync(PROJECTS_DIR)) {
-    mkdirSync(PROJECTS_DIR, { recursive: true });
-  }
-  const files = readdirSync(PROJECTS_DIR)
-    .filter((f) => f.endsWith(".mdx") && !f.startsWith("_"))
-    .sort();
-
-  const entries = [];
-  for (const file of files) {
-    const slug = file.replace(/\.mdx$/, "");
-    const source = readFileSync(join(PROJECTS_DIR, file), "utf8");
-    const meta = parseFrontmatter(source);
-    if (!meta) {
-      throw new Error(`[projects] ${file}: missing YAML frontmatter block`);
-    }
-    validate(slug, meta);
-    entries.push({ slug, meta, varName: `Project_${camel(slug)}` });
-  }
-
-  // Sort: featured first, then year desc, then title asc.
-  entries.sort((a, b) => {
-    const af = !!a.meta.featured;
-    const bf = !!b.meta.featured;
-    if (af !== bf) return af ? -1 : 1;
-    if (a.meta.year !== b.meta.year) return b.meta.year - a.meta.year;
-    return String(a.meta.title).localeCompare(String(b.meta.title));
-  });
-
-  const imports = entries
-    .map((e) => `import ${e.varName}, { meta as ${e.varName}Meta } from "@/content/projects/${e.slug}.mdx";`)
-    .join("\n");
-
-  const list = entries
-    .map(
-      (e) =>
-        `  { slug: ${JSON.stringify(e.slug)}, meta: ${e.varName}Meta as ProjectMeta, Component: ${e.varName} },`,
-    )
-    .join("\n");
-
-  const out = `/* AUTO-GENERATED by scripts/build-projects-index.mjs - DO NOT EDIT. */
-import type { ComponentType } from "react";
-import type { ProjectMeta } from "./projects-types";
-${imports}
-
-export interface ProjectEntry {
-  slug: string;
-  meta: ProjectMeta;
-  Component: ComponentType;
-}
-
-export const generatedProjects: ProjectEntry[] = [
-${list}
+const pick = (o, keys) => Object.fromEntries(keys.map((k) => [k, o[k]]));
+const WORK = ["slug", "name", "what", "stage", "status", "role", "year", "accent"];
+const REST = [
+  "title",
+  "lead",
+  "links",
+  "part",
+  "audience",
+  "summary",
+  "rank",
+  "stack",
+  "tags",
+  "relation",
+  "related",
 ];
-`;
+const NOTE = "/* AUTO-GENERATED by scripts/build-projects-index.mjs - DO NOT EDIT. */\n";
 
-  // Ensure lib dir exists.
-  mkdirSync(dirname(OUTPUT_FILE), { recursive: true });
-  if (existsSync(OUTPUT_FILE) && readFileSync(OUTPUT_FILE, "utf8") === out) {
-    // Nothing changed, leave file alone.
-    return;
-  }
-  writeFileSync(OUTPUT_FILE, out);
-  console.log(`[projects] wrote ${entries.length} entries to lib/projects.generated.ts`);
+function write(path, content) {
+  const file = join(ROOT, path);
+  if (existsSync(file) && readFileSync(file, "utf8").replace(/\r\n/g, "\n") === content) return;
+  writeFileSync(file, content);
+  console.log(`[projects] wrote ${path}`);
 }
 
-main();
+const projects = readdirSync(PROJECTS_DIR)
+  .filter((f) => f.endsWith(".mdx") && !f.startsWith("_"))
+  .map((file) => {
+    const slug = file.replace(/\.mdx$/, "");
+    const meta = parseFrontmatter(readFileSync(join(PROJECTS_DIR, file), "utf8"));
+    if (!meta) throw new Error(`[projects] ${file}: missing YAML frontmatter block`);
+    validate(slug, meta);
+    return { links: [], stack: [], tags: [], ...meta };
+  })
+  // `rank` is an editorial order: how much a work says about its owner.
+  .sort((a, b) => a.rank - b.rank);
+
+const slugs = new Set(projects.map((p) => p.slug));
+projects.forEach((p, i) => {
+  if (i && p.rank === projects[i - 1].rank) {
+    throw new Error(`[projects] ${projects[i - 1].slug} and ${p.slug} share rank ${p.rank}`);
+  }
+  const wrong = p.related.find((slug) => slug === p.slug || !slugs.has(slug));
+  if (wrong) throw new Error(`[projects] ${p.slug}.mdx: "${wrong}" is not another work`);
+});
+
+const rows = (list) => list.map((p) => `  ${JSON.stringify(p)},`).join("\n");
+
+write(
+  "lib/projects.generated.ts",
+  `${NOTE}import type { ProjectMeta } from "./projects-types";
+
+export const projects: ProjectMeta[] = [
+${rows(projects.map((p) => pick(p, [...WORK, ...REST])))}
+];
+`,
+);
+
+write(
+  "lib/works.generated.ts",
+  `${NOTE}import type { Work } from "./projects-types";
+
+export const works: Work[] = [
+${rows(projects.map((p) => pick(p, WORK)))}
+];
+`,
+);
+
+const load = (slug) => `() => import("@/content/projects/${slug}.mdx")`;
+write(
+  "components/panes/bodies.generated.tsx",
+  `${NOTE}"use client";
+
+import dynamic from "next/dynamic";
+import { article } from "./article";
+
+/** The articles, each in a file of its own that is fetched when it is opened. */
+export const ARTICLES = {
+${projects.map((p) => `  "${p.slug}": dynamic(${load(p.slug)}.then(article)),`).join("\n")}
+};
+
+/** The same files, to fetch one ahead of the click. */
+export const FETCH: Record<string, () => Promise<unknown>> = {
+${projects.map((p) => `  "${p.slug}": ${load(p.slug)},`).join("\n")}
+};
+`,
+);

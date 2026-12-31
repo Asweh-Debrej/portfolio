@@ -1,51 +1,62 @@
 ---
-title: "Laksha, Horror Game"
+title: "Lakshana"
+name: "Lakshana"
 slug: "laksha-horror-game"
 year: 2025
-role: "Lead Programmer (team of 5)"
-stack: ["Unity", "C#", "AR Foundation", "XR Management", "TextMeshPro", "PostProcessing", "Timeline"]
-summary: "2D/3D horror game with puzzle and exploration mechanics, built as an ITB RPL capstone project."
-tags: ["game-dev", "horror", "unity", "team-project"]
-featured: false
+rank: 16
+accent: "#16130c"
+what: "First-person horror game"
+lead: "A first-person horror game about a video maker who is locked in a haunted house, made by five students for a course at ITB."
+stage: "Free prototype"
+status: "Free on itch.io, where it is marked as a prototype."
+role: "One of three programmers, team of five"
+part: "In a team"
+audience: "Players"
+summary: "First-person horror game made in Unity by five students at ITB and released on itch.io. I worked on the HUD, health and sanity, the map and interaction."
+stack: ["Unity", "C#"]
+tags: ["game", "horror", "unity"]
+relation: "Also a course project"
+related: ["ii4031-crypto"]
 links:
-  - { label: "itch.io", href: "https://loxenary.itch.io/laksha-project" }
-  - { label: "GitHub", href: "https://github.com/Asweh-Debrej/JayaJayaJaya_RPL_GAMEDEV" }
+  - { label: "Play it on itch.io", href: "https://loxenary.itch.io/laksha-project" }
 ---
 
-# Laksha, Horror Game
+import { Flashlight } from "@/components/instruments/Flashlight";
+import { Hud, Still } from "@/components/instruments/Stills";
 
-## Problem
+<Flashlight />
 
-The IF RPL (Software Engineering) capstone asked for a complete software
-product with full SDLC documentation. We picked a horror game because it
-naturally exercises atmosphere, lighting, audio, and state-machine design, all the things a checklist project would skip.
+<Intro />
 
-## What I built
+## The game
 
-Lead programmer for a 5-person team. I wrote ~68% of commits, covering:
+You are Joko, whose channel is going nowhere. He goes into an old Dutch estate alone to film a ghost, and the door locks behind him. He cannot fight. He has a camera and a flashlight.
 
-- **Object interaction system**, pickup, examine, use, with context-aware
-  prompts and a small state machine per object.
-- **Player movement + camera** tuned deliberately slower than a shooter to
-  preserve horror pacing.
-- **HUD + inventory UI**, map traversal logic, and core player mechanics
-  (sanity, stamina, state).
+<Still
+  name="lakshana-corridor"
+  alt="A grey corridor with one door, seen in a circle of light. Everything around the circle is black."
+>
+  A corridor with the flashlight on.
+</Still>
 
-Teammates owned level design, audio/lighting, the AI antagonist, and project
-management.
+<Still
+  name="lakshana-noni"
+  alt="A woman in a long black dress walks between two chairs. Four lines of Indonesian text are at the bottom."
+>
+  The Noni. The text at the bottom sends Joko to a wardrobe in room 101.
+</Still>
 
-## Outcomes
+<Still
+  name="lakshana-note"
+  alt="An old sheet of paper with a door, a doll and a skull in red, and the numbers 1, 2 and 3."
+>
+  One of the notes in the house.
+</Still>
 
-- Shipped publicly on [itch.io](https://loxenary.itch.io/laksha-project)
-  (Aug–Nov 2025).
-- Passed the final RPL presentation with a working build and complete SDLC
-  artifacts.
+## My part
 
-## Tech highlights
+Three of us programmed. I worked on the HUD, on health and sanity, on the map, and on some of the movement and interaction.
 
-- **Movement tuning** as a horror lever, slow speed + camera sway sells dread
-  better than any jumpscare.
-- **Context-aware state machine** for object interaction so the same "E"
-  prompt does the right thing per object type.
-- **Trigger-based area unlock** to keep narrative pacing under designer
-  control without scripting hacks.
+<Hud>Two meters of the HUD, from the corners of the screen.</Hud>
+
+We made the game between August and November 2025. Its page says that AI helped with some of the graphics and text.

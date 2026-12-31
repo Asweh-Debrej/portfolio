@@ -1,61 +1,50 @@
----
-title: "About"
----
+import { Moment, Moments } from "@/components/profile/Moments";
+import { Years } from "@/components/profile/Years";
+import { WriteToMe } from "@/components/panes/Rig";
 
-# Hi, I&apos;m Farhan (also known as Asweh)
+<Years />
 
-I design and build polished, performant, and maintainable software at the
-intersection of **education** and **systems engineering**. I enjoy distilling
-complex problems into clean abstractions and shipping solutions that create real
-impact for real users, leaning on modern tooling and best practices to keep
-things scalable and robust.
+## My work
 
-Based in **Bandung, Indonesia**, working on full-stack web platforms, education
-technology, and applied research, with the occasional robotics / XR side quest.
+I build whole systems: the database, the server, the interface, and often the connection to a machine at the other end. So far those machines have been weighbridges, excavators, bulldozers and two robots.
 
-## What I do
+I also do research. My master’s thesis is about how government agencies can rate their own software development in a way that others can check. I am the second author of a paper on house asking prices in Indonesia.
 
-- **Frontend**, Next.js, React, TypeScript, Motion, shadcn/ui, Tailwind, HeroUI,
-  Material-UI, Konva, Recharts, i18n
-- **Backend**, Node.js (Express / Hono), MongoDB & Mongoose, Prisma, PostgreSQL,
-  Redis, BullMQ
-- **Data & research**, Python, FastAPI, XGBoost, PyTorch, SHAP, applied
-  explainable AI, systematic literature review
-- **Systems & desktop**, Rust, Tauri, embedded C++, offline-first tooling
-- **Project management**, Agile / Scrum, team coordination, client communication
-- **Robotics & automation**, kinematics, control systems, visualization
-- **Education technology**, learning platforms, interactive tools, gamified UX
-- **Technical leadership**, architecture design, code review, mentorship
-- **Other**, Docker, CI/CD, Zod
+## Moments from projects
 
-## Currently
+<Moments>
+<Moment work="wira-truckscale" title="The first day at the weighbridge" when="December 2026">
 
-Two things at once. **[TanoshiGo](https://tanoshigo.com)** is in public beta, a
-JLPT platform that now carries spaced repetition, a ranked MMR ladder, a
-teacher-student classroom, and its own billing.
+The scale on site sent its readings in a format the program did not know. A panel for raw data showed what was coming in, and a version that could read it was ready the same day.
 
-The other is a master's thesis at ITB, defending August 2026, on integrating
-Indonesia's SPBE regulation with CMMI 2.0 and ISO/IEC 33020 into one auditable
-process-maturity instrument. It ships as a real product rather than a paper
-appendix: the [SPBE Maturity Toolkit](/projects/spbe-maturity-toolkit/) is
-deployed and gated in CI against the calculator the thesis specifies.
+</Moment>
+<Moment work="tanoshigo" title="Questions I took out" when="2026">
 
-In between, **[Aan Converter](/projects/aan-converter/)**, a fully offline
-desktop file converter in Rust and Tauri, mostly as an excuse to leave the
-browser for a while.
+A program had made the questions of TanoshiGo, and I built a second one that compares them with the lessons. Of 8,516 for beginners it kept 1,495. Most of the others used kanji that the course never teaches.
 
-## Off-keyboard
+</Moment>
+<Moment work="in-jabar-auditor" title="A team out of 22 applicants" when="June 2024">
 
-Gaming, tennis, padel, and the occasional vibe-coding session. I also enjoy
-creating small, quirky side projects in my spare time, see the
-**Projects** window for the ones that grew up.
+The audit project needed a team before it could start. After a form and interviews of an hour, three of the 22 people who applied joined. Together with somebody from my own course they wrote all of the code.
 
-## Why this site looks like a desktop
+</Moment>
+<Moment work="elephant-robot-krai" title="A slow sensor" when="June 2023">
 
-Because static portfolios are everywhere. I wanted something **memorable** that
-also doubles as a small engineering portfolio piece in its own right, a custom
-window manager, MDX content pipeline, and accessible keyboard-first UX, all
-shipped as a static export with a tiny First Load JS budget.
+Our robot’s program still read a sensor we no longer used. I timed the reading at 103 milliseconds, in a loop that was meant to pause for 25, and switched it off six days before the national round.
 
-> Tip: try right-clicking the desktop, or pressing `Shift + Esc` for the start
-> menu.
+</Moment>
+</Moments>
+
+## Working with AI
+
+Since 2026 I have built most of my projects together with AI agents, this site included. I specify the behaviour, then review and test the code. For Paragon Planner, for example, the answers had to match those of a second program that simply tries everything, on 250 small random problems. Asisten Akademik (2025) I wrote by hand.
+
+## Besides software
+
+From 2014 to 2020 I took part in mathematics competitions and won more than 30 awards, among them gold at SEAMO 2016 and SASMO 2017, two olympiads for schools in Asia. Now I play tennis, padel and games. I am also learning Japanese and have reached N5, the first of the five levels of the JLPT.
+
+## This site
+
+The road, the toys and the windows were made for this site, without a library for animation or icons. Teammates are named only where the work itself names them in public. The [source is on GitHub](https://github.com/Asweh-Debrej/portfolio).
+
+<WriteToMe>Something to build or to ask?</WriteToMe>

@@ -5,9 +5,12 @@
 [![Email](https://img.shields.io/badge/Email-aswehdebrej%40gmail.com-EA4335?logo=gmail&logoColor=white)](mailto:aswehdebrej@gmail.com)
 [![Website](https://img.shields.io/badge/Website-asweh.com-000000?logo=vercel&logoColor=white)](https://asweh.com)
 
-A static, desktop-OS style portfolio built with Next.js 15 (App Router + static
-export). Inspired by [daedalOS](https://github.com/DustinBrett/daedalOS) - much
-smaller scope, content-first.
+The portfolio of Farhan Syakir: a desk with one road, on which every work stands
+as a small thing that runs. Its name opens it in a window. Next.js 15, exported to
+static files.
+
+Start with [`docs/design.md`](docs/design.md) for the idea and
+[`docs/architecture.md`](docs/architecture.md) for the code.
 
 ## Quick start
 
@@ -39,6 +42,17 @@ npm run build          # produces ./out (static export)
 
 ## License
 
-Copyright (C) 2026 Muhamad Farhan Syakir (Asweh Debrej). All content and code
-in this repository is licensed under the GNU General Public License v3.0. See
-[LICENSE](./LICENSE) for details.
+Copyright (C) 2026 Muhamad Farhan Syakir (Asweh Debrej).
+
+The source code is licensed under the GNU General Public License v3.0. See
+[LICENSE](./LICENSE).
+
+These are **not** covered by that licence, and all rights are reserved by their
+owners:
+
+- the screenshots in `public/work`, including products of Wira Utama, clients and
+  other studios
+- the texts in `content/`, the resume and `public/resume.pdf`
+
+The fonts in `app/fonts` are under the SIL Open Font License, with a copy beside
+each.

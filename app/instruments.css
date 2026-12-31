@@ -1,0 +1,4313 @@
+/* The first thing in a window: it goes on where the head ends, in the same colour,
+   from edge to edge. Everything a mechanism needs besides that follows, one block each. */
+.instrument {
+  margin: calc(-0.9 * var(--pad) - 1px - var(--up, 0px)) calc(-1 * var(--pad)) 0;
+  /* One pixel over the head, or a hair of paper shows between the two. */
+  border-top: 1px solid var(--pane);
+  background: var(--pane);
+  color: var(--pane-ink);
+  overflow-x: clip;
+}
+.instrument figcaption {
+  max-width: 41em;
+  margin-top: 0.8rem;
+  padding-inline: var(--pad);
+  font-size: 1rem;
+  font-weight: 540;
+  line-height: 1.42;
+}
+.instrument .button {
+  background: #16130c;
+  color: #fff;
+}
+.instrument h2,
+.instrument h2 + * {
+  margin-top: 0;
+}
+.instrument h2 {
+  max-width: none;
+  font-size: clamp(1.45rem, 3.7cqi, 1.9rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.instrument :focus-visible {
+  outline-color: currentColor;
+  box-shadow: none;
+}
+/* A slider nobody sees, over a drawing that shows its value. The drawing gives it a
+   place and a width; the thumb is as tall as the drawing, so a finger finds it anywhere. */
+.instrument [type="range"] {
+  --thumb: 48px;
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: calc(-0.5 * var(--thumb));
+  width: calc(100% + var(--thumb));
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.instrument [type="range"]:active {
+  cursor: grabbing;
+}
+.instrument [type="range"]::-webkit-slider-runnable-track {
+  height: 100%;
+}
+.instrument [type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: 100%;
+}
+.instrument [type="range"]::-moz-range-thumb {
+  width: var(--thumb);
+  height: 100%;
+  border: 0;
+}
+.as-link {
+  min-height: 2rem;
+  font-weight: 760;
+  text-decoration: underline;
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.18em;
+}
+.as-link:hover {
+  text-decoration-thickness: 0.22em;
+}
+
+/* Ritase: a road that bends down to the ground on which the two screens stand. */
+.day {
+  /* One stroke of road. The drawing is as wide as the window. */
+  --lane: calc(100cqi / 18.5);
+}
+.day-road {
+  position: relative;
+  z-index: 1;
+}
+.day-road svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.day-road svg + svg {
+  display: none;
+}
+.day-road path {
+  fill: none;
+}
+.day-road .marks {
+  stroke: #ffd01f;
+  stroke-width: 0.065;
+  stroke-dasharray: 0.32 0.26;
+  stroke-dashoffset: -0.13;
+}
+.day-sign {
+  position: absolute;
+  left: calc(var(--wx) * var(--lane));
+  top: calc(var(--wy) * var(--lane));
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  translate: -50% -50%;
+  cursor: pointer;
+}
+.day-sign input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.day-sign span {
+  padding: 0.24em 0.62em;
+  border-radius: 9em;
+  background: color-mix(in srgb, #fff 20%, #16130c);
+  color: #fff;
+  font-size: clamp(1rem, 2.5cqi, 1.3rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.day-sign:hover span {
+  background: color-mix(in srgb, #fff 34%, #16130c);
+}
+.day-sign :checked + span {
+  background: #ffd01f;
+  color: #16130c;
+}
+.day-sign :focus-visible + span {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.day-ground {
+  margin-top: calc(-1 * var(--lane));
+  padding: calc(var(--lane) + 0.5rem) 0 calc(0.6 * var(--pad));
+  background: #16130c;
+  color: #fff;
+}
+.day-text {
+  padding-inline: var(--pad);
+  font-weight: 560;
+}
+.day-screens {
+  display: grid;
+  grid-template-columns: 1.4fr 0.705fr;
+  gap: clamp(8px, 1.6cqi, 16px);
+  margin-top: 0.9rem;
+  padding-inline: calc(0.55 * var(--pad));
+}
+@container (max-width: 559.98px) {
+  .day {
+    --lane: calc(100cqi / 8.86);
+  }
+  .day-road svg {
+    display: none;
+  }
+  .day-road svg + svg {
+    display: block;
+  }
+  .day-sign {
+    left: calc(var(--nx) * var(--lane));
+    top: calc(var(--ny) * var(--lane));
+  }
+  .day-screens {
+    grid-template-columns: none;
+    gap: 0.9rem;
+    margin-top: 0.9rem;
+    padding: 0;
+  }
+  .day-screens > :first-child img {
+    border-radius: 0;
+  }
+  .day-screens > :last-child {
+    padding-inline: var(--pad);
+  }
+  /* The upper part of the phone, which is where its state is written. */
+  .day-screens > :last-child img {
+    aspect-ratio: 1170 / 690;
+    object-fit: cover;
+    object-position: top;
+  }
+}
+
+/* TanoshiGo: a sheet of paper with tabs, like the notebook its lessons are, and as wide
+   as the cards of the register below it. */
+.lesson {
+  padding: calc(0.1 * var(--pad)) calc(0.3 * var(--pad)) calc(0.5 * var(--pad));
+}
+.lesson-tabs {
+  display: flex;
+  gap: 5px;
+  padding-left: 18px;
+}
+.lesson-tabs button {
+  min-width: 48px;
+  height: 46px;
+  padding-inline: 1rem;
+  border-radius: 12px 12px 0 0;
+  background: color-mix(in oklab, var(--pane) 78%, #00a565);
+  font-weight: 760;
+}
+.lesson-tabs [aria-current] {
+  background: #fff;
+}
+.lesson-tabs :disabled {
+  color: color-mix(in srgb, var(--pane-ink) 62%, var(--pane));
+}
+.lesson-sheet {
+  border-radius: 18px;
+  background: #fff;
+  color: #16130c;
+}
+.lesson-sheet > * {
+  display: grid;
+  height: 100%;
+  padding: calc(0.45 * var(--pad)) calc(0.7 * var(--pad)) calc(0.6 * var(--pad));
+}
+.lesson-letters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+}
+.lesson-letters span {
+  display: block;
+  font-family: var(--font-jp);
+  font-size: min(38cqi, 10.5rem);
+  line-height: 1.1;
+}
+.lesson-letters b {
+  font-size: clamp(1.6rem, 4.4cqi, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.lesson .button {
+  justify-self: end;
+  align-self: end;
+}
+.lesson .button:disabled {
+  background: #e4dfd0;
+  color: #6b6351;
+}
+/* On a low screen the button stands beside the letters, where it still shows. */
+@media (min-width: 1000px) and (max-height: 820px) {
+  .lesson-letters span {
+    font-size: 7rem;
+  }
+}
+@media (max-height: 760px) {
+  @container (min-width: 700px) {
+    .lesson-sheet > :has(> .lesson-letters) {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      align-content: start;
+      column-gap: var(--pad);
+    }
+    .lesson-letters span {
+      font-size: 6.4rem;
+    }
+    .lesson-letters + .button {
+      align-self: center;
+    }
+  }
+}
+.lesson form {
+  display: grid;
+  gap: 0.5rem;
+}
+.lesson-question legend {
+  float: left;
+  width: 2.7em;
+  font-family: var(--font-jp);
+  font-size: clamp(2.6rem, 9cqi, 4.2rem);
+  line-height: 1.15;
+}
+.lesson-question > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 0.35rem;
+}
+.lesson-question label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding-inline: 1.15rem;
+  border-radius: 9em;
+  background: #f1ecdd;
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lesson-question label:hover {
+  background: #e6dfca;
+}
+.lesson-question label:has(:checked) {
+  background: #16130c;
+  color: #fff;
+}
+.lesson-question label[data-mark="right"] {
+  background: #00a565;
+  color: #16130c;
+}
+.lesson-question label[data-mark="wrong"] {
+  background: #ff4326;
+  color: #16130c;
+}
+.lesson-question label:has(:focus-visible) {
+  outline: 3px solid #16130c;
+  outline-offset: 2px;
+}
+.lesson-question input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.lesson-question > p {
+  min-height: 2rem;
+  margin-top: 0.35rem;
+  font-weight: 560;
+}
+.lesson-review {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1rem calc(0.9 * var(--pad));
+}
+.lesson-review > p {
+  font-family: var(--font-jp);
+  font-size: clamp(4.4rem, 17cqi, 8.4rem);
+  line-height: 1.1;
+}
+.lesson-review > div > p:first-child {
+  max-width: 22em;
+  font-size: clamp(1.125rem, 2.7cqi, 1.45rem);
+  font-weight: 560;
+  line-height: 1.35;
+}
+.lesson-review b {
+  font-weight: 800;
+}
+.lesson-review [role="group"] {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 1rem;
+}
+.lesson-review [role="group"] button {
+  min-height: 62px;
+  border-radius: 14px;
+  background: #16130c;
+  color: #fff;
+  font-weight: 760;
+  line-height: 1.25;
+  transition: transform 0.15s var(--pop);
+}
+.lesson-review [role="group"] button:active {
+  transform: scale(0.95);
+}
+.lesson-review [role="group"] :disabled {
+  background: #e4dfd0;
+  color: #6b6351;
+}
+.lesson-review small {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 540;
+}
+.lesson-history {
+  margin-top: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.lesson-history button {
+  margin-left: 0.7rem;
+}
+.lesson figcaption {
+  padding-inline: calc(0.7 * var(--pad));
+}
+@container (max-width: 560px) {
+  .lesson-review {
+    grid-template-columns: 1fr;
+  }
+  .lesson-review [role="group"] {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lesson-question legend {
+    float: none;
+    width: auto;
+  }
+}
+
+/* The four tracks as lanes. A marking is a lesson, a gap is the end of a chapter, and all
+   four have the same scale: 68 units are as long as the longest. */
+.prose .tracks {
+  --u: calc((100cqi - 2 * var(--pad)) / 68);
+  display: grid;
+  gap: 1rem;
+  max-width: none;
+  margin-top: 1.6em;
+}
+.prose .tracks > li {
+  margin: 0;
+  padding: 0;
+  font-weight: 560;
+}
+.prose .tracks > li::before {
+  content: none;
+}
+.tracks b {
+  margin-right: 0.35em;
+  font-weight: 800;
+}
+.tracks div {
+  display: flex;
+  width: max-content;
+  gap: calc(2.2 * var(--u));
+  margin-top: 0.4rem;
+  padding: calc(1.25 * var(--u)) calc(1.6 * var(--u));
+  border-radius: 9em;
+  background: var(--ink);
+}
+.tracks span {
+  display: flex;
+  gap: calc(0.9 * var(--u));
+}
+.tracks i {
+  width: calc(1.6 * var(--u));
+  height: calc(0.62 * var(--u));
+  border-radius: 9em;
+  background: var(--on);
+}
+
+/* Questions, a hundred to a square. Those that are out shrink to a dot. */
+.bank {
+  display: grid;
+  gap: 1.1rem;
+}
+.bank-squares {
+  display: grid;
+  grid: repeat(5, auto) / auto-flow 1fr;
+  gap: 1.1cqi;
+}
+.bank-squares i {
+  aspect-ratio: 1;
+  border-radius: 24%;
+  background: var(--page-ink);
+  transition:
+    scale 0.45s var(--ease),
+    background-color 0.45s;
+}
+.bank-squares [data-out] {
+  scale: 0.42;
+  border-radius: 50%;
+  background: var(--pane);
+}
+.bank-says {
+  display: grid;
+  gap: 0.2rem calc(0.7 * var(--pad));
+}
+.bank-says b {
+  font-size: clamp(2rem, 6cqi, 3rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.bank-says > p {
+  font-weight: 700;
+}
+.bank .choice {
+  --track: var(--page-ink);
+  --track-ink: var(--sheet);
+}
+@container (min-width: 700px) {
+  .bank-says {
+    grid-template-columns: 13.5rem 1fr;
+  }
+}
+
+/* SPBE Toolkit: a staircase that a ball climbs, and what it stands on. */
+.stairs {
+  --low: 2.7rem;
+  --rise: var(--step, clamp(1.1rem, 3.7cqi, 1.9rem));
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  max-width: none;
+}
+.stairs li {
+  height: calc(var(--low) + (var(--n) - 1) * var(--rise));
+  margin: 0;
+  padding: 0.6rem 0 0 0.75rem;
+  background: #16130c;
+  /* Closes the hair between two steps, and between a step and the ground. */
+  box-shadow: 1px 1px #16130c;
+  color: color-mix(in srgb, #fff 66%, #16130c);
+  font-size: clamp(0.8125rem, 2.3cqi, 1.0625rem);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+.stairs li:first-child {
+  padding-left: var(--pad);
+}
+.stairs li[data-on] {
+  color: #fff;
+}
+.stairs b {
+  font-weight: 800;
+}
+.stairs i {
+  --d: clamp(34px, 6cqi, 46px);
+  position: absolute;
+  left: calc((var(--tier) - 0.5) * 20% - var(--d) / 2);
+  bottom: calc(var(--low) + (var(--tier) - 1) * var(--rise));
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  background: #ffd01f;
+  transition:
+    left 0.55s cubic-bezier(0.4, 0, 0.4, 1),
+    bottom 0.55s cubic-bezier(0.3, 2.4, 0.5, 1);
+}
+@container (max-width: 619.98px) {
+  .stairs {
+    --low: 3.3rem;
+  }
+  .stairs li {
+    padding: 0.4rem 0 0 0.6rem;
+    line-height: 1.2;
+  }
+  .stairs li b {
+    display: block;
+  }
+}
+@container (max-width: 349.98px) {
+  .stairs li {
+    padding-left: 0.35rem;
+    font-size: 0.75rem;
+  }
+}
+.proof-box {
+  padding: 0.7rem var(--pad) calc(0.6 * var(--pad));
+  background: #16130c;
+  color: #fff;
+}
+.proof-says {
+  display: grid;
+  grid-template-columns: 4.4rem 1fr;
+  align-items: center;
+  column-gap: 1.2rem;
+  margin-bottom: 0.6rem;
+}
+.proof-says > b {
+  font-size: 2.2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.proof-says p {
+  max-width: 30em;
+  font-weight: 560;
+  line-height: 1.4;
+}
+.proof-item {
+  display: grid;
+  gap: 0.6rem 1.5rem;
+  align-items: center;
+  padding-block: 0.55rem;
+}
+.proof-item > p {
+  max-width: 27em;
+  margin: 0;
+  font-weight: 560;
+  line-height: 1.35;
+}
+.proof .choice {
+  --track: color-mix(in srgb, #fff 20%, #16130c);
+}
+@container (min-width: 620px) {
+  .proof-item {
+    grid-template-columns: 1fr auto;
+  }
+}
+@media (max-height: 760px) {
+  @container (min-width: 700px) {
+    .proof .stairs {
+      --low: 2.1rem;
+    }
+    .proof .stairs li {
+      padding-top: 0.35rem;
+    }
+    .proof-box {
+      padding-top: 0.2rem;
+    }
+    .proof-says {
+      margin-bottom: 0;
+    }
+    .proof-item {
+      padding-block: 0.3rem;
+    }
+  }
+}
+
+/* Thirteen areas with five places each, filled with coins. */
+.mb-result {
+  min-height: 2.7em;
+  font-size: clamp(1.125rem, 2.6cqi, 1.4rem);
+  line-height: 1.35;
+}
+.mb-areas {
+  display: grid;
+  gap: 1.2rem clamp(1.6rem, 5cqi, 3.4rem);
+  margin-top: 0.9rem;
+}
+@container (min-width: 620px) {
+  .mb-areas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.mb-areas h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.mb-row {
+  display: grid;
+  grid-template-columns: 1fr 190px;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+.mb-row > div {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  place-items: center;
+  height: 38px;
+  padding-inline: 2px;
+  border-radius: 19px;
+  background: #16130c;
+  cursor: pointer;
+}
+.mb-row i {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--pane);
+}
+.mb-row i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #fff;
+  transform: scale(0);
+  transition: transform 0.28s var(--pop);
+}
+.mb-row i[data-coin]::before {
+  transform: scale(1);
+}
+/* What the next level is waiting for. */
+.mb-row i[data-wanted]::before {
+  background: #ffd01f;
+  transform: scale(0.56);
+}
+.mb-row div:hover i:not([data-coin], [data-wanted])::before {
+  background: #fff;
+  transform: scale(0.24);
+}
+.mb-row input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.mb-row div:has(:focus-visible) {
+  outline: 3px solid #16130c;
+  outline-offset: 3px;
+}
+/* The narrowest phones: a smaller rack, so that "Requirements" keeps clear of it. */
+@container (max-width: 345px) {
+  .mb-row {
+    grid-template-columns: 1fr 162px;
+    column-gap: 0.6rem;
+  }
+  .mb-row > div {
+    height: 34px;
+  }
+  .mb-row i {
+    width: 23px;
+    height: 23px;
+  }
+}
+
+/* Ritase: a landfill with a gate on each side, and a clock over the road through it. */
+.band:has(.visit) {
+  padding-top: calc(0.55 * var(--pad));
+}
+.visit {
+  --lane: clamp(44px, 6.8cqi, 58px);
+  --in: 43cqi;
+  --out: 84cqi;
+}
+.visit-scene {
+  position: relative;
+  height: calc(4.1 * var(--lane));
+  margin-inline: calc(-1 * var(--pad));
+  overflow: hidden;
+}
+/* The road, and the yard on top of it. */
+.visit-scene::before,
+.visit-scene::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  background: #16130c;
+}
+.visit-scene::before {
+  left: 0;
+  right: 0;
+  height: var(--lane);
+}
+.visit-scene::after {
+  z-index: -1;
+  left: var(--in);
+  width: calc(var(--out) - var(--in));
+  height: 100%;
+  border-radius: calc(0.7 * var(--lane)) calc(0.7 * var(--lane)) 0 0;
+}
+.visit-scene {
+  z-index: 0;
+}
+.visit-scene h2 {
+  position: absolute;
+  left: var(--pad);
+  bottom: calc(1.45 * var(--lane));
+  max-width: min-content;
+}
+.visit-clock {
+  position: absolute;
+  left: calc(var(--in) + 0.55 * var(--lane));
+  bottom: calc(1.18 * var(--lane));
+  color: #ffd01f;
+  font-size: calc(2.35 * var(--lane));
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  white-space: nowrap;
+}
+.visit-clock small {
+  margin-left: 0.28em;
+  font-size: 0.36em;
+  letter-spacing: -0.01em;
+}
+/* The two gates. They open for the truck and close behind it. */
+.visit-scene i {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--in) - 0.08 * var(--lane));
+  bottom: calc(0.06 * var(--lane));
+  width: calc(0.16 * var(--lane));
+  height: calc(0.94 * var(--lane));
+  border-radius: 1em;
+  background: #fff;
+  transform-origin: 50% 0.08em;
+}
+.visit-scene i + i {
+  left: calc(var(--out) - 0.08 * var(--lane));
+}
+.visit-scene[data-at="inside"] i:first-of-type {
+  animation: gate 1.35s var(--ease);
+}
+.visit-scene[data-at="gone"]:not([data-back]) i:last-of-type {
+  animation: gate 1.25s var(--ease);
+}
+@keyframes gate {
+  25%,
+  60% {
+    transform: rotate(84deg);
+  }
+}
+.visit-scene svg {
+  --at: calc(var(--in) - 1.35 * var(--lane));
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  bottom: calc(0.16 * var(--lane));
+  height: calc(0.68 * var(--lane));
+  overflow: visible;
+  transform: translateX(calc(var(--at) - 50%));
+  transition: transform 1.15s cubic-bezier(0.45, 0.05, 0.25, 1);
+  animation: arrive 0.8s var(--ease) backwards;
+}
+@keyframes arrive {
+  from {
+    transform: translateX(calc(-1.2 * var(--lane)));
+  }
+}
+.visit-scene[data-at="inside"] svg {
+  --at: calc(0.5 * (var(--in) + var(--out)));
+}
+.visit-scene[data-at="gone"] svg {
+  --at: calc(100cqi + 1.4 * var(--lane));
+  transition: transform 1s cubic-bezier(0.5, 0, 0.6, 1);
+}
+.visit-scene[data-back] svg {
+  --at: calc(-1.4 * var(--lane));
+}
+.visit-desk {
+  display: grid;
+  gap: 1rem 2.6rem;
+  margin-top: 1.1rem;
+}
+.visit-desk .stacked p {
+  max-width: 25em;
+  font-weight: 560;
+  line-height: 1.42;
+}
+.visit-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 0.9rem;
+}
+.visit dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.visit dt {
+  font-weight: 640;
+}
+.visit dd {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.visit figcaption {
+  margin-top: 1rem;
+  font-size: 1rem;
+  font-weight: 540;
+}
+@container (min-width: 620px) {
+  .visit-desk {
+    grid-template-columns: 1fr 13.5rem;
+  }
+}
+@container (max-width: 619.98px) {
+  .visit {
+    --in: 47cqi;
+    --out: 91cqi;
+  }
+  .visit-clock {
+    left: calc(var(--in) + 0.36 * var(--lane));
+    font-size: min(1.75 * var(--lane), 18.5cqi);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visit-scene :is(i, svg):nth-child(n) {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* TruckScale: a deck in the road, the number it gives, and the ticket. */
+.weigh {
+  --lane: clamp(84px, 15cqi, 132px);
+  --n: clamp(4rem, 23cqi, 8rem);
+  padding-bottom: calc(0.5 * var(--pad));
+}
+.weigh-road {
+  position: relative;
+  height: var(--lane);
+  overflow: hidden;
+  background: #16130c;
+}
+.weigh-road::before {
+  content: "";
+  position: absolute;
+  inset: calc(0.4675 * var(--lane)) 0 auto;
+  height: calc(0.065 * var(--lane));
+  background: #ffd01f;
+  mask: var(--dash) 50% 50% / calc(0.58 * var(--lane)) 100% repeat-x;
+}
+/* The deck: a plate of its own between two joints, and a line to stop at on both ends. */
+.weigh-road i {
+  --joint: calc(0.07 * var(--lane));
+  position: absolute;
+  inset: 0 calc(50% - var(--deck) / 2 * var(--lane));
+  border: solid var(--pane);
+  border-width: 0 var(--joint);
+  background:
+    linear-gradient(#ffd01f 0 0) 0 50% / var(--joint) 78%,
+    linear-gradient(#ffd01f 0 0) 100% 50% / var(--joint) 78%,
+    #2d2a22;
+  background-repeat: no-repeat;
+  background-origin: padding-box;
+}
+.weigh-road button {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(calc(-50% + var(--x, 0) * var(--lane)), -50%) scaleX(var(--heading, 1));
+}
+.weigh-road svg {
+  display: block;
+  width: calc(2.24 * var(--lane));
+}
+.weigh-road rect:nth-child(2) {
+  transform-origin: 100% 50%;
+}
+.weigh-road [data-empty] rect:nth-child(2) {
+  visibility: hidden;
+}
+.weigh-road :focus-visible {
+  outline-color: #fff;
+  box-shadow: none;
+}
+.weigh-desk {
+  display: grid;
+  gap: 0.8rem;
+  align-items: start;
+  padding: 1.1rem var(--pad) 0;
+}
+.weigh-number {
+  min-width: 3.72em;
+  max-width: none;
+  font-size: var(--n);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  white-space: nowrap;
+}
+.weigh-number small {
+  margin-left: 0.3em;
+  font-size: 0.33em;
+  letter-spacing: -0.01em;
+}
+.weigh-act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.6rem;
+}
+.weigh-act .stacked {
+  flex: 1 1 16rem;
+}
+.weigh-act .stacked p {
+  max-width: 24em;
+  font-weight: 560;
+  line-height: 1.4;
+}
+.weigh .button[aria-disabled="true"] {
+  background: color-mix(in srgb, #fff 24%, var(--pane));
+  color: #fff;
+  cursor: default;
+}
+.weigh-ticket {
+  position: relative;
+  margin-inline: -17px;
+  padding: 0.6rem 17px 0.5rem;
+  overflow: hidden;
+}
+/* Fan-fold paper. It comes up line by line, as it does out of a dot matrix printer. */
+.weigh-ticket::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, var(--pane) 2.8px, transparent 3.3px) 0 0 / 13px 17px repeat-y,
+    radial-gradient(circle, var(--pane) 2.8px, transparent 3.3px) 100% 0 / 13px 17px repeat-y,
+    #fff;
+  transform: translateY(101%);
+}
+.weigh-ticket[data-printed]::before {
+  transform: none;
+  transition: transform 1s steps(9, end) 0.25s;
+}
+.weigh-ticket[data-printed] {
+  color: #16130c;
+  transition: color 0s 0.9s;
+}
+.weigh-ticket > * {
+  position: relative;
+}
+.weigh-ticket dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.weigh-ticket dt {
+  font-weight: 640;
+}
+.weigh-ticket dd {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.weigh-ticket [data-open] dd {
+  font-size: 1.0625rem;
+  font-weight: 560;
+  letter-spacing: 0;
+  line-height: 1.835;
+}
+.weigh-ticket > p {
+  max-width: none;
+  margin-top: 0.2rem;
+  font-size: 0.9375rem;
+  visibility: hidden;
+}
+.weigh-ticket[data-printed] > p {
+  visibility: visible;
+  transition: visibility 0s 0.45s;
+}
+@container (max-width: 619.98px) {
+  .weigh-ticket > p {
+    display: none;
+  }
+}
+@container (min-width: 620px) {
+  .weigh {
+    --n: clamp(5rem, 14.2cqi, 9.4rem);
+  }
+  .weigh-desk {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: clamp(1.6rem, 5cqi, 3.4rem);
+  }
+  .weigh-act {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-height: 760px) {
+  @container (min-width: 620px) {
+    .weigh {
+      --lane: 64px;
+      --n: 5.4rem;
+    }
+    .weigh-desk {
+      row-gap: 0.35rem;
+      padding-top: 0.6rem;
+    }
+    .weigh-ticket {
+      padding-block: 0.3rem;
+    }
+    .weigh-ticket dl > div {
+      height: 1.75rem;
+    }
+  }
+}
+
+/* The same number, a day later. */
+.old-visit {
+  --n: clamp(4.6rem, 20cqi, 8.4rem);
+  display: grid;
+  gap: 1.1rem clamp(1.6rem, 5cqi, 3.4rem);
+  align-items: center;
+}
+.old-visit .stacked p {
+  max-width: 24em;
+  font-weight: 560;
+  line-height: 1.42;
+}
+/* A load that never existed is crossed out. */
+.old-visit .weigh-number {
+  justify-self: start;
+  min-width: 0;
+  background: linear-gradient(#ffd01f, #ffd01f) 0 56% / 0 0.09em no-repeat;
+}
+.old-visit[data-false] .weigh-number {
+  background-size: 100% 0.09em;
+  transition: background-size 0.4s var(--ease) 0.7s;
+}
+/* Two answers that each do something, so they are buttons. */
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.answers label {
+  position: relative;
+}
+.answers input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.answers span {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.3em;
+  border-radius: 9em;
+  background: #16130c;
+  color: #fff;
+  font-weight: 760;
+}
+.answers :checked + span {
+  background: #ffd01f;
+  color: #16130c;
+}
+.answers :focus-visible + span {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+@container (min-width: 700px) {
+  .old-visit {
+    --n: clamp(5rem, 13.4cqi, 9rem);
+    grid-template-columns: calc(3.9 * var(--n)) 1fr;
+  }
+  .old-visit .answers {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Two scales and their cables. The black ground at the foot of the field is the computer. */
+.cables {
+  --cord: 34px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--pad);
+}
+.cable p {
+  max-width: none;
+  font-weight: 640;
+}
+.cable b {
+  display: block;
+  font-size: clamp(2.6rem, 11.4cqi, 7.4rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.cable small {
+  margin-left: 0.24em;
+  font-size: 0.36em;
+  letter-spacing: 0;
+}
+.cable:not([data-in]) small {
+  visibility: hidden;
+}
+.cable label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  height: 7.4rem;
+  margin: 0.9rem 0 -2px;
+  padding-left: calc(var(--cord) + 1rem);
+  font-weight: 760;
+  cursor: pointer;
+}
+.cable label:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 0.13em;
+  text-underline-offset: 0.2em;
+}
+.cable input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+/* The upper half ends in a plug, the lower half is where it belongs. */
+.cable i,
+.cable label::after {
+  position: absolute;
+  left: 0;
+  width: var(--cord);
+  background: #16130c;
+  pointer-events: none;
+}
+.cable label::after {
+  content: "";
+  bottom: 0;
+  height: 32%;
+  border-radius: 9em 9em 0 0;
+}
+.cable i {
+  z-index: 1;
+  top: 0;
+  height: 48%;
+  border-radius: 9em;
+  transition: height 0.28s var(--ease);
+}
+.cable[data-in] i {
+  height: 92%;
+}
+.cable i::before {
+  content: "";
+  position: absolute;
+  inset: auto 5px 5px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffd01f;
+}
+.cable label:has(:focus-visible) {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+.cables-say {
+  grid-column: 1 / -1;
+  align-items: center;
+  margin: 0 calc(-1 * var(--pad)) calc(-0.85 * var(--pad));
+  padding: 1.2rem var(--pad) 1.3rem;
+  background: #16130c;
+  color: #fff;
+}
+.cables-say p {
+  max-width: 36em;
+  font-weight: 560;
+  line-height: 1.42;
+}
+
+/* Thirteen bytes, and what they say. */
+.bytes ol {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 5px;
+  max-width: none;
+  font-variant-numeric: tabular-nums;
+}
+.prose .bytes li {
+  position: relative;
+  height: 5.4rem;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #16130c;
+  color: #fff;
+  line-height: 1;
+}
+.bytes li > * {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s var(--ease) calc(var(--i) * 45ms);
+}
+.bytes li span {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+/* What a byte stands for comes up from below, and the byte makes room. */
+.bytes li b {
+  top: 1.9rem;
+  background: #fff;
+  color: #16130c;
+  font-size: 0.8125rem;
+  font-weight: 640;
+  transform: translateY(101%);
+}
+.bytes [data-sign] b {
+  background: #ffd01f;
+  font-size: 2rem;
+  font-weight: 800;
+}
+.bytes[data-read] li span {
+  transform: translateY(-1.75rem) scale(0.72);
+}
+.bytes[data-read] li b {
+  transform: none;
+}
+.bytes > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.4rem;
+  margin-top: 1.2rem;
+}
+.bytes .stacked {
+  flex: 1 1 17rem;
+  align-items: center;
+}
+.bytes .stacked p {
+  max-width: 26em;
+  font-weight: 560;
+  line-height: 1.4;
+}
+@container (max-width: 619.98px) {
+  .bytes ol {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+  }
+  .bytes li b {
+    font-size: 0.75rem;
+  }
+}
+
+/* Robotic arm: everything it can reach is a piece of road, and the floor holds the plan. */
+.bench {
+  padding-bottom: calc(0.5 * var(--pad));
+}
+.bench-top {
+  position: relative;
+  padding-inline: var(--pad);
+}
+/* Where the tip cannot go, still dark enough for the arm to stand out. */
+.bench-dome {
+  fill: color-mix(in srgb, var(--pane) 38%, #16130c);
+}
+.bench-fore {
+  stroke: var(--pane);
+}
+.bench-stage {
+  position: relative;
+  width: min(100% + 2 * var(--pad), 59cqi);
+  margin: 0 50% -1px;
+  translate: -50%;
+}
+.bench-stage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.bench-target {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  margin: -28px;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+.bench-target::before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border-radius: 50%;
+  background: #ffd01f;
+  transition: scale 0.2s var(--pop);
+}
+.bench-target:hover::before {
+  scale: 1.25;
+}
+.bench-target:active {
+  cursor: grabbing;
+}
+.bench-target:active::before {
+  scale: 1.45;
+}
+.bench-target:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -9px;
+  box-shadow: none;
+  border-radius: 50%;
+}
+.bench-plan {
+  position: relative;
+  padding: 0.75rem var(--pad) 1.3rem;
+  background: #16130c;
+  color: #fff;
+}
+.bench-plan > p:first-child {
+  max-width: none;
+  min-height: 3.2em;
+  font-weight: 560;
+  line-height: 1.4;
+}
+.bench-plan dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 2rem;
+}
+.bench-plan dl > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.bench-plan dl > div::before {
+  content: "";
+  align-self: center;
+  width: 1.1rem;
+  height: 0.5rem;
+  border-radius: 9em;
+  background: var(--j);
+}
+[data-joint="a1"] {
+  --j: #fff;
+}
+[data-joint="a2"] {
+  --j: var(--pane);
+}
+.bench-plan dt {
+  font-weight: 560;
+}
+.bench-plan dd {
+  min-width: 2.8em;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.bench-plan dl > div:last-child {
+  margin-left: auto;
+}
+.bench-plan dl > div:last-child::before {
+  content: none;
+}
+.bench-plan dl > div:last-child dd {
+  min-width: 0;
+}
+.bench-chart {
+  position: relative;
+  height: 4.6rem;
+  margin: 0.55rem 9px 0;
+}
+.bench-chart svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bench-chart path {
+  fill: none;
+  stroke: var(--j);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.bench-chart i {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: -10px;
+  border-radius: 50%;
+  background: #ffd01f;
+}
+.bench-plan :focus-visible {
+  outline-color: #fff;
+  box-shadow: none;
+}
+@container (max-width: 619.98px) {
+  .bench-stage {
+    width: calc(100% + 2 * var(--pad));
+  }
+  .bench-top .button {
+    margin-top: 6px;
+  }
+  .bench-chart {
+    height: 7.5rem;
+  }
+  .bench-plan dl > div:last-child {
+    margin-left: 1.6rem;
+  }
+}
+@container (min-width: 480px) and (max-width: 619.98px) {
+  /* All the controls in one row, and an arm that is in sight at once in a low window. */
+  .bench-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 0.7rem;
+  }
+  .bench-top .button {
+    min-height: 44px;
+    margin: 0;
+  }
+  .bench-stage {
+    width: 66cqi;
+    margin: 0 auto -1px;
+    translate: none;
+  }
+}
+@container (min-width: 620px) {
+  /* The controls stand in the two corners the arm leaves free. */
+  .bench-top .choice {
+    position: absolute;
+    z-index: 1;
+    left: var(--pad);
+    top: 0;
+  }
+  .bench-top .choice > div {
+    flex-direction: column;
+  }
+  .bench-top .button {
+    position: absolute;
+    z-index: 1;
+    right: var(--pad);
+    top: 0;
+  }
+  .bench-plan > p:first-child {
+    min-height: 1.4em;
+    margin-bottom: 0.25rem;
+  }
+}
+
+/* The two elbows, one beside the other on every screen. */
+.elbows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.prose .elbows .detail {
+  margin: 0;
+}
+
+/* The message with a whole move. The pair that is being played is lit. */
+.message > p {
+  max-width: none;
+  margin: 0;
+  padding: 1.1rem 1.3rem 1.2rem;
+  border-radius: 1.1rem;
+  background: #16130c;
+  color: #fff;
+  font-size: clamp(1rem, 2.3cqi, 1.125rem);
+  font-weight: 540;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.72;
+}
+.message i {
+  padding: 0.1em 0.24em;
+  margin-inline: -0.24em;
+  border-radius: 0.45em;
+  font-style: normal;
+  white-space: nowrap;
+}
+.message i[data-on] {
+  background: #ffd01f;
+  color: #16130c;
+}
+.message > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 2rem;
+  margin-top: 1.1rem;
+}
+.message dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 2.2rem;
+  margin: 0;
+}
+.message dt {
+  font-weight: 560;
+}
+.message dd {
+  margin: 0;
+  font-size: clamp(1.7rem, 4.4cqi, 2.2rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.message figcaption {
+  max-width: 41em;
+  margin-top: 0.9rem;
+  font-weight: 540;
+  line-height: 1.45;
+}
+
+/* Thesis: six scales painted on two roads, and everybody who took part standing on them. */
+.scales {
+  --cols: 2;
+  --gap: 1.25rem;
+  /* A sixth of a scale, and a ball that nearly fills it. */
+  --cell: calc(((100cqi - 2 * var(--pad) - (var(--cols) - 1) * var(--gap)) / var(--cols)) / 6);
+  --d: calc(0.84 * var(--cell));
+  --lane: clamp(1.9rem, 4.6cqi, 2.3rem);
+  padding-bottom: calc(0.5 * var(--pad));
+}
+.scales .choice {
+  padding-inline: var(--pad);
+}
+.scales-says {
+  margin-top: 0.9rem;
+  padding-inline: var(--pad);
+}
+.scales-says p {
+  max-width: none;
+  font-size: clamp(1.25rem, 3.1cqi, 1.6rem);
+  font-weight: 760;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+}
+.scales-rows {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 1.1rem var(--gap);
+  align-items: end;
+  margin-top: 1.1rem;
+  padding-inline: var(--pad);
+}
+.scales-rows > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+/* The name comes after the scale for the eye, and before it for the ear. */
+.scales-rows > div > b {
+  order: 3;
+  margin-top: 0.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.scales-stage {
+  position: relative;
+  height: calc(var(--high) * var(--d));
+}
+.scales-stage > span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--cell);
+  height: var(--d);
+  transform: translate(calc(var(--v) * 100%), calc(var(--k) * -100%));
+  transition: transform 0.6s cubic-bezier(0.45, 0, 0.3, 1) calc(var(--i) * 60ms);
+}
+.scales-stage i {
+  display: block;
+  width: var(--d);
+  height: var(--d);
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #16130c;
+  transition: scale 0.35s var(--ease);
+}
+.scales-stage [data-gone] i {
+  scale: 0;
+}
+/* Two names for one hop, so that it starts again on every press. */
+.scales[data-way="counted"] .scales-stage i {
+  animation: scales-over 0.6s calc(var(--i) * 60ms);
+}
+.scales[data-way="chosen"] .scales-stage i {
+  animation: scales-back 0.6s calc(var(--i) * 60ms);
+}
+@keyframes scales-over {
+  50% {
+    transform: translateY(-62%);
+  }
+}
+@keyframes scales-back {
+  50% {
+    transform: translateY(-62%);
+  }
+}
+/* Only once the last ball has left. */
+.scales-stage em {
+  animation: appear 0.2s 0.85s backwards;
+  position: absolute;
+  left: 0;
+  bottom: 0.5rem;
+  font-style: normal;
+  font-weight: 540;
+  line-height: 1.2;
+}
+.scales-road {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: center;
+  height: var(--lane);
+  color: #fff;
+  font-size: clamp(0.95rem, 2.3cqi, 1.125rem);
+  font-weight: 760;
+  text-align: center;
+}
+/* The road goes on under every scale and past both edges of the window. */
+.scales-road::before {
+  content: "";
+  position: absolute;
+  inset: 0 -100cqi;
+  background: #16130c;
+}
+/* Over the roads of its neighbours too. */
+.scales-road span {
+  position: relative;
+  z-index: 1;
+  line-height: 1;
+}
+/* Nobody could choose a 0. */
+.scales-road span:first-child {
+  transition: opacity 0.3s;
+}
+.scales[data-way="chosen"] .scales-road span:first-child {
+  opacity: 0;
+}
+@container (max-width: 359.98px) {
+  .scales {
+    --gap: 0.8rem;
+  }
+  .scales-rows > div > b,
+  .scales-stage em {
+    font-size: 0.875rem;
+  }
+}
+@container (min-width: 620px) {
+  .scales {
+    --cols: 3;
+    --gap: 2rem;
+  }
+}
+
+/* Thesis: four papers of one agency, and the five levels as the regulation puts them. */
+.case dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.case dl > div {
+  padding: 0.8rem 1rem 0.9rem;
+  border-radius: 3px;
+  background: #fff;
+  color: #16130c;
+}
+.case dt {
+  font-weight: 800;
+}
+.case dd {
+  margin: 0;
+  font-weight: 480;
+  line-height: 1.4;
+}
+.case h3 {
+  margin: 1.5rem 0 0.7rem;
+  font-size: clamp(1.25rem, 3.1cqi, 1.6rem);
+  font-weight: 800;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+}
+.case label {
+  position: relative;
+  display: block;
+}
+.case label + label {
+  margin-top: 6px;
+}
+.case input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  cursor: pointer;
+}
+/* Room at the right for the two people who chose the same level. */
+.case label > span {
+  --d: 1.65rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.4rem calc(2 * var(--d) + 1.9rem) 0.4rem 1.25rem;
+  border-radius: 24px;
+  background: #16130c;
+  color: #fff;
+  font-weight: 540;
+  line-height: 1.3;
+}
+.case label b {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.case label:hover > span {
+  background: color-mix(in srgb, #fff 14%, #16130c);
+}
+.case :checked + span {
+  background: #ffd01f !important;
+  color: #16130c;
+}
+.case :focus-visible + span {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.case label i {
+  position: absolute;
+  top: calc(50% - var(--d) / 2);
+  right: 0.95rem;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  background: currentColor;
+  animation: case-in 0.4s calc(var(--i) * 120ms) var(--pop) backwards;
+}
+.case label i + i {
+  right: calc(1.2rem + var(--d));
+}
+@keyframes case-in {
+  from {
+    scale: 0;
+  }
+}
+.case-says {
+  margin-top: 1rem;
+}
+.case-says p {
+  max-width: 36em;
+  font-weight: 640;
+}
+
+/* Heavy equipment: what the office can tell, on the black of the road, and the switches out in
+   the field. The machine paints its own day behind it. */
+.watch {
+  --lane: clamp(64px, 11.4cqi, 96px);
+  padding-bottom: calc(0.5 * var(--pad));
+}
+.watch-office {
+  padding: 0.9rem 0 1rem;
+  background: #16130c;
+  color: #fff;
+}
+.watch-says {
+  display: grid;
+  gap: 0.3rem 1.8rem;
+  align-items: center;
+  padding: 0 var(--pad) 1rem;
+}
+[data-seen="working"],
+[data-doing="working"] {
+  --c: var(--pane);
+}
+[data-seen="idling"],
+[data-doing="idling"] {
+  --c: #fff;
+}
+[data-seen="off"],
+[data-doing="off"] {
+  --c: #998f79;
+}
+[data-seen="offline"] {
+  --c: #ff4326;
+}
+.watch .watch-says p:first-child {
+  min-width: 4em;
+  color: var(--c);
+  font-size: clamp(3.9rem, 12.4cqi, 6.4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+.watch .watch-says p:last-child {
+  min-height: 5.6em;
+  font-weight: 560;
+  line-height: 1.4;
+}
+.watch-day {
+  position: relative;
+  height: var(--lane);
+  overflow: hidden;
+}
+.watch-day::before {
+  content: "";
+  position: absolute;
+  inset: calc(0.4675 * var(--lane)) 0 auto;
+  height: calc(0.065 * var(--lane));
+  background: var(--pane);
+  mask: var(--dash) 0 50% / calc(0.58 * var(--lane)) 100% repeat-x;
+}
+/* The day ends before the road does: the machine needs somewhere to stand at six. */
+.watch-day,
+.watch-hours {
+  --w: 81%;
+}
+.watch-day i {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--i) / 24 * var(--w));
+  width: calc(var(--w) / 24 + 1px);
+}
+.watch-day [data-heard] {
+  background: var(--c);
+  transform-origin: 0 50%;
+  animation: paint 0.42s var(--ease) backwards;
+}
+@keyframes paint {
+  from {
+    transform: scaleX(0);
+  }
+}
+.watch-day svg {
+  --body: #fff;
+  --tracks: var(--pane);
+
+  position: absolute;
+  left: calc(var(--i) / 24 * var(--w) + 0.08 * var(--lane));
+  top: 7%;
+  height: 86%;
+  overflow: visible;
+  transition: left 0.42s var(--ease);
+  animation: drive-in 0.75s linear 0.3s backwards;
+}
+@keyframes drive-in {
+  from {
+    left: calc(0.08 * var(--lane));
+  }
+}
+/* On opening, the machine drives through its morning. */
+.watch-day i:nth-child(-n + 6) {
+  animation-delay: calc(0.3s + var(--i) * 0.11s);
+}
+/* Nobody knows where it is now. */
+.watch-day [data-lost] {
+  --body: #998f79;
+  --tracks: #5d5646;
+}
+/* One scoop for every half hour of work. Two names, so that it starts again. */
+.dig-0 {
+  animation: dig-0 1.1s ease-in-out;
+}
+.dig-1 {
+  animation: dig-1 1.1s ease-in-out;
+}
+@keyframes dig-0 {
+  30% {
+    transform: rotate(-38deg);
+  }
+  65% {
+    transform: rotate(30deg);
+  }
+}
+@keyframes dig-1 {
+  30% {
+    transform: rotate(-38deg);
+  }
+  65% {
+    transform: rotate(30deg);
+  }
+}
+.watch-hours {
+  position: relative;
+  height: 1.9rem;
+  font-size: 0.9375rem;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+}
+.watch-hours span {
+  position: absolute;
+  left: calc(var(--i) / 24 * var(--w));
+  top: 0.4rem;
+  translate: -50%;
+}
+.watch-hours span:first-child {
+  translate: 0.5rem;
+}
+.watch dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.2rem 1rem;
+  margin-top: 0.7rem;
+  padding-inline: var(--pad);
+}
+.watch dl > div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.watch dl > div::before {
+  content: "";
+  width: 1.1rem;
+  height: 0.75rem;
+  border-radius: 4px;
+  background: var(--c);
+}
+/* Nothing was heard: the bare road, with one of its dashes. */
+.watch dl > [data-doing="blank"]::before {
+  height: 0.25rem;
+  background: var(--pane);
+}
+.watch dl dt {
+  font-weight: 560;
+}
+.watch dl dd {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.watch-site {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1rem;
+  padding: 0.9rem var(--pad) 0;
+}
+.watch-site h2 {
+  grid-column: 1 / -1;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.watch-site button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 46px;
+  font-weight: 640;
+  white-space: nowrap;
+}
+.watch-site i {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  border-radius: 14px;
+  background: #fff;
+  transition: background 0.2s;
+}
+.watch-site i::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #16130c;
+  transition:
+    transform 0.22s var(--pop),
+    background 0.2s;
+}
+.watch-site [aria-checked="true"] i {
+  background: #16130c;
+}
+.watch-site [aria-checked="true"] i::before {
+  background: #ffd01f;
+  transform: translateX(20px);
+}
+@container (max-width: 345px) {
+  .watch dl {
+    column-gap: 0.6rem;
+    font-size: 0.9375rem;
+  }
+  .watch dl > div {
+    gap: 0.35rem;
+  }
+  .watch dl > div::before {
+    width: 0.8rem;
+  }
+  .watch-site {
+    column-gap: 0.5rem;
+  }
+  .watch-site button {
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+  }
+  .watch-site i {
+    width: 44px;
+  }
+  .watch-site [aria-checked="true"] i::before {
+    transform: translateX(16px);
+  }
+}
+@container (min-width: 480px) {
+  .watch-says {
+    grid-template-columns: auto 1fr;
+  }
+  .watch .watch-says p:first-child {
+    font-size: clamp(4rem, 12.4cqi, 6.4rem);
+  }
+  .watch .watch-says p:last-child {
+    align-content: center;
+  }
+  .watch-site {
+    grid-template-columns: repeat(3, auto);
+    column-gap: 0.6rem;
+  }
+}
+@container (min-width: 620px) {
+  .watch dl {
+    display: flex;
+    column-gap: 1.5rem;
+  }
+  .watch dl dd {
+    min-width: 3.4em;
+  }
+  .watch-site {
+    justify-content: start;
+    column-gap: 2rem;
+  }
+}
+@container (min-width: 780px) {
+  .watch-site {
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+    column-gap: 0.5rem;
+  }
+  .watch-site button {
+    gap: 0.4rem;
+    font-size: min(1.0625rem, 1.98cqi);
+  }
+}
+/* A low screen: a smaller word leaves its reasons more room, and the switches come into view. */
+@media (max-height: 760px) {
+  @container (min-width: 480px) {
+    .watch {
+      --lane: 60px;
+    }
+    .watch-office {
+      padding-block: 0.6rem 0.8rem;
+    }
+    .watch-says {
+      padding-bottom: 0.6rem;
+    }
+    .watch .watch-says p:first-child {
+      font-size: 4.2rem;
+    }
+    .watch dl {
+      margin-top: 0.3rem;
+    }
+    .watch-site {
+      padding-top: 0.5rem;
+    }
+  }
+}
+
+/* Housing prices: a road of asking prices, cut where the two price classes meet. The white
+   piece is as wide as the best model was off, on both sides of the price. */
+.ask {
+  --lane: clamp(64px, 11cqi, 92px);
+  padding-bottom: calc(0.5 * var(--pad));
+}
+.ask dl {
+  display: grid;
+  gap: 0.7rem clamp(20px, 5cqi, 56px);
+  padding-inline: var(--pad);
+}
+.ask dt {
+  font-weight: 640;
+}
+.ask dd {
+  font-size: clamp(2.3rem, 6.3cqi, 3.3rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.ask-road {
+  /* Where the two pieces of the road end, and the gap between them. */
+  --gap: 8px;
+  position: relative;
+  margin: 1.1rem var(--pad) 0;
+  padding-top: 2.1rem;
+}
+.ask-road > p {
+  position: absolute;
+  top: 0;
+  left: calc(var(--cut) * 100% + 0.5 * var(--gap));
+  padding: 0.15em 0.6em;
+  border-radius: 9em;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.ask-road > p[data-of="medium"] {
+  translate: calc(-100% - var(--gap));
+}
+.ask-road > [data-on] {
+  background: #16130c;
+  color: #fff;
+}
+.ask-lane {
+  position: relative;
+  height: var(--lane);
+}
+.ask-lane i {
+  position: absolute;
+  inset-block: 0;
+}
+.ask-lane [data-of] {
+  background: #16130c;
+}
+.ask-lane [data-of="medium"] {
+  left: calc(-1 * var(--pad));
+  right: calc((1 - var(--cut)) * 100% + 0.5 * var(--gap));
+}
+.ask-lane [data-of="high"] {
+  left: calc(var(--cut) * 100% + 0.5 * var(--gap));
+  right: calc(-1 * var(--pad));
+}
+.ask-span {
+  left: calc((var(--at) - var(--miss)) * 100%);
+  width: calc(var(--miss) * 200%);
+  background: #fff;
+}
+.ask-pin {
+  left: calc(var(--at) * 100%);
+  width: 8px;
+  translate: -50%;
+  background: #ffd01f;
+  outline: 3px solid #16130c;
+}
+.ask-pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 32px;
+  height: 32px;
+  border: 3px solid #16130c;
+  border-radius: 50%;
+  background: #ffd01f;
+  translate: -50% 50%;
+}
+.ask-road [type="range"] {
+  left: calc(0.0043 * 100% - 0.5 * var(--thumb));
+  width: calc(0.8652 * 100% + var(--thumb));
+}
+.ask-road:has(:focus-visible) .ask-pin::after {
+  outline: 3px solid #16130c;
+  outline-offset: 3px;
+}
+.ask-ticks {
+  position: relative;
+  height: 1.5rem;
+  margin-top: 1.45rem;
+  font-size: 0.9375rem;
+  font-weight: 640;
+}
+.ask-ticks span {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  translate: -50%;
+  white-space: nowrap;
+}
+.ask figcaption {
+  margin-top: 0.9rem;
+}
+@container (min-width: 560px) {
+  .ask dl {
+    grid-template-columns: auto auto;
+    justify-content: start;
+  }
+  .ask dl > div:first-child {
+    min-width: 36cqi;
+  }
+}
+
+@container (max-width: 480px) {
+  .ask-road > p {
+    padding-inline: 0.3em;
+    font-size: 0.875rem;
+  }
+}
+@media (max-height: 760px) and (min-width: 1000px) {
+  .ask {
+    --lane: 58px;
+  }
+  .ask dd {
+    font-size: 2.6rem;
+  }
+  .ask-road {
+    margin-top: 0.5rem;
+  }
+}
+
+/* In-Jabar: a report on the road between two people. It stands with whoever has to act. */
+.monthly {
+  --w: min(27rem, 54cqi);
+  --lane: clamp(50px, 7.6cqi, 62px);
+  --mark: 38px;
+  padding-bottom: calc(0.5 * var(--pad));
+}
+.monthly-stage {
+  position: relative;
+}
+.monthly-run {
+  width: calc(100% - 2 * var(--pad) - var(--w));
+  margin-inline: var(--pad);
+  transition: transform 0.75s cubic-bezier(0.5, 0, 0.2, 1);
+}
+[data-at="auditor"] .monthly-run {
+  transform: translateX(100%);
+}
+.monthly-sheet {
+  width: var(--w);
+  padding: 0.7rem 1rem 0.5rem 1.3rem;
+  border-radius: 14px 14px 0 0;
+  background: #fff;
+  color: #16130c;
+  transform-origin: 0 100%;
+  transition: transform 0.4s var(--ease);
+}
+/* A refused report tilts, on the desk as well as in here. */
+[data-stage="returned"] .monthly-sheet {
+  transform: rotate(-2deg);
+  transition-delay: 0.6s;
+}
+.monthly-sheet > p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: none;
+  padding-right: 0.3rem;
+  white-space: nowrap;
+}
+.monthly-sheet b {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.monthly-sheet > p span {
+  font-weight: 640;
+}
+.prose .monthly li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 45px;
+  margin: 0;
+  padding: 0;
+  font-weight: 680;
+  line-height: 1.2;
+}
+.prose .monthly li::before {
+  content: none;
+}
+.monthly li > span {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1;
+  align-items: baseline;
+  column-gap: 0.55rem;
+}
+.monthly small {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.monthly li > button:not(.button),
+.monthly li > i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.monthly li > .button {
+  min-height: 40px;
+  padding-inline: 1rem;
+}
+/* An answer that has not been given is only a shape on the paper. */
+.monthly [aria-pressed="false"] circle {
+  fill: #ece6d6;
+}
+.monthly [aria-pressed="false"] path {
+  stroke: #6b6351;
+}
+.monthly [aria-pressed="false"]:hover circle {
+  fill: #ddd5bf;
+}
+.monthly li :focus-visible {
+  outline-color: #16130c;
+}
+.monthly-road {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  height: var(--lane);
+  padding-inline: var(--pad);
+  background: #16130c;
+  color: #86a3ff;
+  font-size: clamp(1.125rem, 2.8cqi, 1.45rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.monthly-road::before {
+  content: "";
+  order: 1;
+  flex: 1;
+  height: calc(0.065 * var(--lane));
+  background: var(--pane);
+  mask: var(--dash) 0 0 / calc(0.58 * var(--lane)) 100% round;
+}
+.monthly-road span {
+  transition: color 0.3s 0.4s;
+}
+.monthly-road span:last-child {
+  order: 2;
+}
+[data-at="official"] .monthly-road span:first-child,
+[data-at="auditor"] .monthly-road span:last-child {
+  color: #fff;
+}
+.monthly-say {
+  padding: 1rem var(--pad) 0;
+}
+.monthly-say p {
+  min-height: 7em;
+  font-weight: 560;
+  line-height: 1.4;
+}
+.monthly .button[aria-disabled="true"] {
+  background: color-mix(in srgb, #16130c 40%, var(--pane));
+  cursor: default;
+}
+.monthly-say .as-link {
+  margin-left: 1rem;
+}
+@container (max-width: 619.98px) {
+  .monthly {
+    --w: calc(100cqi - 2 * var(--pad) - 28px);
+  }
+}
+/* On a low screen the button comes before the words, where it still shows. */
+@media (max-height: 800px) and (min-width: 1000px) {
+  @container (max-width: 619.98px) {
+    .prose .monthly li {
+      min-height: 35px;
+    }
+    .monthly li > button:not(.button),
+    .monthly li > i {
+      height: 35px;
+    }
+    .monthly-say {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      row-gap: 0.7rem;
+      padding-top: 0.7rem;
+    }
+    .monthly-say p {
+      order: 1;
+      flex-basis: 100%;
+    }
+  }
+}
+@container (min-width: 620px) {
+  /* The words stand where the report is not. */
+  .monthly-say {
+    position: absolute;
+    top: 0;
+    right: var(--pad);
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    width: calc(100% - 2 * var(--pad) - var(--w) - 1.8rem);
+    padding: 0.2rem 0 0;
+    animation: words-a 0.35s 0.4s backwards;
+  }
+  [data-at="auditor"] .monthly-say {
+    right: auto;
+    left: var(--pad);
+    animation-name: words-b;
+  }
+  .monthly-say p {
+    min-height: 0;
+    margin-bottom: 1rem;
+    font-size: 1.125rem;
+  }
+  .monthly-say .as-link {
+    margin: 0.5rem 0 0;
+  }
+}
+@keyframes words-a {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes words-b {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Asisten Akademik: five days as five strokes of road, and the hours of six courses on them. */
+.week-plan {
+  --h: 25px;
+  --side: 1.9rem;
+  padding-bottom: calc(0.5 * var(--pad));
+}
+.week-grid {
+  display: grid;
+  align-content: start;
+  grid-template-columns: var(--side) 1fr;
+  padding-inline: calc(var(--pad) - 0.3rem) var(--pad);
+  font-variant-numeric: tabular-nums;
+}
+.week-days {
+  grid-area: 1 / 2;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding-bottom: 0.3rem;
+  text-align: center;
+}
+.week-days b {
+  font-weight: 800;
+}
+.week-hours {
+  grid-area: 2 / 1;
+  font-weight: 640;
+  line-height: 1;
+}
+.week-hours span {
+  display: block;
+  height: calc(2 * var(--h));
+}
+.week-lanes {
+  position: relative;
+  grid-area: 2 / 2;
+  height: calc(10 * var(--h));
+}
+.week-lanes i {
+  position: absolute;
+  inset-block: -5px;
+  width: calc(20% - 6px);
+  margin-left: 3px;
+  border-radius: 14px;
+  background: #16130c;
+}
+.week-lanes i:nth-child(2) {
+  left: 20%;
+}
+.week-lanes i:nth-child(3) {
+  left: 40%;
+}
+.week-lanes i:nth-child(4) {
+  left: 60%;
+}
+.week-lanes i:nth-child(5) {
+  left: 80%;
+}
+/* As large as one hour of one day, so that a share of itself is a place in the week. */
+.week-lanes > span {
+  position: absolute;
+  inset: 0 80% 90% 0;
+  transform: translate(calc(var(--day) * 100%), calc(var(--from) * 100%));
+  transition:
+    transform 0.55s var(--ease),
+    opacity 0.2s;
+}
+.week-lanes > [data-off] {
+  opacity: 0;
+}
+.week-lanes em {
+  position: absolute;
+  inset: 1px 8px auto;
+  height: calc(var(--hours) * var(--h) - 2px);
+  padding: 0.12rem 0.55rem;
+  overflow: hidden;
+  border-radius: 9px;
+  color: #16130c;
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.3;
+}
+@container (max-width: 480px) {
+  .week-lanes em {
+    inset-inline: 5px;
+    padding-inline: 0.4rem 0;
+  }
+}
+@container (max-width: 345px) {
+  .week-lanes em {
+    padding-left: 0.2rem;
+    font-size: 0.875rem;
+  }
+}
+.week-lanes .week-clash em {
+  inset-inline: 3px;
+  padding-inline: 0;
+  border-radius: 0;
+  background: #ff4326;
+  text-align: center;
+}
+.week-lanes > .week-clash {
+  animation: clash 0.35s 0.35s backwards;
+}
+@keyframes clash {
+  from {
+    opacity: 0;
+  }
+}
+.week-choice {
+  display: grid;
+  align-content: start;
+  padding: 1.1rem var(--pad) 0;
+}
+.week-choice h2 {
+  margin-bottom: 0.3rem;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.week-choice fieldset {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+}
+.week-choice legend {
+  float: left;
+  margin-right: auto;
+  font-weight: 640;
+}
+.week-choice label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 42px;
+  cursor: pointer;
+}
+.week-choice input {
+  position: absolute;
+  /* Above the number, which would cover it while it is scaled and end the hover again. */
+  z-index: 1;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.week-choice input + span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #16130c;
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transition:
+    scale 0.2s var(--pop),
+    background 0.2s,
+    color 0.2s;
+}
+.week-choice input:hover + span {
+  scale: 1.1;
+}
+.week-choice :checked + span {
+  background: var(--c);
+  color: #16130c;
+}
+.week-choice :focus-visible + span {
+  outline: 3px solid #16130c;
+  outline-offset: 2px;
+}
+.week-choice p {
+  max-width: none;
+  margin-top: 0.4rem;
+  font-weight: 560;
+}
+.week-choice p b {
+  margin-right: 0.5rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+@container (min-width: 620px) and (max-width: 659.98px) {
+  .week-plan {
+    --h: 27px;
+    display: grid;
+    grid-template-columns: 58% 1fr;
+  }
+  .week-grid {
+    padding-right: 0;
+  }
+  .week-choice {
+    padding: 0 var(--pad) 0 1.6rem;
+  }
+  .week-plan figcaption {
+    grid-column: 1 / -1;
+  }
+}
+
+/* On a low screen the first choices still show below the week. */
+@media (max-height: 800px) and (min-width: 1000px) {
+  .week-plan {
+    --h: 21px;
+  }
+  .week-choice fieldset,
+  .week-choice label {
+    min-height: 0;
+    height: 37px;
+  }
+  .week-choice input + span {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* Elephant robot: a side view in metres. `--m` is one of them, zero is the edge of the
+   robot's area, and everything is placed by its own middle. */
+.throw {
+  --m: calc(100cqi / 6.05);
+  --floor: clamp(40px, 6.4cqi, 56px);
+  position: relative;
+  padding-bottom: calc(0.5 * var(--pad));
+}
+.throw-says {
+  padding-inline: var(--pad);
+}
+.throw .throw-says p {
+  margin-top: 0.3rem;
+  font-weight: 560;
+  line-height: 1.4;
+}
+.throw-scene {
+  position: relative;
+  height: calc(2.2 * var(--m));
+  overflow: hidden;
+}
+.throw :is(i, .throw-roller, .throw-pole) {
+  position: absolute;
+  left: calc((var(--x) + 1.5) * var(--m));
+  bottom: calc(var(--y) * var(--m));
+}
+.throw i {
+  width: calc(0.48 * var(--m));
+  height: calc(0.09 * var(--m));
+  margin: 0 0 calc(-0.045 * var(--m)) calc(-0.24 * var(--m));
+  border-radius: 9em;
+  background: #ffd01f;
+  pointer-events: none;
+}
+.throw .throw-flying {
+  left: 0;
+  bottom: 0;
+  transform: translate(calc((var(--x) + 1.5) * var(--m)), calc(var(--y) * -1 * var(--m)));
+}
+/* The robot stands on its own area, which is white. */
+.throw-robot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(1.36 * var(--m));
+  height: calc(1.48 * var(--m));
+  border-radius: 0 calc(0.14 * var(--m)) 0 0;
+  background: #16130c;
+}
+.throw-roller {
+  width: calc(0.54 * var(--m));
+  height: calc(0.54 * var(--m));
+  margin: 0 0 calc(-0.27 * var(--m)) calc(-0.27 * var(--m));
+  border-radius: 50%;
+  background: #fff;
+  transition: rotate 1.5s cubic-bezier(0.2, 0, 0.2, 1);
+}
+/* A mark, so that turning can be seen. */
+.throw-roller::before {
+  content: "";
+  position: absolute;
+  inset: 11% 40% auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #16130c;
+}
+/* The next ring comes down, and 0.6 s after a throw the magazine shakes for 0.8 s. */
+.throw-stack[data-turn="0"] {
+  animation: reload-0 0.8s 1.1s linear backwards;
+}
+.throw-stack[data-turn="1"] {
+  animation: reload-1 0.8s 1.1s linear backwards;
+}
+@keyframes reload-0 {
+  0% {
+    transform: translateY(calc(-0.135 * var(--m)));
+  }
+  60% {
+    transform: translateY(0);
+  }
+  70% {
+    transform: translateY(calc(-0.05 * var(--m)));
+  }
+  80% {
+    transform: translateY(0);
+  }
+  90% {
+    transform: translateY(calc(-0.025 * var(--m)));
+  }
+}
+@keyframes reload-1 {
+  0% {
+    transform: translateY(calc(-0.135 * var(--m)));
+  }
+  60% {
+    transform: translateY(0);
+  }
+  70% {
+    transform: translateY(calc(-0.05 * var(--m)));
+  }
+  80% {
+    transform: translateY(0);
+  }
+  90% {
+    transform: translateY(calc(-0.025 * var(--m)));
+  }
+}
+.throw-pole {
+  bottom: 0;
+  width: max(0.9 * var(--m), 44px);
+  height: calc((var(--y) + 0.3) * var(--m));
+  margin-left: calc(-0.5 * max(0.9 * var(--m), 44px));
+}
+.throw .throw-pole {
+  bottom: 0;
+}
+.throw-pole::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 0.055 * var(--m));
+  bottom: 0;
+  width: calc(0.11 * var(--m));
+  height: calc(var(--y) * var(--m));
+  border-radius: 9em 9em 0 0;
+  background: #16130c;
+  transform-origin: 50% 100%;
+  transition: transform 0.25s var(--pop);
+}
+.throw-pole:hover::before {
+  transform: scaleX(1.5);
+}
+.throw-pole:focus-visible {
+  outline-offset: -4px;
+  border-radius: 14px;
+}
+.throw-floor {
+  position: relative;
+  height: calc(var(--floor) + 1.9rem);
+  background: linear-gradient(90deg, #fff calc(1.5 * var(--m)), #16130c 0) 0 0 / 100% var(--floor)
+    no-repeat;
+  font-weight: 800;
+  line-height: var(--floor);
+}
+.throw-floor > span {
+  position: absolute;
+  left: 0;
+  width: calc(1.32 * var(--m));
+  text-align: center;
+  color: #16130c;
+}
+.throw-floor b {
+  position: absolute;
+  left: calc((var(--x) + 1.5) * var(--m));
+  translate: -50%;
+  text-align: center;
+  color: #fff;
+  font-size: clamp(1.35rem, 4.2cqi, 2.1rem);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.throw-floor b[data-on] {
+  color: #ffd01f;
+}
+.throw-floor b span {
+  display: block;
+  white-space: nowrap;
+  color: #16130c;
+  font-size: 1rem;
+  font-weight: 640;
+  letter-spacing: 0;
+  line-height: 1.9rem;
+}
+.throw figcaption {
+  margin-top: 0.3rem;
+}
+@container (min-width: 620px) {
+  .throw-says {
+    position: absolute;
+    z-index: 1;
+    width: calc(2.55 * var(--m));
+    padding-right: 0;
+    pointer-events: none;
+  }
+}
+
+/* The loop that fired the rings: one second from left to right. */
+.loop {
+  margin-top: 1.4em;
+}
+.prose .loop p {
+  margin: 0.9rem 0 0.4rem;
+}
+.loop b {
+  margin-right: 0.4rem;
+  font-weight: 800;
+}
+.loop > div > div {
+  position: relative;
+  height: 2.4rem;
+  background: var(--page-well);
+}
+.loop i {
+  position: absolute;
+  left: calc(var(--from) * 100%);
+  width: calc(var(--part) * 100%);
+  height: 100%;
+  background: var(--page-ink);
+}
+.loop i[data-long] {
+  background: #ff4326;
+}
+.loop figcaption {
+  max-width: 41em;
+  margin-top: 0.8em;
+  font-weight: 560;
+  line-height: 1.42;
+}
+
+/* Paragon Planner: the price of every degree, as a road that climbs. */
+.climb {
+  --road: clamp(26px, 5.2cqi, 44px);
+  overflow: clip;
+  padding-bottom: calc(0.5 * var(--pad));
+}
+.climb-top {
+  display: grid;
+  gap: 0.4rem 2.4rem;
+  padding-inline: var(--pad);
+}
+.climb .climb-top p {
+  max-width: 21em;
+  min-height: 2.8em;
+  margin-top: 0.3rem;
+  font-weight: 560;
+  line-height: 1.4;
+}
+.climb-field {
+  position: relative;
+  height: clamp(200px, 28cqi, 232px);
+  margin: calc(0.35 * var(--road)) var(--pad) 0;
+}
+.climb-field svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.climb-field path {
+  fill: none;
+  stroke: #16130c;
+  stroke-width: var(--road);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.climb-field path + path {
+  stroke: #ffd01f;
+  stroke-width: 3px;
+  stroke-dasharray: 13 16;
+}
+.climb-field b {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: calc(1.4 * var(--road));
+  height: calc(1.4 * var(--road));
+  translate: -50% 50%;
+  border-radius: 50%;
+  background: #ffd01f;
+  color: #16130c;
+  font-size: clamp(1.1rem, 3cqi, 1.6rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.climb-field [type="range"]:focus-visible + b {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+.climb-plot {
+  position: relative;
+}
+.climb .climb-plot p {
+  margin-top: 0.5rem;
+  padding-inline: var(--pad);
+  font-weight: 640;
+  line-height: 1.4;
+}
+.climb-scale {
+  position: relative;
+  height: 1.7rem;
+  margin: 0.4rem var(--pad) 0;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.7rem;
+}
+.climb-scale span {
+  position: absolute;
+  translate: -50%;
+}
+.climb figcaption {
+  margin-top: 0.4rem;
+}
+@container (min-width: 500px) {
+  .climb-top {
+    grid-template-columns: 1fr auto;
+  }
+}
+/* The words are taller than the choice here, and the road is still low under them. */
+@container (min-width: 500px) and (max-width: 699.98px) {
+  .climb-field {
+    margin-top: -1.2rem;
+  }
+}
+@container (min-width: 700px) {
+  .climb .climb-plot p {
+    position: absolute;
+    right: 0;
+    bottom: 2.4rem;
+    width: calc(30% + var(--pad));
+    padding-left: 0;
+    font-weight: 560;
+  }
+}
+@container (min-width: 500px) {
+  @media (max-height: 760px) {
+    .climb-field {
+      height: 138px;
+    }
+    .climb .climb-plot p {
+      bottom: 1.9rem;
+    }
+  }
+}
+
+/* MindVerse: ideas that connect when they touch. Places are shares of the stage
+   without half an orb at each edge. */
+.orbs {
+  --orb: clamp(82px, 13cqi, 108px);
+  position: relative;
+  padding-bottom: calc(0.5 * var(--pad));
+}
+.orbs h2 {
+  padding-inline: var(--pad);
+}
+.orbs figcaption {
+  max-width: none;
+}
+.orbs-stage {
+  position: relative;
+  height: clamp(312px, 38cqi, 324px);
+  margin: 0.7rem calc(0.4 * var(--pad)) 0;
+}
+.orbs-stage svg {
+  position: absolute;
+  inset: calc(0.5 * var(--orb));
+  width: calc(100% - var(--orb));
+  height: calc(100% - var(--orb));
+  overflow: visible;
+}
+.orbs-stage line {
+  stroke: #16130c;
+  stroke-width: clamp(13px, 2.2cqi, 18px);
+  stroke-linecap: round;
+}
+.orbs-stage button {
+  position: absolute;
+  left: calc((100% - var(--orb)) * var(--x));
+  top: calc((100% - var(--orb)) * var(--y));
+  width: var(--orb);
+  height: var(--orb);
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--ci);
+  font-size: clamp(0.9375rem, 2.1cqi, 1.125rem);
+  font-weight: 760;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: scale 0.25s var(--pop);
+}
+.orbs-stage button:hover {
+  scale: 1.05;
+}
+.orbs-stage :is([data-held], :focus-visible) {
+  background: #ffd01f;
+  color: #16130c;
+}
+.orbs-stage button[data-held] {
+  z-index: 1;
+  scale: 1.12;
+  cursor: grabbing;
+}
+.orbs-stage button:focus-visible {
+  outline-color: #16130c;
+  border-radius: 50%;
+}
+/* With room beside the heading the way back stands there, and the caption keeps its line. */
+@container (min-width: 620px) {
+  .orbs figcaption button {
+    position: absolute;
+    top: 0;
+    right: var(--pad);
+  }
+}
+/* A low window is wide, so the ideas move together and all of it is in sight. */
+@container (min-width: 620px) {
+  @media (max-height: 760px) {
+    .orbs {
+      --orb: 78px;
+    }
+    .orbs-stage {
+      height: 180px;
+      margin-top: 0.5rem;
+    }
+    .orbs-stage line {
+      stroke-width: 13px;
+    }
+    .orbs-stage button {
+      font-size: 0.9375rem;
+    }
+  }
+}
+
+/* Cryptography: a lock of letters. The row in the middle is the one that is read. */
+.wheels {
+  --h: clamp(38px, 7.2cqi, 60px);
+  padding-bottom: calc(0.6 * var(--pad));
+}
+.wheels-fields {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 0.7rem 1rem;
+  padding-inline: var(--pad);
+}
+.wheels-fields label {
+  font-weight: 800;
+}
+.wheels-fields input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin-top: 0.2rem;
+  padding-inline: 0.8rem;
+  border-radius: 12px;
+  background: #fff;
+  color: #16130c;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.wheels-fields button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+.wheels-row {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0 clamp(3px, 0.7cqi, 6px);
+  margin-top: 1.1rem;
+  padding-inline: var(--pad);
+  text-align: center;
+}
+.wheels-row > div {
+  position: relative;
+  height: calc(3 * var(--h));
+  overflow: hidden;
+  border-radius: clamp(8px, 1.6cqi, 14px);
+  background: #16130c;
+  color: #857c66;
+  font-size: calc(0.6 * var(--h));
+  font-weight: 800;
+  line-height: var(--h);
+}
+.wheels-row span {
+  display: block;
+  white-space: pre;
+  transform: translateY(calc(var(--to) * -1 * var(--h)));
+  transition: transform 1.1s calc(var(--i) * 45ms) cubic-bezier(0.3, 0, 0.15, 1);
+}
+/* The same letters once more, dark on a bright row. */
+.wheels-row b {
+  position: absolute;
+  inset: var(--h) 0;
+  overflow: hidden;
+  background: #fff;
+  color: #16130c;
+  transition: background 0.4s calc(var(--i) * 45ms + 0.5s);
+}
+.wheels-row b span {
+  margin-top: calc(-1 * var(--h));
+}
+.wheels-row[data-locked] b {
+  background: #ffd01f;
+}
+.wheels-row [data-empty] * {
+  visibility: hidden;
+}
+.wheels .wheels-row p {
+  margin-top: 0.45rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 560;
+  line-height: 1.3;
+}
+.wheels-row strong {
+  display: block;
+  font-weight: 800;
+}
+@container (min-width: 620px) {
+  .wheels-fields {
+    grid-template-columns: 1.5fr 1fr auto;
+    align-items: end;
+  }
+  .wheels-fields button {
+    grid-column: auto;
+  }
+}
+
+/* Cryptography: the four states of one record. The columns of the second and the third
+   picture lie below each other, so both are shown at the same scale. */
+.states {
+  display: grid;
+  gap: 1.5rem;
+}
+.prose .states .detail {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+.states .detail figcaption {
+  order: -1;
+  max-width: none;
+  margin: 0 0 0.55em;
+}
+@media (min-width: 600px) {
+  .states .detail:nth-child(n + 3) picture {
+    width: 70.73%;
+  }
+}
+
+/* A transcript as the squares its characters are, and the part of it that is read. */
+.transcript {
+  --columns: 64;
+  --p: calc((100cqi - 2 * var(--pad)) / var(--columns));
+  width: calc(var(--columns) * var(--p) - 2px);
+}
+@supports (width: round(1px, 1px)) {
+  .transcript {
+    --p: round(down, (100cqi - 2 * var(--pad)) / var(--columns), 1px);
+  }
+}
+.transcript-text {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), var(--p));
+  grid-auto-rows: var(--p);
+  margin-top: 1rem;
+}
+.transcript-text i {
+  margin: 0 2px 2px 0;
+  border-radius: 2px;
+  background: #16130c;
+}
+.transcript-text i:nth-child(-n + 200) {
+  background: #fff;
+}
+.transcript-text i[data-rest] {
+  background: color-mix(in srgb, #16130c 20%, var(--pane));
+}
+.transcript-text i[data-lit]:nth-child(n) {
+  background: #ffd01f;
+  scale: 1.8;
+  animation: light 0.4s var(--pop);
+}
+@keyframes light {
+  from {
+    scale: 3.6;
+  }
+}
+/* It reads from the first character on, and stops. */
+@media (prefers-reduced-motion: no-preference) {
+  .transcript-text:not([data-read]) i:nth-child(-n + 200):not([data-lit]) {
+    background: #16130c;
+  }
+  .transcript-text[data-read] i:nth-child(-n + 200):not([data-lit]) {
+    transition: background 0.1s calc(var(--i) * 5ms);
+  }
+}
+.transcript-grades {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 7px;
+  margin-top: 1rem;
+}
+.transcript-grades button {
+  height: 4.1rem;
+  border-radius: 14px;
+  background: #16130c;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  transition: background 0.2s;
+}
+.transcript-grades small {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 640;
+  line-height: 1.3;
+}
+.transcript-grades [data-read] {
+  background: #fff;
+  color: #16130c;
+}
+.transcript-grades [data-changed] {
+  background: #ffd01f;
+  color: #16130c;
+}
+.transcript-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1.6rem;
+  margin-top: 1.1rem;
+}
+.transcript-check > div {
+  display: flex;
+  flex: 1 1 20rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+}
+.transcript-check > [hidden] {
+  display: revert;
+  visibility: hidden;
+}
+.transcript-check strong {
+  min-width: 4.6em;
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.transcript-check .stacked {
+  flex: 1 1 16rem;
+  font-weight: 560;
+}
+.transcript-check span {
+  display: block;
+}
+@container (max-width: 619.98px) {
+  .transcript {
+    --columns: 34;
+  }
+  .transcript-grades {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Aan Converter: a black block takes a kind of file, and what it can become slides out from
+   behind it. Few or many, the pieces always fill a second block of the same height. */
+.formats {
+  --from: translateX(calc(-100% - 6px));
+  --h: 272px;
+  --w: calc(100cqi - 2 * var(--pad) - 300px - 6px);
+  padding-bottom: calc(0.5 * var(--pad));
+}
+.formats-box {
+  display: grid;
+  grid-template: var(--h) / 300px 1fr;
+  gap: 6px;
+  padding-inline: var(--pad);
+}
+.formats fieldset {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template: repeat(6, 1fr) / repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  padding: 3.1rem 0.7rem 0.7rem;
+  border-radius: 26px;
+  background: #16130c;
+  color: #fff;
+}
+.formats legend {
+  position: absolute;
+  top: 1rem;
+  left: 1.35rem;
+  font-weight: 800;
+}
+.formats label {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+}
+.formats input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.formats label span {
+  display: flex;
+  align-items: center;
+  padding-inline: 0.65rem;
+  border-radius: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+.formats label:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.2em;
+}
+.formats label :checked + span {
+  background: #ffd01f;
+  color: #16130c;
+  text-decoration: none;
+}
+.formats :focus-visible + span {
+  outline: 3px solid #fff;
+  outline-offset: -1px;
+}
+/* It begins below the black block, so nothing is seen of a piece before it comes out. */
+.formats-out {
+  display: grid;
+  grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+  gap: 6px;
+  margin-left: -36px;
+  padding-left: 36px;
+  overflow: hidden;
+  border-radius: 0 26px 26px 0;
+  color: #16130c;
+  font-size: min(0.36 * var(--h) / var(--rows), 1.3 * var(--w) * var(--size), 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.prose .formats-out p {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 6px;
+  max-width: none;
+  margin: 0;
+  font-weight: inherit;
+  line-height: inherit;
+  animation: out 0.55s calc(var(--i) * 60ms) var(--ease) backwards;
+}
+.formats-out span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+.formats-out [data-needs] {
+  background: #16130c;
+  color: #fff;
+}
+.formats-out small {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+@keyframes out {
+  from {
+    transform: var(--from);
+  }
+}
+@container (max-width: 619.98px) {
+  .formats {
+    --from: translateY(calc(-1 * var(--h) - 6px));
+    --h: 228px;
+    --w: calc(100cqi - 2 * var(--pad));
+  }
+  .formats-box {
+    grid-template: auto var(--h) / 1fr;
+  }
+  .formats fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 2.7rem 0.55rem 0.55rem;
+  }
+  .formats legend {
+    top: 0.85rem;
+    left: 1.2rem;
+  }
+  .formats label {
+    height: 44px;
+  }
+  .formats-out {
+    margin: -36px 0 0;
+    padding: 36px 0 0;
+    border-radius: 0 0 26px 26px;
+  }
+  .prose .formats-out p {
+    animation-delay: calc((var(--rows) - var(--i)) * 50ms);
+  }
+}
+
+/* Pieces of its job list, on the white that they have around them in the app. */
+.jobs {
+  display: grid;
+  gap: 1.7em;
+}
+.prose .jobs .detail {
+  margin: 0;
+}
+.jobs .detail picture {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fff;
+}
+/* The narrow cut leaves out the end of the bars, so they run on to the edge. */
+@media (max-width: 599.98px) {
+  .jobs .detail picture {
+    padding-right: 0;
+  }
+}
+
+/* Limitless Poms: six seconds from left to right, a dot for every blast. */
+.blasts {
+  padding-bottom: calc(0.5 * var(--pad));
+}
+.blasts-says {
+  padding-inline: var(--pad);
+}
+.blasts .blasts-says p {
+  margin-top: 0.3rem;
+  font-weight: 560;
+}
+.blasts fieldset {
+  display: grid;
+  grid-template-columns: repeat(4, 52px) 1fr;
+  gap: 8px;
+  align-items: center;
+  margin: 1rem 0 1.2rem;
+  padding-inline: var(--pad);
+}
+.blasts label {
+  position: relative;
+  cursor: pointer;
+}
+.blasts input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.blasts label span {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  border-radius: 50%;
+  background: #16130c;
+  color: #fff;
+  font-size: 1.1875rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  transition: scale 0.25s var(--pop);
+}
+.blasts [data-mod] span {
+  background: #fff;
+  color: #16130c;
+}
+.blasts label:hover span {
+  scale: 1.08;
+}
+.blasts :checked + span {
+  background: #ffd01f;
+  color: #16130c;
+}
+.blasts :focus-visible + span {
+  outline: 3px solid #16130c;
+  outline-offset: 2px;
+}
+.blasts fieldset b {
+  grid-area: 1 / 5;
+  padding-left: 0.5rem;
+  font-weight: 760;
+}
+.blasts fieldset b:last-child {
+  grid-area: 2 / 5 / span 2;
+}
+.blasts-road {
+  padding-inline: var(--pad);
+  background: #16130c;
+}
+.blasts-road > div {
+  position: relative;
+  height: clamp(56px, 9cqi, 76px);
+}
+.blasts-road i {
+  --d: min(24px, 2.8cqi);
+  position: absolute;
+  left: calc(var(--at) / var(--of) * 100% - 0.5 * var(--d));
+  top: calc(50% - 0.5 * var(--d));
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  background: #ffd01f;
+}
+.blasts-road [data-run] i {
+  animation: blast 0.45s calc(var(--at) * 1s) var(--ease) backwards;
+}
+@keyframes blast {
+  from {
+    transform: scale(0);
+  }
+  1% {
+    transform: scale(2.6);
+  }
+}
+.blasts-road em {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  visibility: hidden;
+}
+.blasts-road em::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -2px;
+  width: 4px;
+  background: #fff;
+}
+.blasts-road [data-run] em {
+  animation: six-seconds 6s linear;
+}
+@keyframes six-seconds {
+  from {
+    visibility: visible;
+  }
+  to {
+    transform: translateX(100%);
+    visibility: visible;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blasts-road [data-run] :is(i, em) {
+    animation: none;
+  }
+}
+@container (min-width: 620px) {
+  .blasts fieldset {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 6px 8px;
+  }
+  .blasts fieldset b {
+    grid-area: 2 / 1 / auto / span 4;
+    padding-left: 0.2rem;
+  }
+  .blasts fieldset b:last-child {
+    grid-area: 2 / 5 / auto / span 8;
+  }
+}
+
+/* The five boons. The white bar comes out from behind the black one, because it goes on. */
+.limits fieldset {
+  margin-top: 1.1rem;
+}
+.limits legend {
+  margin-bottom: 0.5rem;
+  font-weight: 760;
+}
+.prose .limits ul {
+  display: grid;
+  gap: 14px;
+  max-width: none;
+  margin-top: 1.4rem;
+}
+.prose .limits li {
+  display: grid;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+}
+.prose .limits li::before {
+  content: none;
+}
+.limits li strong {
+  font-weight: 800;
+}
+.limits li small {
+  font-size: 1rem;
+  font-weight: 540;
+}
+.limits li div {
+  position: relative;
+  height: 44px;
+  font-size: 1.1875rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.limits li :is(b, i) {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: calc(100% * var(--mod));
+  padding-right: 0.7rem;
+  border-radius: 12px;
+  background: #fff;
+  color: #16130c;
+  font-style: normal;
+  transition: width 0.7s var(--ease);
+}
+.limits li b {
+  width: calc(100% * var(--game));
+  background: #16130c;
+  color: #fff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .limits ul:not([data-seen]) i {
+    width: calc(100% * var(--game));
+  }
+}
+@container (min-width: 620px) {
+  .prose .limits ul {
+    gap: 8px;
+  }
+  .prose .limits li {
+    grid-template-columns: 9.5rem 1fr;
+    align-items: center;
+  }
+  .limits li small {
+    display: block;
+  }
+}
+
+/* Pixel Range: a garden of tiles and the shapes that reach across it. */
+.garden {
+  padding-bottom: calc(0.6 * var(--pad));
+}
+.garden-field {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 2px;
+  margin-inline: var(--pad);
+  padding: 5px;
+  border-radius: 14px;
+  background: #16130c;
+  cursor: pointer;
+}
+.garden-field i {
+  /* A change runs outwards from the tile that was pressed. */
+  --wait: calc(var(--away, 0) * 45ms);
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: #332f22;
+  transition: background 0.2s var(--wait);
+}
+.garden-field [data-times] {
+  --near: transparent;
+  background: var(--pane);
+}
+.garden-field [data-times="2"] {
+  background: #ffd01f;
+}
+/* The tiles a press would change draw together. */
+.garden-field [data-near] {
+  box-shadow:
+    inset 0 0 0 3px #16130c,
+    inset 0 0 0 2em var(--near, #625d49);
+}
+/* A plant is a ring until something reaches it, then the ring fills. */
+.garden-field [data-plant]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* Whole pixels keep it round where a tile is small. */
+  width: round(60%, 1px);
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1em #16130c;
+  transition: box-shadow 0.3s var(--wait);
+}
+.garden-field [data-plant="missed"]::before {
+  box-shadow: inset 0 0 0 clamp(3px, 0.6cqi, 5px) #ff4326;
+}
+.garden-field [data-piece] {
+  background: #16130c;
+}
+.garden-field [data-piece]::before {
+  content: "";
+  position: absolute;
+  inset: 15%;
+  border-radius: 3px;
+  background: #fff;
+}
+.garden-field [data-piece="diamond"]::before {
+  inset: 20%;
+  rotate: 45deg;
+}
+/* The tile under the pointer holds the shape that a press puts down or takes away. */
+.garden-field [data-cursor] {
+  transition: none;
+}
+.garden-field [data-cursor]:not([data-piece]) {
+  box-shadow: inset 0 0 0 3px #fff;
+}
+.garden-field [data-times][data-cursor]:not([data-piece]) {
+  box-shadow: inset 0 0 0 3px #16130c;
+}
+.garden-field [data-piece][data-cursor]::before {
+  background: #ffd01f;
+}
+.garden-says {
+  padding: 1rem var(--pad) 0;
+}
+.garden .choice {
+  margin-block: 0.7rem 0.6rem;
+}
+.garden .choice span {
+  gap: 0.6rem;
+}
+.garden .choice i {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 3px;
+  background: currentColor;
+}
+.garden .choice [data-shape="diamond"] {
+  width: 0.85rem;
+  height: 0.85rem;
+  rotate: 45deg;
+}
+/* The button joins the last line without moving the words before it. */
+.garden figcaption {
+  text-wrap: wrap;
+}
+.garden figcaption .as-link {
+  margin-block: -0.5rem;
+}
+.garden .garden-says p {
+  max-width: 26em;
+  font-weight: 560;
+  line-height: 1.4;
+}
+@container (min-width: 620px) {
+  .garden {
+    display: grid;
+    grid-template-columns: 60% minmax(0, 1fr);
+  }
+  .garden-field {
+    margin-right: 0;
+  }
+  .garden-says {
+    padding: 0 var(--pad) 0 1.7rem;
+  }
+  .garden figcaption {
+    grid-column: 1 / -1;
+  }
+}
+
+/* IHCD: a training is a line. It reaches one competency of a job, or it forks to three. */
+.training {
+  /* Height of a row, and how many of them the list is wide. */
+  --r: min(10.2cqi, 50px);
+  --n: 8.62;
+  /* Where the names begin: beside the line that runs down the list. */
+  --in: 1.16;
+  --track: clamp(72px, 21.5cqi, 84px);
+  --gap: clamp(0.5rem, 2.9cqi, 0.7rem);
+  padding-bottom: calc(0.5 * var(--pad));
+}
+.training-stage {
+  padding-inline: var(--pad);
+}
+.training-name {
+  position: relative;
+  z-index: 1;
+  padding-left: calc(var(--in) * var(--r));
+  color: #fff;
+  font-size: 1.1875rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: var(--r);
+}
+.training-name small {
+  display: block;
+  font-size: 1rem;
+  font-weight: 560;
+  letter-spacing: 0;
+  line-height: 1.5rem;
+}
+.training-job {
+  position: relative;
+  width: calc(var(--n) * var(--r));
+}
+.training-job > p {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  height: calc(var(--heading) * var(--r));
+  max-width: none;
+  padding: 0 calc(0.44 * var(--r)) 0.15rem calc(var(--in) * var(--r));
+  font-size: 1rem;
+  font-weight: 560;
+  line-height: 1.5rem;
+}
+.training-job ul {
+  max-width: none;
+}
+.prose .training-job li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--r);
+  margin: 0;
+  padding: 0 calc(0.44 * var(--r)) 0 calc(var(--in) * var(--r));
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.prose .training-job li::before {
+  content: none;
+}
+/* Five places for a level. A stroke is one that is asked for, a dot one above it. */
+.training-level {
+  display: flex;
+  align-items: center;
+  gap: 0.34em;
+}
+.training-level i {
+  width: 0.34em;
+  height: 0.34em;
+  border-radius: 1em;
+  background: currentColor;
+}
+.training-level [data-on] {
+  height: 1.15em;
+}
+.training-job svg {
+  position: absolute;
+  left: 0;
+  top: calc(var(--heading) * var(--r));
+  width: var(--r);
+  overflow: visible;
+  fill: none;
+  stroke: #16130c;
+  stroke-width: var(--thick);
+  stroke-linecap: round;
+  pointer-events: none;
+}
+/* From where it begins to the right edge of the list, its round end included. */
+.training-job path {
+  --long: calc((var(--lead) + var(--n) - 0.5 * var(--thick)) * 1px);
+  stroke-dasharray: var(--long) 99px;
+  stroke-dashoffset: calc(var(--long) + 0.01px);
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.5, 0, 0.3, 1);
+}
+.training-job path[data-on] {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.15, 1);
+}
+.training .if-wide {
+  display: none;
+}
+.training-say {
+  margin-top: 0.6rem;
+}
+.training fieldset {
+  display: grid;
+  grid-template-columns: auto var(--track) auto;
+  gap: 0 var(--gap);
+  align-items: center;
+  justify-content: start;
+}
+.training label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  font-size: min(1.125rem, 4.85cqi);
+  font-weight: 760;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.training label + label {
+  grid-column: 3;
+}
+.training fieldset > i {
+  grid-area: 1 / 2;
+  height: 40px;
+  border-radius: 20px;
+  background: #16130c;
+}
+.training fieldset > i::before {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin: 5px;
+  border-radius: 50%;
+  background: #ffd01f;
+  transition: transform 0.35s var(--ease);
+}
+.training[data-model="rebuilt"] fieldset > i::before {
+  transform: translateX(calc(var(--track) - 40px));
+}
+.training input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+/* Pressing the track moves the switch as well: it belongs to the side that is not chosen. */
+.training input:not(:checked) {
+  right: calc(-1 * (var(--track) + var(--gap)));
+}
+.training label + label input:not(:checked) {
+  right: 0;
+  left: calc(-1 * (var(--track) + var(--gap)));
+}
+.training fieldset:has(:focus-visible) > i {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.training .stacked p {
+  max-width: 24em;
+  text-wrap: balance;
+  font-weight: 560;
+  line-height: 1.42;
+}
+@container (min-width: 660px) {
+  .training {
+    --r: clamp(40px, 6cqi, 50px);
+    --n: 6.6;
+    --in: 0.12;
+    --track: clamp(72px, 10.6cqi, 84px);
+    --gap: clamp(0.5rem, 1.4cqi, 0.7rem);
+  }
+  /* Everything stands on the rows of the list: the training on the second, the switch on the fourth. */
+  .training-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: calc((var(--heading) + 1) * var(--r)) var(--r) auto;
+    column-gap: calc(0.8 * var(--r));
+  }
+  .training-name {
+    grid-row: 2;
+    padding-left: 0;
+  }
+  .training-name small {
+    position: absolute;
+    bottom: 100%;
+  }
+  .training-job {
+    grid-area: 1 / 2 / span 3;
+  }
+  .training-say {
+    grid-row: 3;
+    margin-top: calc(1.5 * var(--r) - 24px);
+  }
+  .training .stacked {
+    margin-top: calc(var(--r) - 24px - 0.71em);
+  }
+  .training .if-wide {
+    display: block;
+  }
+  .training .if-narrow {
+    display: none;
+  }
+}
+@container (min-width: 660px) {
+  @media (max-height: 760px) {
+    .training {
+      --r: 36px;
+      --n: 8;
+    }
+  }
+}
+
+/* Lakshana: a still in the dark, and a circle of light that can be moved over it. */
+.flashlight-stage {
+  /* Where the light is, how much of it is on, and how large it is. */
+  --x: 50%;
+  --y: 42%;
+  --on: 1;
+  --tall: min(45svh, max(62.14cqi, 340px));
+  --light: calc(0.44 * var(--tall));
+  position: relative;
+  height: var(--tall);
+  overflow: hidden;
+}
+/* The light falls off as it does in the game: even to three quarters, dark at the edge. */
+.flashlight-lit {
+  height: 100%;
+  background: #16130c;
+  mask-image: radial-gradient(
+    circle calc(var(--light) * var(--on)) at var(--x) var(--y),
+    #000 74%,
+    rgb(0 0 0 / 0.84) 81%,
+    rgb(0 0 0 / 0.55) 88%,
+    rgb(0 0 0 / 0.24) 94%,
+    transparent
+  );
+}
+/* What is black in the game is the black of the page, so no still has an edge. */
+.flashlight-lit img,
+.still > a > img,
+.hud img {
+  display: block;
+  mix-blend-mode: lighten;
+}
+.flashlight-lit img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  /* The lamps of the hall alone would leave the circle without an edge. */
+  filter: brightness(2.2);
+}
+.flashlight-hand {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+}
+@media (hover: hover) {
+  .flashlight-hand {
+    cursor: none;
+  }
+}
+.instrument .flashlight-hand:focus-visible {
+  outline: none;
+}
+.flashlight-hand > i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(1.76 * var(--light));
+  height: calc(1.76 * var(--light));
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+.flashlight-hand:focus-visible > i {
+  outline: 3px solid #fff;
+}
+.still {
+  margin-inline: calc(-1 * var(--pad));
+  background: #16130c;
+}
+.prose > .still {
+  margin-top: 2.6em;
+}
+.prose > .still:first-child {
+  margin-top: calc(-0.9 * var(--pad));
+}
+.still > a {
+  display: block;
+  cursor: zoom-in;
+}
+.still > a > img {
+  width: 100%;
+  height: auto;
+}
+.still figcaption {
+  max-width: 41em;
+  margin-top: 0.7em;
+  padding-inline: var(--pad);
+  font-weight: 560;
+  line-height: 1.42;
+}
+.prose > .hud {
+  margin-top: 1.7em;
+}
+.hud > div {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1.4rem;
+  background: #16130c;
+}
+/* Both give way at the same rate, so they stay equally tall. */
+.hud img {
+  min-width: 0;
+  height: auto;
+}
+.prose > .hud + * {
+  margin-top: 1.7em;
+}
+.hud figcaption {
+  margin-top: 0.9em;
+  font-weight: 560;
+  line-height: 1.42;
+}
+@media (max-height: 760px) {
+  .flashlight-stage {
+    --tall: min(41svh, max(62.14cqi, 340px));
+  }
+}
+
+/* Pixel Range: the same corner of a plan twice, close enough to compare. */
+.before-after {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.6rem;
+}
+.prose .before-after .detail {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+.before-after .detail figcaption {
+  order: -1;
+  max-width: none;
+  margin: 0 0 0.55em;
+}
+
+/* Vengeance Strength: the answers on the left, and on white paper what the coach gets to read.
+   What came out of an answer is marked. */
+.application {
+  display: grid;
+  gap: 1.6rem clamp(20px, 4cqi, 40px);
+  padding-inline: var(--pad);
+}
+/* The one instrument that follows a sentence. */
+.prose p + .application {
+  margin-top: 1.5rem;
+}
+.application-form {
+  display: grid;
+  align-content: start;
+  gap: 1.3rem;
+}
+.application .choice {
+  --track: var(--page-well);
+}
+/* Seven days in one row, whatever its width. */
+.application .choice:has([type="checkbox"]) > div {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  width: auto;
+}
+.application .choice:has([type="checkbox"]) span {
+  padding: 0;
+  font-size: 0.875rem;
+}
+.application-message {
+  padding: 1.5rem 1.6rem 1.6rem;
+  border-radius: 14px;
+  background: #fff;
+  color: #16130c;
+}
+.application .application-message p {
+  max-width: none;
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 480;
+  line-height: 1.5;
+}
+.application .application-message p + p {
+  margin-top: 0.85em;
+}
+.application mark {
+  color: inherit;
+  background: linear-gradient(#ffd01f, #ffd01f) 0 50% / 100% 100% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  border-radius: 4px;
+  padding: 0.1em 0.12em;
+  margin-inline: -0.12em;
+}
+.application[data-seen] mark {
+  animation: marked 0.5s var(--ease) backwards;
+}
+@keyframes marked {
+  from {
+    background-size: 0 100%;
+  }
+}
+.application figcaption {
+  grid-column: 1 / -1;
+  padding: 0;
+  margin: 0;
+}
+@container (min-width: 640px) {
+  .application {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+  }
+  /* The longest message fits, so nothing below it moves. */
+  .application-message {
+    min-height: 27.5rem;
+  }
+}

@@ -1,49 +1,59 @@
 ---
-title: "In-Jabar, Auditor Platform"
+title: "In-Jabar"
+name: "In-Jabar"
 slug: "in-jabar-auditor"
 year: 2024
-role: "Tech Lead"
-stack: ["Next.js 14", "React 18", "Material-UI", "@mui/x-charts", "Express", "MongoDB", "Mongoose", "JWT", "node-forge", "Winston", "nodemailer", "pm2"]
-summary: "Internal audit platform for Inspektorat Daerah Provinsi Jawa Barat IRBAN IV, led a 4-person team from kickoff to go-live in 3 months."
-tags: ["government", "audit", "full-stack", "tech-lead", "gov-tech"]
-featured: false
+rank: 11
+accent: "#2457ff"
+what: "Auditing monthly reports"
+lead: "A system for the monthly reports on strategic projects in West Java. Officials would report from a phone, and auditors would check every attachment in the browser."
+stage: "Prototype, 2024"
+status: "Handed over as a working prototype in September 2024."
+role: "Tech lead of four people, on contract"
+part: "Leading a team"
+audience: "Government"
+summary: "Reporting and audit system for strategic procurement at the West Java inspectorate. I led a team of four from interviews to a working prototype."
+stack: ["Next.js", "React", "Material UI", "React Native", "Expo", "Express", "MongoDB"]
+tags: ["government", "audit", "full-stack", "tech lead"]
+relation: "For the same inspectorate"
+related: ["ihcd"]
 ---
 
-# In-Jabar, Auditor Platform
+import { Team } from "@/components/figures/Team";
+import { MonthlyReport } from "@/components/instruments/MonthlyReport";
 
-## Problem
+<MonthlyReport />
 
-Inspektorat Daerah Provinsi Jawa Barat IRBAN IV ran its audit cycles on a
-paper- and email-driven workflow. They needed a digital platform with a
-document viewer, structured audit cycle data, and email notifications, and a
-team that could ship it in one quarter.
+<Intro />
 
-## What I built
+## Late reports
 
-I led a 4-person team as **Tech Lead** (1 frontend, 1 backend, 1 mobile, 1 QA):
+Every strategic project of the province has an official who answers for it, and who reports each month on progress and money. Many of those reports came in late. An auditor then had to write a formal warning by hand, and nothing kept track of who was behind.
 
-- Designed full architecture and selected the stack
-  (Next.js + MUI on the frontend, Express + MongoDB on the backend).
-- Modeled the audit workflow domain so a single source of truth could serve
-  web, mobile, and reporting.
-- Defined the **REST + JWT contract** that the web frontend and mobile client
-  share.
-- Owned client communication with Pemprov Jawa Barat across the engagement.
+## Two apps and the service behind them
 
-Implementation of feature work was done by the team; my role was design,
-review, and unblock.
+- **A phone app for the officials.** It counts down to the end of the month and takes the report. Its camera adds the time and the address to every photo.
+- **A web app for the auditors.** It shows which months are missing, opens two documents next to each other, and keeps an answer for every attachment.
+- **The service behind both.** It tells every auditor of a project when a new report comes in.
 
-## Outcomes
+## Two features we dropped
 
-- Live in the Pemprov Jabar internal environment since **September 2024**.
-- 3 months from kickoff to go-live (Jul–Sep 2024).
+Auditors and officials were going to write to each other inside the app. The auditors were worried that a message meant for one official could reach another, so we dropped it.
 
-## Tech highlights
+A discussion page for each project went too, because everybody already had an app for that.
 
-- **node-forge** for cryptographic document signing, audit-trail integrity
-  matters for a public-sector use case.
-- **Winston** structured logging for compliance-grade audit logs.
-- **@mui/x-charts** drives the auditor analytics dashboard.
-- **Shared REST + JWT contract** lets the web and mobile clients consume the
-  same API without divergence.
-- **pm2** for zero-downtime restarts in production.
+## The team
+
+I led four people. One came from my own course at ITB. The other three I picked from 22 applicants, with a form and an hour of interview each.
+
+<Team />
+
+## My part
+
+The team wrote all of the code. This was my work:
+
+- **Before they started,** I interviewed the auditors, worked out the process with them and sketched the phone app.
+- **During the ten weeks,** I chose the framework for each part and set the rules. Where two parts exchanged data, we fixed the format before building either.
+- **With the inspectorate,** I presented the work and passed on the team’s questions, so that the auditors did not get them from five people.
+
+In September 2024 we handed over the prototype with its source code, a guide and the documentation. It had not been deployed or tested with real data.

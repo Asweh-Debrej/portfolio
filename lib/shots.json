@@ -1,0 +1,856 @@
+{
+  "aan-clash": {
+    "w": 1800,
+    "h": 1125,
+    "half": 900
+  },
+  "aan-deadlines": {
+    "w": 1800,
+    "h": 1125,
+    "half": 900
+  },
+  "aan-follow": {
+    "w": 1800,
+    "h": 1125,
+    "half": 900
+  },
+  "aan-note": {
+    "w": 764,
+    "h": 915,
+    "half": 382
+  },
+  "aan-october": {
+    "w": 982,
+    "h": 656,
+    "half": 491
+  },
+  "aan-preview": {
+    "w": 1800,
+    "h": 1125,
+    "half": 900
+  },
+  "aan-task": {
+    "w": 1800,
+    "h": 1125,
+    "half": 900
+  },
+  "aan-tuesday": {
+    "w": 709,
+    "h": 701,
+    "half": 355
+  },
+  "aan-week": {
+    "w": 1800,
+    "h": 1125,
+    "half": 900
+  },
+  "arm-angles": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "arm-elbow-left": {
+    "w": 1200,
+    "h": 750,
+    "half": 600
+  },
+  "arm-elbow-right": {
+    "w": 1200,
+    "h": 750,
+    "half": 600
+  },
+  "arm-joints": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "arm-line": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "arm-panel": {
+    "w": 972,
+    "h": 1292,
+    "half": 486
+  },
+  "arm-speeds": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "converter-added": {
+    "w": 1760,
+    "h": 1152,
+    "half": 880
+  },
+  "converter-details": {
+    "w": 1760,
+    "h": 1152,
+    "half": 880
+  },
+  "converter-done": {
+    "w": 1760,
+    "h": 1152,
+    "half": 880
+  },
+  "converter-failed": {
+    "w": 1760,
+    "h": 1152,
+    "half": 880
+  },
+  "converter-finished": {
+    "w": 1442,
+    "h": 452,
+    "half": 721,
+    "phone": {
+      "w": 764,
+      "h": 452
+    }
+  },
+  "converter-message": {
+    "w": 1442,
+    "h": 172,
+    "half": 721,
+    "phone": {
+      "w": 700,
+      "h": 96
+    }
+  },
+  "converter-queue": {
+    "w": 1760,
+    "h": 1152,
+    "half": 880
+  },
+  "converter-running": {
+    "w": 1442,
+    "h": 622,
+    "half": 721,
+    "phone": {
+      "w": 700,
+      "h": 622
+    }
+  },
+  "crypto-chat": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "crypto-checked": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "crypto-encrypted": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "crypto-form": {
+    "w": 1656,
+    "h": 407,
+    "half": 828,
+    "phone": {
+      "w": 887,
+      "h": 407
+    }
+  },
+  "crypto-hashed": {
+    "w": 1770,
+    "h": 332,
+    "half": 885,
+    "phone": {
+      "w": 912,
+      "h": 86
+    }
+  },
+  "crypto-match": {
+    "w": 1252,
+    "h": 236,
+    "half": 626,
+    "phone": {
+      "w": 912,
+      "h": 86
+    }
+  },
+  "crypto-playfair": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "crypto-signed": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "crypto-square": {
+    "w": 544,
+    "h": 544
+  },
+  "crypto-transcript": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "crypto-unreadable": {
+    "w": 1252,
+    "h": 148,
+    "half": 626,
+    "phone": {
+      "w": 912,
+      "h": 148
+    }
+  },
+  "fmb-approve": {
+    "w": 836,
+    "h": 1056,
+    "half": 418
+  },
+  "fmb-day": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "fmb-fleet": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "fmb-gps-lost": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "fmb-history": {
+    "w": 756,
+    "h": 1054,
+    "half": 378
+  },
+  "fmb-list": {
+    "w": 1650,
+    "h": 1458,
+    "half": 825,
+    "phone": {
+      "w": 650,
+      "h": 1420
+    }
+  },
+  "fmb-lost": {
+    "w": 756,
+    "h": 722,
+    "half": 378
+  },
+  "fmb-machine": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "fmb-new-tracker": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "fmb-phone-list": {
+    "w": 780,
+    "h": 1688,
+    "half": 390
+  },
+  "fmb-phone-machine": {
+    "w": 780,
+    "h": 1688,
+    "half": 390
+  },
+  "fmb-phone-map": {
+    "w": 780,
+    "h": 1688,
+    "half": 390
+  },
+  "ihcd-job": {
+    "w": 1600,
+    "h": 930,
+    "half": 800
+  },
+  "ihcd-level": {
+    "w": 1100,
+    "h": 712,
+    "half": 550,
+    "phone": {
+      "w": 690,
+      "h": 233
+    }
+  },
+  "ihcd-linked": {
+    "w": 638,
+    "h": 379
+  },
+  "ihcd-staff": {
+    "w": 1600,
+    "h": 930,
+    "half": 800
+  },
+  "ihcd-training": {
+    "w": 1600,
+    "h": 930,
+    "half": 800
+  },
+  "lakshana-corridor": {
+    "w": 1600,
+    "h": 994,
+    "half": 800
+  },
+  "lakshana-hall": {
+    "w": 1600,
+    "h": 994,
+    "half": 800
+  },
+  "lakshana-hud-left": {
+    "w": 358,
+    "h": 67
+  },
+  "lakshana-hud-right": {
+    "w": 267,
+    "h": 67
+  },
+  "lakshana-noni": {
+    "w": 1600,
+    "h": 994,
+    "half": 800
+  },
+  "lakshana-note": {
+    "w": 1600,
+    "h": 994,
+    "half": 800
+  },
+  "paragon-compare": {
+    "w": 1800,
+    "h": 1125,
+    "half": 900
+  },
+  "paragon-pops": {
+    "w": 1800,
+    "h": 1125,
+    "half": 900
+  },
+  "paragon-routes": {
+    "w": 1800,
+    "h": 1125,
+    "half": 900
+  },
+  "paragon-three": {
+    "w": 670,
+    "h": 698
+  },
+  "pixel-close": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "pixel-covered": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "pixel-filled": {
+    "w": 1536,
+    "h": 576,
+    "half": 768
+  },
+  "pixel-gap": {
+    "w": 1536,
+    "h": 576,
+    "half": 768
+  },
+  "pixel-missed": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "pixel-ranges": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "pixel-scarecrow": {
+    "w": 1742,
+    "h": 1088,
+    "half": 871,
+    "phone": {
+      "w": 686,
+      "h": 682
+    }
+  },
+  "pixel-shape": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "ritase-days": {
+    "w": 1672,
+    "h": 702,
+    "half": 836,
+    "phone": {
+      "w": 800,
+      "h": 702
+    }
+  },
+  "ritase-discipline": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "ritase-driver-0557": {
+    "w": 640,
+    "h": 908
+  },
+  "ritase-driver-0830": {
+    "w": 640,
+    "h": 908
+  },
+  "ritase-driver-1044": {
+    "w": 640,
+    "h": 908
+  },
+  "ritase-driver-1346": {
+    "w": 640,
+    "h": 908
+  },
+  "ritase-evidence": {
+    "w": 1800,
+    "h": 1125,
+    "half": 900
+  },
+  "ritase-flow": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "ritase-heads": {
+    "w": 746,
+    "h": 908,
+    "half": 373
+  },
+  "ritase-letter": {
+    "w": 1000,
+    "h": 1415,
+    "half": 500
+  },
+  "ritase-map-0557": {
+    "w": 1190,
+    "h": 850,
+    "half": 595
+  },
+  "ritase-map-0830": {
+    "w": 1190,
+    "h": 850,
+    "half": 595
+  },
+  "ritase-map-1044": {
+    "w": 1190,
+    "h": 850,
+    "half": 595
+  },
+  "ritase-map-1346": {
+    "w": 1190,
+    "h": 850,
+    "half": 595
+  },
+  "ritase-match": {
+    "w": 794,
+    "h": 932,
+    "half": 397
+  },
+  "ritase-night": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "ritase-quota": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "ritase-report": {
+    "w": 1400,
+    "h": 1411,
+    "half": 700
+  },
+  "ritase-runs-out": {
+    "w": 1610,
+    "h": 340,
+    "half": 805,
+    "phone": {
+      "w": 620,
+      "h": 340
+    }
+  },
+  "ritase-speeding": {
+    "w": 1670,
+    "h": 1134,
+    "half": 835,
+    "phone": {
+      "w": 806,
+      "h": 560
+    }
+  },
+  "ritase-summary": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "ritase-tickets": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "ritase-tonnes": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "ritase-truck": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "ritase-tv": {
+    "w": 1600,
+    "h": 900,
+    "half": 800
+  },
+  "ritase-wait": {
+    "w": 780,
+    "h": 787,
+    "half": 390
+  },
+  "ritase-warning": {
+    "w": 1587,
+    "h": 1150,
+    "half": 794,
+    "phone": {
+      "w": 800,
+      "h": 205
+    }
+  },
+  "tanoshigo-android-card": {
+    "w": 720,
+    "h": 1544,
+    "half": 360
+  },
+  "tanoshigo-android-path": {
+    "w": 720,
+    "h": 1544,
+    "half": 360
+  },
+  "tanoshigo-android-reading": {
+    "w": 720,
+    "h": 1544,
+    "half": 360
+  },
+  "tanoshigo-android-writing": {
+    "w": 720,
+    "h": 1544,
+    "half": 360
+  },
+  "tanoshigo-box": {
+    "w": 892,
+    "h": 268,
+    "half": 446
+  },
+  "tanoshigo-class": {
+    "w": 1296,
+    "h": 810,
+    "half": 648
+  },
+  "tanoshigo-home": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "tanoshigo-kana": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "tanoshigo-kanji": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "tanoshigo-lesson": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "tanoshigo-matches": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "tanoshigo-path": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "tanoshigo-question": {
+    "w": 720,
+    "h": 600,
+    "half": 360
+  },
+  "tanoshigo-quiz": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "tanoshigo-rails": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "tanoshigo-read": {
+    "w": 780,
+    "h": 1364,
+    "half": 390
+  },
+  "tanoshigo-reading": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "tanoshigo-review": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "tanoshigo-strokes": {
+    "w": 780,
+    "h": 1364,
+    "half": 390
+  },
+  "tanoshigo-task": {
+    "w": 780,
+    "h": 776,
+    "half": 390
+  },
+  "tanoshigo-writing": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "toolkit-cells": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "toolkit-checklist": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "toolkit-doubt": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "toolkit-doubts": {
+    "w": 1100,
+    "h": 354,
+    "half": 550
+  },
+  "toolkit-failed": {
+    "w": 1000,
+    "h": 176,
+    "half": 500
+  },
+  "toolkit-gaps": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "toolkit-item": {
+    "w": 980,
+    "h": 1040,
+    "half": 490
+  },
+  "toolkit-result": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "toolkit-review": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "toolkit-why": {
+    "w": 1064,
+    "h": 618,
+    "half": 532
+  },
+  "truckscale-bytes": {
+    "w": 1314,
+    "h": 396,
+    "half": 657,
+    "phone": {
+      "w": 658,
+      "h": 144
+    }
+  },
+  "truckscale-cable": {
+    "w": 1560,
+    "h": 72,
+    "half": 780,
+    "phone": {
+      "w": 774,
+      "h": 72
+    }
+  },
+  "truckscale-correction": {
+    "w": 1430,
+    "h": 894,
+    "half": 715
+  },
+  "truckscale-first": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "truckscale-form": {
+    "w": 1605,
+    "h": 951,
+    "half": 803,
+    "phone": {
+      "w": 541,
+      "h": 362
+    }
+  },
+  "truckscale-old-visit": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "truckscale-print": {
+    "w": 554,
+    "h": 400
+  },
+  "truckscale-question": {
+    "w": 1605,
+    "h": 90,
+    "half": 803,
+    "phone": {
+      "w": 690,
+      "h": 90
+    }
+  },
+  "truckscale-raw": {
+    "w": 1352,
+    "h": 872,
+    "half": 676
+  },
+  "truckscale-reason": {
+    "w": 1320,
+    "h": 886,
+    "half": 660,
+    "phone": {
+      "w": 640,
+      "h": 246
+    }
+  },
+  "truckscale-report": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "truckscale-second": {
+    "w": 1600,
+    "h": 1000,
+    "half": 800
+  },
+  "truckscale-ticket": {
+    "w": 1356,
+    "h": 848,
+    "half": 678
+  },
+  "truckscale-two-scales": {
+    "w": 1600,
+    "h": 658,
+    "half": 800
+  },
+  "vengeance-bali": {
+    "w": 1440,
+    "h": 900,
+    "half": 720
+  },
+  "vengeance-choice": {
+    "w": 1440,
+    "h": 900,
+    "half": 720
+  },
+  "vengeance-cover": {
+    "w": 1920,
+    "h": 1087,
+    "half": 960,
+    "phone": {
+      "w": 1170,
+      "h": 1560
+    }
+  },
+  "vengeance-days": {
+    "w": 1440,
+    "h": 900,
+    "half": 720
+  },
+  "vengeance-goal": {
+    "w": 1440,
+    "h": 900,
+    "half": 720
+  },
+  "vengeance-goal-phone": {
+    "w": 780,
+    "h": 1688,
+    "half": 390
+  },
+  "vengeance-hero": {
+    "w": 1920,
+    "h": 941,
+    "half": 960,
+    "phone": {
+      "w": 1170,
+      "h": 1268
+    }
+  },
+  "vengeance-home": {
+    "w": 1440,
+    "h": 900,
+    "half": 720
+  },
+  "vengeance-home-phone": {
+    "w": 780,
+    "h": 1688,
+    "half": 390
+  },
+  "vengeance-message": {
+    "w": 1440,
+    "h": 900,
+    "half": 720
+  },
+  "vengeance-message-phone": {
+    "w": 780,
+    "h": 1688,
+    "half": 390
+  },
+  "vengeance-plan": {
+    "w": 812,
+    "h": 1346,
+    "half": 406
+  },
+  "vengeance-plans": {
+    "w": 1440,
+    "h": 900,
+    "half": 720
+  },
+  "vengeance-program": {
+    "w": 1440,
+    "h": 900,
+    "half": 720
+  }
+}

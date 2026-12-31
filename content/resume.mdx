@@ -1,150 +1,124 @@
----
-title: "Resume"
----
+import { Job, Pairs, Tools } from "@/components/profile/Job";
 
-# Muhamad Farhan Syakir
-
-**Software Engineer · Bandung, Indonesia**
-
-(+62) 851-5681-9838 · [aswehdebrej@gmail.com](mailto:aswehdebrej@gmail.com) · [github.com/Asweh-Debrej](https://github.com/Asweh-Debrej) · [linkedin.com/in/muhamadfarhansyakir](https://linkedin.com/in/muhamadfarhansyakir) · [asweh.com](https://asweh.com)
-
----
+I build web, mobile and desktop software: operational systems, device integrations and research tools.
 
 ## Experience
 
-### Lab Assistant & XR Project Contributor at Laboratorium Metaverse STEI ITB · Bandung, Indonesia
-*Part-time · Sep 2025 – present*
+<Job title="Software Engineer" at="Wira Utama" when="Oct 2026 – present" where="full-time">
 
-- Contribute to STEI ITB's XR projects including **MindVerse XR**; refactored
-  and stabilized the system-wide architecture to support production-ready
-  mixed-reality experiences on HoloLens 2.
-- Demonstrated XR projects to visitors across 5+ campus events, and assisted
-  students with XR hardware operation and lab maintenance.
+- Sole developer of [Ritase](/projects/ritase/), an operations platform for regional waste haulage that covers vehicle tracking, trips, weighbridge records, quotas, violations, reporting and an Android driver app. Tested so far with simulated trucks only. <Tools>TypeScript, React, Fastify, TimescaleDB, Kotlin</Tools>
+- Sole developer of [Wira TruckScale](/projects/wira-truckscale/), an offline Windows application that reads weighbridge scales, records each weighing and prints the ticket. In use at one site since 15 December 2026, pending formal acceptance. On the first day the program could not read the site’s scale; a version that could was ready the same afternoon. <Tools>Rust, Tauri, React, SQLite</Tools>
+- Rebuilt a colleague’s prototype for [monitoring heavy equipment](/projects/fmb-monitoring/) into a system that tracks activity, engine status and connectivity. Running with real machines since October 2026. <Tools>Node.js, PostgreSQL, MQTT</Tools>
+- Work with AI coding agents on all three: specify the behaviour, then review and test the code.
 
-### Tech Lead at Inspektorat Daerah Provinsi Jawa Barat (IRBAN IV) · Bandung, Indonesia
-*Contract · Jun 2024 – Sep 2024*
+</Job>
+<Job title="Lab Assistant" at="Laboratorium Metaverse STEI ITB" when="Sep 2025 – Oct 2026" where="part-time">
 
-- Led a 4-person team (1 frontend, 1 backend, 1 mobile, 1 QA) to deliver an
-  internal web-based audit platform for Inspektorat Daerah Provinsi Jawa Barat
-  IRBAN IV, featuring a document viewer, audit workflow, and email notifications.
-- Owned architecture, technology selection, audit workflow data model, and
-  client communication; shipped from kickoff to internal go-live in 3 months,
-  and the system is now in internal production at Pemprov Jabar.
+- Demonstrated mixed-reality applications, including [MindVerse XR](/projects/mindverse-xr/), at five or more campus events, and gave technical support to students working with XR hardware.
 
-### Full-stack Developer at Inspektorat Daerah Provinsi Jawa Barat (IRBAN IV) · Bandung, Indonesia
-*Internship · Nov 2023 – Sep 2024*
+</Job>
+<Job title="Tech Lead" at="Inspektorat Daerah Provinsi Jawa Barat, IRBAN IV" when="Jun 2024 – Sep 2024" where="contract">
 
-- Built **IHCD**, the unit's human-capital management platform, solo across the
-  full stack (Next.js + HeroUI + ApexCharts on the frontend; Express + MongoDB
-  on the backend): employee data management, training scheduling, competency
-  tracking, certification, and analytics dashboards.
-- Contributed to the design and implementation of the unit's audit and
-  compliance internal tooling on the same stack, adding JWT auth, document
-  signing with node-forge, and structured logging with Winston.
+- Led a four-person team that built [In-Jabar](/projects/in-jabar-auditor/), a web and mobile platform for officials to submit monthly project reports and auditors to review them. Handed over as a working prototype after ten weeks of development. <Tools>Next.js, React Native, Express, MongoDB</Tools>
+- Selected three of the four from 22 applicants, gathered the client’s requirements, designed the audit workflow and the system architecture, coordinated the implementation and presented the results to stakeholders.
 
-### Control Engineer (Electrical & Programming) at Unit Robotika ITB (URO), KRAI Team · Bandung, Indonesia
-*Apprenticeship · Aug 2022 – Jun 2024*
+</Job>
+<Job title="Full-stack Developer" at="Inspektorat Daerah Provinsi Jawa Barat, IRBAN IV" when="Nov 2023 – Sep 2024" where="internship">
 
-- Built the autonomous elephant robot for KRAI 2023: motor control (PID),
-  3-encoder odometry, path tracking (Stanley Pursuit + Sliding Mode Control),
-  and sensor fusion (TFMini ToF, CMPS12 IMU, PS3 joystick) on STM32 Blue Pill
-  with mbed-OS C++.
-- 2nd most-active contributor on the team's master robot repository
-  (Master_Elephant2), co-developing the slave robot firmware (Slave_Elephant)
-  for coordinated master–slave operation; reached the **national finals** of
-  KRAI 2023 with the team.
+- Independently developed [IHCD](/projects/ihcd/), a prototype that maps jobs to the competencies they require and the training that builds them. Rebuilt the data model in week six, after a review showed that it confused training with competencies. <Tools>Next.js, Express, MongoDB</Tools>
 
----
+</Job>
+<Job title="Control Engineer (Electrical & Programming)" at="Unit Robotika ITB (URO), KRAI Team" when="Aug 2022 – Jun 2024" where="apprenticeship">
+
+- Developed firmware for [the elephant robot](/projects/elephant-robot-krai/), one of the team’s two robots at KRAI 2023, the Indonesian round of ABU Robocon: implemented its throwing presets, tuned the roller speeds and split the program into threads. <Tools>C++, Mbed OS, STM32</Tools>
+- Found and removed an unused sensor reading that added 103 ms to each pass of a loop with a 25 ms pause.
+- One of seven programmers. The team placed third in its region and was one of 24 at the national round.
+
+</Job>
 
 ## Education
 
-### Master of Informatics (S2) at Institut Teknologi Bandung
-*Sep 2025 – Sep 2026 (expected) · defense Aug 2026*
+<Job title="Master of Science in Informatics" at="Institut Teknologi Bandung" when="Sep 2025 – Oct 2026" />
+<Job title="Bachelor of Science in Information System and Technology" at="Institut Teknologi Bandung" when="Sep 2021 – Aug 2025" where="GPA: 3.43/4.00" />
 
-- Thesis: *A Software Process Maturity Assessment Instrument Integrating SPBE,
-  CMMI 2.0, and ISO/IEC 33020.* Supervised by Dr. Yani Widyani.
-- Delivered as a deployed assessment platform, the
-  [SPBE Maturity Toolkit](https://spbe.asweh.com), gated in CI against the
-  reference calculator that defines the scoring rules.
+## Technical Skills
 
-### B.Sc. Information System and Technology (S1) at Institut Teknologi Bandung
-*Sep 2021 – Aug 2025 · GPA 3.43/4.00*
+<Pairs
+  rows={[
+    ["Languages", "TypeScript, JavaScript, Python, Rust, Kotlin, Dart, C++, C#, SQL"],
+    ["Frontend", "React, Next.js, Astro, Tailwind CSS"],
+    ["Backend & Data", "Node.js, Fastify, Express, PostgreSQL, TimescaleDB, MongoDB, SQLite, Redis, MQTT"],
+    ["Desktop, Mobile & XR", "Tauri, Flutter, Jetpack Compose, Unity"],
+    ["Data Science & ML", "XGBoost, PyTorch, scikit-learn, pandas"],
+    ["Engineering Practices", "System Design, Automated Testing, CI/CD, Docker, Git"],
+  ]}
+/>
 
-- Thesis: *Supporting Academic Engagement through a Student-Initiated
-  Web-Based Utility.*
+## Selected Projects
 
----
+<Job title="TanoshiGo" work="tanoshigo" when="Feb 2026 – present">
 
-## Projects
+- Founder and main developer of a Japanese learning platform for web and Android, now in public beta, with 59 lessons in four tracks, a dictionary, reading exercises, spaced repetition and teacher-managed classes. Built with AI coding agents.
+- Built automated checks that screened 8,516 generated beginner questions against the course material and kept the 1,495 that a learner can read. <Tools>Next.js, Express, PostgreSQL, Redis, Flutter</Tools>
 
-- **[TanoshiGo](https://tanoshigo.com)**, JLPT learning platform combining
-  spaced repetition (modified SM-2) and real-time multiplayer Versus across 7
-  game modes. Flat 19-tier MMR ladder replacing per-mode ELO, with a 7-match
-  calibration phase and a database-versioned 19x5 weight matrix, plus a
-  teacher-student classroom, grammar SRS, and tiered subscriptions with
-  idempotent payment webhooks. Currently in public beta.
-- **[SPBE Maturity Toolkit](https://spbe.asweh.com)**, assessment platform for
-  the master's thesis above: three roles with enforced separation of duties, a
-  DRAFT–IN_REVIEW–FINALIZED–ARCHIVED lifecycle, and multi-assessor
-  reconciliation via Cohen/Gwet kappa with Monte Carlo uncertainty. CI runs the
-  TypeScript engine and the reference Python calculator against shared fixtures.
-- **Asisten Akademik Next-Gen**, collaborative academic management platform for
-  ITB students (scheduling, planning, ICS calendar, task tracking, feedback) as
-  a 5-package monorepo. Ran live for 6 months with 150 active users, with Azure
-  AD SSO via MSAL and a bilingual UI.
-- **Juragan Properti / Multi-Source Housing Market XAI**, property price
-  prediction and exploration platform behind the IJHMA publication below. Led
-  scraping, EDA, facility-based feature engineering, and the Mapbox frontend.
-- **IHCD**, human-capital management platform for an Inspektorat client, solo
-  across the full SDLC (125 commits between January and September 2024).
-- **[Crypto Playground](https://ii-4031-aan-ehan-vester-crypto.vercel.app)**,
-  interactive cryptography education platform. Wrote Vigenère, Vigenère
-  extended, Playfair, Affine, Autokey, and Product ciphers from scratch, and
-  implemented or integrated RC4, RSA, AES, and SHA-3 on top of them, with an
-  end-to-end signed-PDF transcript workflow.
-- **[Pixel Range Measure](https://pixel-range-measure.asweh.com)**, tool for
-  measuring tile distance and attack range on 2D game maps, built on a Konva.js
-  scene graph with sub-pixel calibration.
+</Job>
+<Job title="SPBE Maturity Toolkit" work="spbe-maturity-toolkit" when="2026" where="Master’s thesis">
 
----
+- Developed, with AI coding agents, an evidence-based platform for assessing the maturity of government software processes, combining Indonesia’s e-government framework (SPBE), CMMI 2.0 and ISO/IEC 33020, for [my master’s research](/projects/spbe-maturity-thesis/) at ITB.
+- Implemented scoring from 256 items of evidence and an analysis of agreement between assessors. In a small test with seven raters and a fictional agency, their weighted kappa was 0.56 with it, on the three indicators that at least two people finished, and 0.20 without it, on all six. <Tools>Next.js, TypeScript, Prisma, PostgreSQL</Tools>
+
+</Job>
+<Job title="Asisten Akademik Next-Gen" work="asisten-akademik-next-gen" when="2025" where="Bachelor’s thesis">
+
+- Independently designed and developed, without AI, an academic planner for ITB students that reveals clashing classes in a timetable and shares a calendar of deadlines.
+- More than 150 students signed up during a six-month pilot in 2025. Ten testers rated it 74.8 out of 100 on the System Usability Scale (SUS). <Tools>Next.js, Hono (Bun), MongoDB</Tools>
+
+</Job>
+<Job title="Housing Market Analysis with Explainable AI" work="juragan-properti-xai" when="2026" where="Published research">
+
+- Second author. Wrote the scraper for one of the two listing sites, cleaned and merged the data, which left 533,142 listings, and built the backend of the research prototype, Juragan Properti. A co-author trained the models. <Tools>Python, FastAPI</Tools>
+
+</Job>
+<Job title="Robotic Arm Control" work="robotic-arm-control" when="2025" where="Teaching rig at ITB">
+
+- Developed the browser control for a two-link robot arm: inverse kinematics, real-time visualisation and the WebSocket link to its ESP32 board. A mechanical engineering student built the arm and its motor control. <Tools>Next.js, TypeScript, WebSocket, C++, ESP32</Tools>
+
+</Job>
+<Job title="Vengeance Strength" work="vengeance-strength" when="2026">
+
+- Client work: designed and developed, with AI help, the website of a strength coach in Bali, from brief to release, with a guided application that drafts the visitor’s message and an effort calculator for lifters. Live since December 2026. <Tools>Astro, TypeScript, Cloudflare Pages</Tools>
+
+</Job>
 
 ## Publications
 
-- **Integrating Multi-Source Data and Explainable AI for Housing Market
-  Analysis in Indonesia.** *International Journal of Housing Markets and
-  Analysis* (IJHMA), Emerald Publishing, Mar 2026.
-  DOI: [10.1108/IJHMA-01-2026-0006](https://doi.org/10.1108/IJHMA-01-2026-0006).
-  Authors: Ivan Aldy Ganesen, **Muhamad Farhan Syakir**, Fawwaz Abrial Saffa,
-  Ayu Purwarianti, Nugraha Priya Utama.
+<Job title="Integrating Multi-Source Data and Explainable AI for Housing Market Analysis in Indonesia" when="Mar 2026">
 
----
+Ivan Aldy Ganesen, **Muhamad Farhan Syakir**, Fawwaz Abrial Saffa, Ayu Purwarianti and Nugraha Priya Utama
+
+International Journal of Housing Markets and Analysis (IJHMA), Emerald Publishing
+
+[10.1108/IJHMA-01-2026-0006](https://doi.org/10.1108/IJHMA-01-2026-0006)
+
+</Job>
 
 ## Awards & Scholarships
 
-- **Ganesha Talent Assistantship (GTA) Scholarship 2025**, Institut Teknologi
-  Bandung, Aug 2025.
-- **34 Mathematics Olympiad awards (2014–2020)**, national, regional, and
-  school-level competitions.
-  [Credentials](https://drive.google.com/file/d/15OSyzEfoumeEOVvfV5zH4Ov3KwE3rl_h/view?usp=sharing).
+<Job title="Ganesha Talent Assistantship (GTA) Scholarship 2025" at="Institut Teknologi Bandung" when="Aug 2025" />
+<Job title="Mathematics competitions" when="2014–2020">
 
----
+Gold at the Southeast Asian Mathematical Olympiad (SEAMO) 2016 and the Singapore and Asian Schools Math Olympiad (SASMO) 2017, a bronze medal at Indonesia’s national KMNR 2019, and more than 30 awards in all.
 
-## Skills
+[Credentials](https://drive.google.com/file/d/15OSyzEfoumeEOVvfV5zH4Ov3KwE3rl_h/view?usp=sharing)
 
-**Languages**:  TypeScript, JavaScript, Python, Go, Rust, C#, SQL, HTML, CSS
-
-**Technologies**:  Next.js, React, Tailwind CSS, shadcn/ui, HeroUI, Material-UI,
-Motion, Konva, Recharts, Express, Hono, Prisma, Mongoose, PostgreSQL, MongoDB,
-Redis, BullMQ, MinIO, Tauri, FastAPI, Docker, Zod, Auth.js, MSAL,
-i18n (next-intl), Unity
-
-**Data & ML**:  XGBoost, PyTorch, scikit-learn, SHAP, pandas, Selenium
-
-**Methodologies**:  Agile, Scrum, OOP, Functional Programming, CI/CD, DevOps, TDD
-
----
+</Job>
 
 ## Spoken Languages
 
-Indonesian (Native proficiency) · English (Full professional proficiency) ·
-Japanese (Basic proficiency; JLPT N5)
+<Pairs
+  rows={[
+    ["Indonesian", "Native"],
+    ["English", "Full professional proficiency"],
+    ["Japanese", "Basic, JLPT N5"],
+  ]}
+/>

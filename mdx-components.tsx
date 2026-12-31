@@ -1,13 +1,11 @@
 import type { MDXComponents } from "mdx/types";
+import { Detail } from "@/components/evidence/Detail";
+import { Band, Beside } from "@/components/evidence/Layout";
+import { Screens } from "@/components/evidence/Screens";
 
-/**
- * Root MDX components map. Picked up by `@next/mdx` automatically.
- * Add wrappers here to style MDX globally (e.g., images, headings).
- */
-export function useMDXComponents(components: MDXComponents): MDXComponents {
-  return {
-    ...components,
-    // We rely on Tailwind Typography `prose` class on the wrapper,
-    // so no per-element styling is needed here.
-  };
+/** Components every MDX file can use without importing them. */
+const components: MDXComponents = { Band, Beside, Detail, Screens };
+
+export function useMDXComponents(own: MDXComponents = {}): MDXComponents {
+  return { ...components, ...own };
 }

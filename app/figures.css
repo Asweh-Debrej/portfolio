@@ -1,0 +1,548 @@
+/* Drawings of data between the text. Nothing here moves. */
+
+/* What a level is made of: four squares of counted dots. */
+.prose .counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4rem clamp(16px, 4.4cqi, 44px);
+  max-width: none;
+  margin-top: 1.8rem;
+}
+.prose .counts li {
+  margin: 0;
+  font-weight: 540;
+  line-height: 1.4;
+}
+.counts svg {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.7rem;
+}
+.counts b {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Seven models on one scale, once for each price class. */
+.prose .errors,
+.prose .merged {
+  margin-top: 1.7em;
+}
+.errors table,
+.merged table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.3;
+}
+.errors th,
+.merged th {
+  font-weight: 640;
+  text-align: left;
+}
+.errors th[scope="row"] {
+  padding-right: 1.4rem;
+  white-space: nowrap;
+}
+.errors thead th,
+.merged thead th {
+  padding-bottom: 0.5rem;
+  font-weight: 800;
+  vertical-align: bottom;
+}
+.errors td {
+  width: 50%;
+  height: 2.3rem;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+}
+.errors td::before {
+  content: "";
+  display: inline-block;
+  /* The longest bar and its number fill the column. */
+  width: calc((100% - 5rem) * var(--w));
+  height: 1.25rem;
+  margin-right: 0.55rem;
+  background: var(--pane);
+  vertical-align: middle;
+}
+.errors [data-best] :is(th, td) {
+  font-weight: 800;
+}
+.errors [data-best] td::before {
+  background: var(--page-ink);
+}
+.errors figcaption {
+  max-width: 41em;
+  margin-top: 0.8em;
+  font-weight: 560;
+  line-height: 1.42;
+}
+@container (max-width: 560px) {
+  .errors tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+  .errors tr > :first-child {
+    grid-column: 1 / -1;
+  }
+  .errors thead th:not(:first-child) {
+    padding: 0 0.6rem 0 0;
+  }
+  .errors tbody tr {
+    margin-top: 0.7rem;
+  }
+  .errors td {
+    width: auto;
+    height: auto;
+  }
+}
+
+/* Two sites with names of their own, and the one name that was left. */
+.merged :is(td, th) {
+  padding: 0.75rem 1rem 0.75rem 0;
+}
+.merged thead th {
+  padding-block: 0 0.5rem;
+}
+.merged tr > :last-child {
+  padding-right: 0;
+}
+.merged tbody tr + tr {
+  border-top: 2px solid color-mix(in srgb, var(--pane), var(--page) 25%);
+}
+.merged td span {
+  display: block;
+}
+.merged b {
+  display: inline-block;
+  padding: 0.4em 0.9em;
+  border-radius: 7px;
+  background: var(--pane);
+  color: var(--pane-ink);
+  font-size: 1.125em;
+  font-weight: 800;
+}
+@container (max-width: 480px) {
+  .merged :is(td, th) {
+    padding-right: 0.7rem;
+    font-size: 0.9375rem;
+  }
+  .merged b {
+    padding-inline: 0.6em;
+    font-size: 1rem;
+  }
+}
+
+/* Four threads as four lanes on black. White is what a thread does, yellow is the shot. */
+.one-throw {
+  padding: 1.8rem var(--pad) 2rem;
+  background: #16130c;
+  color: #fff;
+}
+.prose .one-throw {
+  max-width: none;
+  margin: 1.9em calc(-1 * var(--pad)) 0;
+}
+.prose .one-throw ul {
+  display: grid;
+  gap: 1.1rem;
+  max-width: none;
+  margin: 0;
+}
+.prose .one-throw li {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  font-weight: 540;
+  line-height: 1.35;
+}
+.prose .one-throw li::before {
+  content: none;
+}
+.one-throw b {
+  margin-right: 0.35rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.one-throw div {
+  height: 26px;
+  margin: 0.4rem calc(-1 * var(--pad)) 0;
+  padding-inline: var(--pad);
+  background: #3a362c;
+}
+.one-throw li span {
+  position: relative;
+  display: block;
+  height: 100%;
+}
+.one-throw i {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--from) * 100%);
+  width: calc(var(--part) * 100%);
+  background: #fff;
+}
+.one-throw [data-fires] {
+  background: #ffd01f;
+}
+.one-throw[data-play] li span {
+  animation: one-throw 2.6s linear backwards;
+}
+@keyframes one-throw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+.one-throw figcaption {
+  margin-top: 1.3rem;
+}
+
+/* Five ways to one degree of a Paragon, as bars on black. The white part is in all of them. */
+.prices {
+  padding: 1.7rem var(--pad) 2rem;
+  background: #16130c;
+  color: #fff;
+}
+.prose .prices {
+  max-width: none;
+  margin: 1.9em calc(-1 * var(--pad)) 0;
+}
+.prose .prices h3 {
+  margin: 0;
+}
+.prose .prices ul {
+  display: grid;
+  gap: 1rem;
+  max-width: none;
+  margin: 1.1rem 0 0;
+}
+.prose .prices li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  font-weight: 640;
+  line-height: 1.3;
+}
+.prose .prices li::before {
+  content: none;
+}
+.prices li b {
+  font-size: 1.375rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.prices i {
+  flex-basis: 100%;
+  height: 34px;
+  margin-top: 0.25rem;
+  background:
+    linear-gradient(#fff 0 0) 0 0 / calc(100% * var(--itself)) 100% no-repeat,
+    linear-gradient(var(--pane) 0 0) 0 0 / calc(100% * var(--w)) 100% no-repeat;
+}
+.prices figcaption {
+  margin-top: 1.3rem;
+}
+
+/* A row of applicants on black. The three who were picked come down a lane of their own. */
+.team {
+  --gap: 0.55cqi;
+  /* One place in the row, with the gap after it. */
+  --step: calc((100cqi - 2 * var(--pad) + var(--gap)) / 22);
+  --dot: calc(var(--step) - var(--gap));
+  --drop: clamp(120px, 24cqi, 190px);
+  padding: 1.8rem var(--pad) 2rem;
+  background: #16130c;
+  color: #fff;
+}
+.prose .team {
+  max-width: none;
+  margin: 1.9em calc(-1 * var(--pad)) 0;
+}
+.team > p {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.team-row {
+  position: relative;
+  display: flex;
+  gap: var(--gap);
+  height: calc(var(--dot) + var(--drop));
+  margin-top: 0.7rem;
+}
+.team-row i {
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 9em;
+  background: #7d7666;
+}
+.team-row [data-picked] {
+  background: none;
+}
+.team-row b {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--at) * var(--step));
+  width: var(--dot);
+  height: 100%;
+  border-radius: 9em;
+  background: #3a362c;
+}
+.team-row [data-own] {
+  height: var(--dot);
+}
+.team-row b::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--dot);
+  border-radius: 9em;
+  background: #ffd01f;
+}
+.team-row [data-own]::after {
+  background: #fff;
+}
+.team[data-play] .team-row b:not([data-own])::after {
+  animation: picked 0.75s var(--ease) backwards;
+}
+.team[data-play] .team-row b:nth-of-type(2)::after {
+  animation-delay: 0.18s;
+}
+.team[data-play] .team-row b:nth-of-type(3)::after {
+  animation-delay: 0.36s;
+}
+@keyframes picked {
+  from {
+    translate: 0 calc(-1 * var(--drop));
+  }
+}
+.prose .team ul {
+  display: grid;
+  grid-template-columns: repeat(22, minmax(0, 1fr));
+  column-gap: var(--gap);
+  margin: 0.6rem 0 0;
+}
+.prose .team li {
+  grid-column: calc(var(--at) + 1) / span 5;
+  grid-row: 1;
+  margin: 0;
+  padding: 0;
+  font-weight: 760;
+  line-height: 1.25;
+}
+.prose .team li::before {
+  content: none;
+}
+.prose .team li:last-child {
+  grid-column-end: -1;
+}
+.team li span {
+  display: block;
+  font-weight: 540;
+}
+
+/* What students thought of seven ideas: a dot for each of them, on black. */
+.ideas {
+  padding: 1.9rem var(--pad) 2rem;
+  background: #16130c;
+  color: #fff;
+}
+.prose .ideas {
+  max-width: none;
+  margin: 1.9em calc(-1 * var(--pad)) 0;
+}
+.ideas [data-kind="0"] {
+  --k: #9fefd6;
+}
+.ideas [data-kind="1"] {
+  --k: #4aa088;
+}
+.ideas [data-kind="2"] {
+  --k: #7d7666;
+}
+.ideas [data-kind="3"] {
+  --k: #ff9cc8;
+}
+.ideas > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.5rem;
+  font-weight: 640;
+}
+.ideas > p span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ideas > p [data-kind]::before {
+  content: "";
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--k);
+}
+.prose .ideas ol {
+  display: grid;
+  gap: 1.15rem;
+  margin: 1.4rem 0 0;
+}
+.prose .ideas li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  max-width: none;
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+.ideas li b {
+  font-weight: 700;
+}
+.ideas li > :not(b, strong) {
+  grid-column: 1 / -1;
+}
+.ideas li strong {
+  font-size: 1.375rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.ideas [data-built] {
+  padding: 0.1em 0.5em;
+  border-radius: 9em;
+  background: #ffd01f;
+  color: #16130c;
+  font-weight: 800;
+  line-height: 1.25;
+}
+/* The number itself keeps the line of the others. */
+.ideas li [data-built] {
+  margin-right: -0.5em;
+}
+.ideas svg {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+}
+.ideas path {
+  fill: var(--k);
+}
+.ideas figcaption {
+  margin-top: 1.5rem;
+  font-weight: 540;
+}
+
+/* What the model leaned on, for two groups of homes, on the black of the road. */
+.leanings {
+  display: grid;
+  gap: 1.8rem clamp(20px, 5cqi, 48px);
+  padding: 1.9rem var(--pad) 2rem;
+  background: #16130c;
+  color: #fff;
+}
+.prose .leanings {
+  max-width: none;
+  margin: 1.9em calc(-1 * var(--pad)) 0;
+}
+.leanings [data-kind="place"] {
+  --m: var(--pane);
+}
+.leanings [data-kind="house"] {
+  --m: #fff;
+}
+.leanings > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.6rem;
+  font-weight: 640;
+}
+.leanings > p span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.leanings > p span::before {
+  content: "";
+  width: 1.3rem;
+  height: 0.8rem;
+  border-radius: 9em;
+  background: var(--m);
+}
+.prose .leanings h3 {
+  margin: 0 0 0.9rem;
+}
+.prose .leanings ol {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+}
+.prose .leanings li {
+  margin: 0;
+  font-weight: 640;
+  line-height: 1.3;
+}
+.leanings li::before {
+  content: "";
+  display: block;
+  width: calc(100% * var(--w));
+  height: 1.5rem;
+  margin-bottom: 0.15rem;
+  border-radius: 9em;
+  background: var(--m);
+}
+.leanings figcaption {
+  font-weight: 540;
+}
+@container (min-width: 560px) {
+  .leanings {
+    grid-template-columns: 1fr 1fr;
+  }
+  .leanings > :is(p, figcaption) {
+    grid-column: 1 / -1;
+  }
+}
+@container (max-width: 560px) {
+  .prose .counts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* A question of the research. The answer is the largest thing in it. */
+.answer {
+  display: grid;
+  gap: 0.6rem 2rem;
+}
+.prose .answer {
+  margin-top: 2rem;
+}
+.prose .answer h3 {
+  margin: 0;
+  font-size: inherit;
+}
+.answer h3 span {
+  font-size: 1.125rem;
+  font-weight: 760;
+  line-height: 1.3;
+}
+.answer h3 b {
+  display: block;
+  margin-top: 0.1em;
+  font-size: clamp(1.9rem, 6cqi, 2.9rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.prose .answer > div > :first-child {
+  margin-top: 0;
+}
+@container (min-width: 620px) {
+  .answer {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}

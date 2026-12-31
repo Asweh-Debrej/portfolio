@@ -1,43 +1,109 @@
 ---
 title: "Pixel Range Measure"
+name: "Pixel Range"
 slug: "pixel-range-measure"
 year: 2026
-role: "Solo"
-stack: ["Next.js 16", "React 19", "Tailwind v4", "Konva.js", "Zustand", "Framer Motion"]
-summary: "Web canvas tool for measuring tile distances on 2D game maps, built for tile-based gamers in 6 days."
-tags: ["tool", "canvas", "utility", "game-dev"]
-featured: false
+rank: 20
+accent: "#9fefd6"
+what: "Range planner for tile games"
+lead: "Paint a range, place it on a grid, and see which tiles are covered, covered twice or missed."
+stage: "Live"
+status: "Live and free."
+role: "Sole developer"
+part: "On my own"
+audience: "Players"
+summary: "Range planner for tile-based games: choose or paint a shape, place it on an empty grid, and see which tiles it covers, doubles or misses."
+stack: ["Next.js", "React", "Canvas 2D", "Zustand"]
+tags: ["game tools", "canvas", "web"]
+relation: "Also for players"
+related: ["paragon-planner", "limitless-poms"]
 links:
-  - { label: "Live", href: "https://pixel-range-measure.asweh.com" }
-  - { label: "GitHub", href: "https://github.com/Asweh-Debrej/pixel-range-measure" }
+  - { label: "pixel-range-measure.asweh.com", href: "https://pixel-range-measure.asweh.com" }
 ---
 
-# Pixel Range Measure
+import { Garden } from "@/components/instruments/Garden";
 
-## Problem
+<Garden />
 
-Players of tile-based games (Stardew Valley, Terraria, factory-builders) want
-to know "how many tiles can my sprinkler / turret / weapon reach?" without
-opening Photoshop and counting pixels.
+<Intro />
 
-## What I built
+## The shape of a range
 
-A web canvas tool that loads any tilemap image, calibrates to its grid, and
-overlays measurement shapes:
+In many games a sprinkler or a tower works within a certain range, and the range has a shape. In the tool you make it as a diamond or a square, or you paint it tile by tile. Then you place the thing on an empty grid as often as you like.
 
-- Drag-and-drop image upload.
-- Grid calibration with sub-pixel accuracy.
-- Range tools using Chebyshev, Euclidean, and Manhattan distances.
-- Range-area visualization so you can preview shapes before placing them.
+<Detail
+  name="pixel-scarecrow"
+  alt="A round patch of orange tiles on a grid with the scarecrow in its middle. Beside it are the name, a choice of colours and the size of the range."
+  whole="pixel-shape"
+  wholeAlt="The editor for a scarecrow. A round range is painted in orange around its place in the middle."
+>
+  The range of a scarecrow, painted by hand: 136 tiles.
+</Detail>
 
-## Outcomes
+## A garden before and after
 
-- Live at [pixel-range-measure.asweh.com](https://pixel-range-measure.asweh.com).
-- Shipped solo in a 6-day sprint (Mar 19–24, 2026).
+This plan has 70 plants. A green tile is covered once, an orange one more than once, and a white one not at all.
 
-## Tech highlights
+<div className="before-after">
+<Detail
+  name="pixel-gap"
+  alt="Four pears and four lavenders on white tiles, next to others on green and orange ones."
+  whole="pixel-missed"
+  wholeAlt="The whole garden. On the left are apples and pears around their sprinklers, on the right lavenders around the beehives."
+>
+  **Before.** Four pears on the left and four lavenders on the right stand on white tiles.
+</Detail>
+<Detail
+  name="pixel-filled"
+  alt="The same corner. The pears and the lavenders now stand on green tiles."
+  whole="pixel-covered"
+  wholeAlt="The same garden with one more sprinkler and one more beehive. Every plant stands on a green or orange tile."
+>
+  **After.** One more sprinkler among the pears and one more beehive above the lavenders.
+</Detail>
+</div>
 
-- **Konva.js** scene graph instead of raw Canvas for clean layering and event
-  handling on hundreds of overlay tiles.
-- **Zustand** over Redux to keep local state minimal-boilerplate.
-- **Framer Motion** for confident UI feedback on calibration steps.
+## My part
+
+I made it on my own, twice. The first version, from March 2026, kept a separate object for every tile. In May I rewrote it as one canvas that is drawn again only when something changes, and that finds a tile by its position.
+
+It is made for a mouse, and a plan stays in the browser you made it in.
+
+## All screens
+
+Version 0.1.0 with a sample garden.
+
+<Screens
+  shots={[
+    {
+      tab: "Editor",
+      name: "pixel-shape",
+      alt: "The editor for a scarecrow. A round range is painted in orange around its place in the middle.",
+      text: "The editor. Below the grid it draws a diamond or a square of any radius up to ten.",
+    },
+    {
+      tab: "Placing",
+      name: "pixel-ranges",
+      alt: "The garden with pale ranges in the colours of the things. A bright blue square lies over four pears.",
+      text: "Placing a sprinkler. The blue square shows which tiles it would reach.",
+    },
+    {
+      tab: "Coverage",
+      name: "pixel-missed",
+      alt: "The garden with green and orange tiles. Four pears and four lavenders stand on white ones.",
+      text: "The same plan as coverage, with the count of its tiles at the bottom left.",
+    },
+    {
+      tab: "Close",
+      name: "pixel-close",
+      alt: "The corner with the four missed pears, about three times as large.",
+      text: "Zoomed in on the four pears that were missed.",
+    },
+    {
+      tab: "Finished",
+      name: "pixel-covered",
+      alt: "The garden with one more sprinkler and one more beehive. No plant stands on a white tile.",
+      text: "The finished plan. The count of missed plants is down to 0 of 70.",
+    },
+  ]}
+/>

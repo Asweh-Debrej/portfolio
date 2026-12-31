@@ -5,7 +5,8 @@ LaTeX source for the resume PDF served at `/resume.pdf` in the portfolio.
 ## Files
 
 - `resume.tex` - main source, structured to mirror the original template (heading
-  → experience → education → skills → languages → projects → publications → awards).
+  → experience → education → technical skills → selected projects → publications →
+  awards → spoken languages).
 - `secrets.tex` - phone / email / `\displayphone` macros. **Gitignored** - copy
   `secrets.tex.example` to `secrets.tex` and fill it in on a fresh checkout.
 - `Makefile` - `make pdf` compiles `resume.tex` → `output/resume.pdf` and copies

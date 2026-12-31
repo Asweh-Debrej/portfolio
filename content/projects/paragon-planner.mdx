@@ -1,0 +1,100 @@
+---
+title: "Paragon Planner"
+name: "Paragon Planner"
+slug: "paragon-planner"
+year: 2026
+rank: 13
+accent: "#a5d8ff"
+what: "Bloons TD 6 cost planner"
+lead: "In the game Bloons TD 6, a Paragon gets stronger with every degree, and every degree has a price. This tool finds the cheapest way to the one you want."
+stage: "Live"
+status: "Live and free, version 1.2."
+role: "Sole developer, with an AI agent"
+part: "On my own"
+audience: "Players"
+summary: "Planner for Bloons TD 6 Paragons. Say what you own and which degree you want, and it lists up to three routes, from the easiest to the cheapest."
+stack: ["React", "TypeScript", "Vite", "Vitest", "Playwright"]
+tags: ["optimisation", "game tools", "web"]
+relation: "Also for players"
+related: ["limitless-poms", "pixel-range-measure"]
+links:
+  - { label: "paragon-planner.asweh.com", href: "https://paragon-planner.asweh.com" }
+  - { label: "Source", href: "https://github.com/Asweh-Debrej/paragon-power-calculator" }
+---
+
+import { Prices } from "@/components/figures/Prices";
+import { DegreeRoad } from "@/components/instruments/DegreeRoad";
+
+<DegreeRoad />
+
+<Intro />
+
+## Paragons and degrees
+
+In Bloons TD 6 you place towers that pop balloons. Three of the strongest towers of one kind can merge into a Paragon. It takes in all your other towers of that kind, and its degree, from 1 to 100, depends on what those had cost and popped. Money can be paid straight into it as well.
+
+So there are many ways to a degree: buy more towers first, upgrade the ones you have, pay the rest in cash, or keep playing until they have popped enough.
+
+<Beside
+  figure={
+    <Detail
+      name="paragon-three"
+      alt="Degree 40 for $385,368, with three routes below: Easy with no new towers for $396,960, Balanced with 28 new towers for $385,368, and Cheapest with 28 new towers for $385,200."
+      whole="paragon-routes"
+      wholeAlt="Setup on the left with three required towers ticked and no pops. On the right, degree 40 with three routes and the purchases of the first one."
+    />
+  }
+>
+
+## Up to three routes
+
+You enter what you own and the degree you are after. The planner answers with a list of what to buy.
+
+- **Easy** takes the fewest new towers.
+- **Balanced** gives all new towers the same upgrades.
+- **Cheapest** costs the least and can take many towers to place.
+
+</Beside>
+
+## Pops and new towers
+
+On the way to degree 40, placing 28 more towers saves $11,760, which is three percent. Five million pops save more than half. So it pays to keep playing for a while before filling the map with towers.
+
+<Prices />
+
+## Checks
+
+The search goes through every combination that can matter. On 250 small random problems it gave the same answers as a program that simply tries everything.
+
+The rules and prices come from the data of game version 58.1. No plan has been compared with the game itself yet. Where a rule is unclear, the planner counts with the worse case, so that a plan still holds.
+
+## My part
+
+I built it on my own in a day, from written briefs, with an AI agent on the code. It is a fan-made tool, and Bloons TD 6 belongs to Ninja Kiwi.
+
+## All screens
+
+Version 1.2, with an invented game. The pictures of the game itself are left out.
+
+<Screens
+  shots={[
+    {
+      tab: "Routes",
+      name: "paragon-routes",
+      alt: "Setup on the left with three required towers ticked and no pops. On the right, degree 40 with three routes: $396,960, $385,368 and $385,200, and the purchases of the first one.",
+      text: "Three routes to degree 40, for somebody who owns the three towers it needs.",
+    },
+    {
+      tab: "With pops",
+      name: "paragon-pops",
+      alt: "The same plan with 5,000,000 pops filled in. The degree is already 37, and degree 40 costs $178,217.",
+      text: "The same towers after five million pops. They are at degree 37 before anything is paid.",
+    },
+    {
+      tab: "Compare",
+      name: "paragon-compare",
+      alt: "A list of routes to degree 40 from no new towers at $396,960 to 28 new towers at $385,200, with the money each saves.",
+      text: "Every step between the fewest towers and the lowest price.",
+    },
+  ]}
+/>

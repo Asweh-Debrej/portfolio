@@ -1,0 +1,782 @@
+{
+  "aan-clash": {
+    "app": "Asisten Akademik 0.1.0, 2 Dec 2025",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "aan-deadlines": {
+    "app": "Asisten Akademik 0.1.0, 2 Dec 2025",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "aan-follow": {
+    "app": "Asisten Akademik 0.1.0, 2 Dec 2025",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "aan-note": {
+    "app": "Asisten Akademik 0.1.0, 2 Dec 2025",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "aan-october": {
+    "app": "Asisten Akademik 0.1.0, 2 Dec 2025",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "aan-preview": {
+    "app": "Asisten Akademik 0.1.0, 2 Dec 2025",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "aan-task": {
+    "app": "Asisten Akademik 0.1.0, 2 Dec 2025",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "aan-tuesday": {
+    "app": "Asisten Akademik 0.1.0, 2 Dec 2025",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "aan-week": {
+    "app": "Asisten Akademik 0.1.0, 2 Dec 2025",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "arm-angles": {
+    "app": "Robotic arm control, build of 23 Aug 2025",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "arm-elbow-left": {
+    "app": "Robotic arm control, build of 23 Aug 2025",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "arm-elbow-right": {
+    "app": "Robotic arm control, build of 23 Aug 2025",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "arm-joints": {
+    "app": "Robotic arm control, build of 23 Aug 2025",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "arm-line": {
+    "app": "Robotic arm control, build of 23 Aug 2025",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "arm-panel": {
+    "app": "Robotic arm control, build of 23 Aug 2025",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "arm-speeds": {
+    "app": "Robotic arm control, build of 23 Aug 2025",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "converter-added": {
+    "app": "Aan Converter 0.1.0, 8 Jun 2026",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "converter-details": {
+    "app": "Aan Converter 0.1.0, 8 Jun 2026",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "converter-done": {
+    "app": "Aan Converter 0.1.0, 8 Jun 2026",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "converter-failed": {
+    "app": "Aan Converter 0.1.0, 8 Jun 2026",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "converter-finished": {
+    "app": "Aan Converter 0.1.0, 8 Jun 2026",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "converter-message": {
+    "app": "Aan Converter 0.1.0, 8 Jun 2026",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "converter-queue": {
+    "app": "Aan Converter 0.1.0, 8 Jun 2026",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "converter-running": {
+    "app": "Aan Converter 0.1.0, 8 Jun 2026",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "crypto-chat": {
+    "app": "Cryptography Playground 1.0.1, 28 May 2024",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "crypto-checked": {
+    "app": "Cryptography Playground 1.0.1, 28 May 2024",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "crypto-encrypted": {
+    "app": "Cryptography Playground 1.0.1, 28 May 2024",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "crypto-form": {
+    "app": "Cryptography Playground 1.0.1, 28 May 2024",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "crypto-hashed": {
+    "app": "Cryptography Playground 1.0.1, 28 May 2024",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "crypto-match": {
+    "app": "Cryptography Playground 1.0.1, 28 May 2024",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "crypto-playfair": {
+    "app": "Cryptography Playground 1.0.1, 28 May 2024",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "crypto-signed": {
+    "app": "Cryptography Playground 1.0.1, 28 May 2024",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "crypto-square": {
+    "app": "Cryptography Playground 1.0.1, 28 May 2024",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "crypto-transcript": {
+    "app": "Cryptography Playground 1.0.1, 28 May 2024",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "crypto-unreadable": {
+    "app": "Cryptography Playground 1.0.1, 28 May 2024",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "fmb-approve": {
+    "app": "Heavy equipment monitoring, gateway 2.1.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "fmb-day": {
+    "app": "Heavy equipment monitoring, gateway 2.1.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "fmb-fleet": {
+    "app": "Heavy equipment monitoring, gateway 2.1.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "fmb-gps-lost": {
+    "app": "Heavy equipment monitoring, gateway 2.1.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "fmb-history": {
+    "app": "Heavy equipment monitoring, gateway 2.1.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "fmb-list": {
+    "app": "Heavy equipment monitoring, gateway 2.1.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "fmb-lost": {
+    "app": "Heavy equipment monitoring, gateway 2.1.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "fmb-machine": {
+    "app": "Heavy equipment monitoring, gateway 2.1.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "fmb-new-tracker": {
+    "app": "Heavy equipment monitoring, gateway 2.1.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "fmb-phone-list": {
+    "app": "Heavy equipment monitoring, gateway 2.1.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "fmb-phone-machine": {
+    "app": "Heavy equipment monitoring, gateway 2.1.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "fmb-phone-map": {
+    "app": "Heavy equipment monitoring, gateway 2.1.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ihcd-job": {
+    "app": "IHCD, 30 Nov 2024",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "ihcd-level": {
+    "app": "IHCD, 30 Nov 2024",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "ihcd-linked": {
+    "app": "IHCD, 30 Nov 2024",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "ihcd-staff": {
+    "app": "IHCD, 30 Nov 2024",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "ihcd-training": {
+    "app": "IHCD, 30 Nov 2024",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "lakshana-corridor": {
+    "app": "Lakshana 1.3, from its itch.io page",
+    "taken": "2026-12-30",
+    "data": "real"
+  },
+  "lakshana-hall": {
+    "app": "Lakshana 1.3, from its itch.io page",
+    "taken": "2026-12-30",
+    "data": "real"
+  },
+  "lakshana-hud-left": {
+    "app": "Lakshana 1.3, from its itch.io page",
+    "taken": "2026-12-30",
+    "data": "real"
+  },
+  "lakshana-hud-right": {
+    "app": "Lakshana 1.3, from its itch.io page",
+    "taken": "2026-12-30",
+    "data": "real"
+  },
+  "lakshana-noni": {
+    "app": "Lakshana 1.3, from its itch.io page",
+    "taken": "2026-12-30",
+    "data": "real"
+  },
+  "lakshana-note": {
+    "app": "Lakshana 1.3, from its itch.io page",
+    "taken": "2026-12-30",
+    "data": "real"
+  },
+  "paragon-compare": {
+    "app": "Paragon Planner 1.2, 14 Dec 2026",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "paragon-pops": {
+    "app": "Paragon Planner 1.2, 14 Dec 2026",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "paragon-routes": {
+    "app": "Paragon Planner 1.2, 14 Dec 2026",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "paragon-three": {
+    "app": "Paragon Planner 1.2",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "pixel-close": {
+    "app": "Pixel Range Measure 0.1.0, 15 May 2026",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "pixel-covered": {
+    "app": "Pixel Range Measure 0.1.0, 15 May 2026",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "pixel-filled": {
+    "app": "Pixel Range Measure 0.1.0, 15 May 2026",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "pixel-gap": {
+    "app": "Pixel Range Measure 0.1.0, 15 May 2026",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "pixel-missed": {
+    "app": "Pixel Range Measure 0.1.0, 15 May 2026",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "pixel-ranges": {
+    "app": "Pixel Range Measure 0.1.0, 15 May 2026",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "pixel-scarecrow": {
+    "app": "Pixel Range Measure 0.1.0, 15 May 2026",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "pixel-shape": {
+    "app": "Pixel Range Measure 0.1.0, 15 May 2026",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "ritase-days": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-discipline": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-driver-0557": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-driver-0830": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-driver-1044": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-driver-1346": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-evidence": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-flow": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-heads": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-letter": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-map-0557": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-map-0830": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-map-1044": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-map-1346": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-match": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-night": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-quota": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-report": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-runs-out": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-speeding": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-summary": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-tickets": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-tonnes": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-truck": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-tv": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-wait": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "ritase-warning": {
+    "app": "Ritase 1.0.0",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "tanoshigo-android-card": {
+    "app": "TanoshiGo for Android 0.11.0",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "tanoshigo-android-path": {
+    "app": "TanoshiGo for Android 0.11.0",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "tanoshigo-android-reading": {
+    "app": "TanoshiGo for Android 0.11.0",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "tanoshigo-android-writing": {
+    "app": "TanoshiGo for Android 0.11.0",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "tanoshigo-box": {
+    "app": "TanoshiGo web, December 2026",
+    "taken": "2026-12-29",
+    "data": "sample"
+  },
+  "tanoshigo-class": {
+    "app": "TanoshiGo web, December 2026",
+    "taken": "2026-12-29",
+    "data": "sample"
+  },
+  "tanoshigo-home": {
+    "app": "TanoshiGo web, December 2026",
+    "taken": "2026-12-29",
+    "data": "sample"
+  },
+  "tanoshigo-kana": {
+    "app": "TanoshiGo web, December 2026",
+    "taken": "2026-12-29",
+    "data": "sample"
+  },
+  "tanoshigo-kanji": {
+    "app": "TanoshiGo web, December 2026",
+    "taken": "2026-12-29",
+    "data": "sample"
+  },
+  "tanoshigo-lesson": {
+    "app": "TanoshiGo web, December 2026",
+    "taken": "2026-12-29",
+    "data": "sample"
+  },
+  "tanoshigo-matches": {
+    "app": "TanoshiGo web, December 2026",
+    "taken": "2026-12-29",
+    "data": "sample"
+  },
+  "tanoshigo-path": {
+    "app": "TanoshiGo web, December 2026",
+    "taken": "2026-12-29",
+    "data": "sample"
+  },
+  "tanoshigo-question": {
+    "app": "TanoshiGo web, December 2026",
+    "taken": "2026-12-29",
+    "data": "sample"
+  },
+  "tanoshigo-quiz": {
+    "app": "TanoshiGo web, December 2026",
+    "taken": "2026-12-29",
+    "data": "sample"
+  },
+  "tanoshigo-rails": {
+    "app": "TanoshiGo web, December 2026",
+    "taken": "2026-12-29",
+    "data": "sample"
+  },
+  "tanoshigo-read": {
+    "app": "TanoshiGo web, December 2026",
+    "taken": "2026-12-29",
+    "data": "sample"
+  },
+  "tanoshigo-reading": {
+    "app": "TanoshiGo web, December 2026",
+    "taken": "2026-12-29",
+    "data": "sample"
+  },
+  "tanoshigo-review": {
+    "app": "TanoshiGo web, December 2026",
+    "taken": "2026-12-29",
+    "data": "sample"
+  },
+  "tanoshigo-strokes": {
+    "app": "TanoshiGo web, December 2026",
+    "taken": "2026-12-29",
+    "data": "sample"
+  },
+  "tanoshigo-task": {
+    "app": "TanoshiGo web, December 2026",
+    "taken": "2026-12-29",
+    "data": "sample"
+  },
+  "tanoshigo-writing": {
+    "app": "TanoshiGo web, December 2026",
+    "taken": "2026-12-29",
+    "data": "sample"
+  },
+  "toolkit-cells": {
+    "app": "SPBE Maturity Toolkit 0.1.0",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "toolkit-checklist": {
+    "app": "SPBE Maturity Toolkit 0.1.0",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "toolkit-doubt": {
+    "app": "SPBE Maturity Toolkit 0.1.0",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "toolkit-doubts": {
+    "app": "SPBE Maturity Toolkit 0.1.0",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "toolkit-failed": {
+    "app": "SPBE Maturity Toolkit 0.1.0",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "toolkit-gaps": {
+    "app": "SPBE Maturity Toolkit 0.1.0",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "toolkit-item": {
+    "app": "SPBE Maturity Toolkit 0.1.0",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "toolkit-result": {
+    "app": "SPBE Maturity Toolkit 0.1.0",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "toolkit-review": {
+    "app": "SPBE Maturity Toolkit 0.1.0",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "toolkit-why": {
+    "app": "SPBE Maturity Toolkit 0.1.0",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "truckscale-bytes": {
+    "app": "Wira TruckScale 0.3.6",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "truckscale-cable": {
+    "app": "Wira TruckScale 0.3.6",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "truckscale-correction": {
+    "app": "Wira TruckScale 0.3.6",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "truckscale-first": {
+    "app": "Wira TruckScale 0.3.6",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "truckscale-form": {
+    "app": "Wira TruckScale 0.3.6",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "truckscale-old-visit": {
+    "app": "Wira TruckScale 0.3.6",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "truckscale-print": {
+    "app": "Wira TruckScale 0.3.6",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "truckscale-question": {
+    "app": "Wira TruckScale 0.3.6",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "truckscale-raw": {
+    "app": "Wira TruckScale 0.3.6",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "truckscale-reason": {
+    "app": "Wira TruckScale 0.3.6",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "truckscale-report": {
+    "app": "Wira TruckScale 0.3.6",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "truckscale-second": {
+    "app": "Wira TruckScale 0.3.6",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "truckscale-ticket": {
+    "app": "Wira TruckScale 0.3.6",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "truckscale-two-scales": {
+    "app": "Wira TruckScale 0.3.6",
+    "taken": "2026-12-30",
+    "data": "simulated"
+  },
+  "vengeance-bali": {
+    "app": "Vengeance Strength 0.1.42",
+    "taken": "2026-12-30",
+    "data": "real"
+  },
+  "vengeance-choice": {
+    "app": "Vengeance Strength 0.1.42",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "vengeance-cover": {
+    "app": "Vengeance Strength 0.1.42",
+    "taken": "2026-12-30",
+    "data": "real"
+  },
+  "vengeance-days": {
+    "app": "Vengeance Strength 0.1.42",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "vengeance-goal": {
+    "app": "Vengeance Strength 0.1.42",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "vengeance-goal-phone": {
+    "app": "Vengeance Strength 0.1.42",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "vengeance-hero": {
+    "app": "Vengeance Strength 0.1.42",
+    "taken": "2026-12-30",
+    "data": "real"
+  },
+  "vengeance-home": {
+    "app": "Vengeance Strength 0.1.42",
+    "taken": "2026-12-30",
+    "data": "real"
+  },
+  "vengeance-home-phone": {
+    "app": "Vengeance Strength 0.1.42",
+    "taken": "2026-12-30",
+    "data": "real"
+  },
+  "vengeance-message": {
+    "app": "Vengeance Strength 0.1.42",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "vengeance-message-phone": {
+    "app": "Vengeance Strength 0.1.42",
+    "taken": "2026-12-30",
+    "data": "sample"
+  },
+  "vengeance-plan": {
+    "app": "Vengeance Strength 0.1.42",
+    "taken": "2026-12-30",
+    "data": "real"
+  },
+  "vengeance-plans": {
+    "app": "Vengeance Strength 0.1.42",
+    "taken": "2026-12-30",
+    "data": "real"
+  },
+  "vengeance-program": {
+    "app": "Vengeance Strength 0.1.42",
+    "taken": "2026-12-30",
+    "data": "real"
+  }
+}

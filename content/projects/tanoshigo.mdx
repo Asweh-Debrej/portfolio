@@ -1,93 +1,253 @@
 ---
 title: "TanoshiGo"
+name: "TanoshiGo"
 slug: "tanoshigo"
 year: 2026
-role: "Founder & Solo Developer"
-stack: ["Next.js 16", "React 19", "Tailwind v4", "Express 5", "Prisma 6", "PostgreSQL", "Redis 7", "Socket.IO", "Zod 4", "MinIO", "shadcn/ui", "Radix", "kuromoji", "Midtrans", "Docker", "Dokploy"]
-summary: "Full-stack JLPT learning platform with spaced repetition, real-time versus matches on an MMR ladder, a teacher-student classroom, and tiered subscriptions."
-tags: ["education", "language-learning", "full-stack", "spaced-repetition", "real-time"]
-featured: true
+rank: 3
+accent: "#9fefd6"
+what: "Japanese lessons"
+lead: "A place to learn Japanese step by step, on the web and on Android. Lessons, reading, a dictionary and reviews all draw on the same material."
+stage: "Public beta"
+status: "Public beta. The beginner course is still being filled in."
+role: "Founder and main developer"
+part: "On my own"
+audience: "Learners"
+summary: "Japanese learning platform for the web and Android: four tracks of short lessons, reading, a dictionary, spaced reviews and teacher-run classes. In public beta."
+stack: ["Next.js", "React", "TypeScript", "Express", "Prisma", "PostgreSQL", "Redis", "Socket.IO", "Flutter", "Dart", "Riverpod", "drift", "kuromoji", "Python"]
+tags: ["education", "language learning", "spaced repetition", "offline-first", "mobile", "real-time"]
+relation: "Also for learners"
+related: ["asisten-akademik-next-gen"]
 links:
-  - { label: "Live", href: "https://tanoshigo.com" }
+  - { label: "tanoshigo.com", href: "https://tanoshigo.com" }
+  - { label: "Android app", href: "https://tanoshigo.com/en/download" }
 ---
 
-# TanoshiGo
+import { Lesson } from "@/components/instruments/Lesson";
+import { QuestionBank } from "@/components/instruments/QuestionBank";
+import { Tracks } from "@/components/figures/Tracks";
+import { Card, Register } from "@/components/panes/Register";
 
-## Problem
+<Lesson />
 
-JLPT study resources are fragmented: dictionaries here, drill apps there,
-flashcard tools elsewhere. None of them combine high-quality study with the
-social, competitive loop that keeps people coming back day after day. And none
-of them give a teacher any way to see whether their students actually studied.
+<Intro />
 
-## What I built
+<Register>
+<Card title="The course">
 
-A JLPT platform (N5 to N1) that covers the whole loop, from first kana to a
-ranked ladder, in one product. The domain invariant that shapes everything: the
-unit of study is a **word sense**, not a word, so a polysemous word schedules
-one review rather than five.
+Learning runs along four tracks, side by side. A lesson ends with a short check, a chapter with a checkpoint. If you know a chapter already, you can take its test and skip it.
 
-**Study.** A JMdict-backed dictionary where the offline pipeline, not the
-backend, merges identical sub-senses and drops archaic readings. On top of it
-sit SM-2 flashcards, kana SRS, graded reading, translation, kanji and kana
-drawing, and a curriculum of learning tracks split into chapters with timed
-exams.
+<Tracks />
 
-**Grammar SRS.** A Bunpro-style layer that reuses the shared SRS engine
-verbatim, currently a 60-point bilingual deck (47 N5 plus 13 N4). Cloze items
-answer in two modes: four-option recognition, and free-typed production with
-tolerant Japanese normalization.
+New words go into one review queue, whether they come from a lesson, the dictionary or the daily word pack. A scheduler works out when each of them comes back.
 
-**Play.** Seven real-time versus modes, six of them queue-eligible, plus a
-`WEEKLY_TOURNAMENT` with automated orchestration. Separately, Word Practice
-carries **Gokaido Conquest**, a campaign across five Edo-period highways, one
-per JLPT level. A road splits into stations of 40 words grouped into regions of
-eight, and stars come from whole-zone accuracy at 60, 80, and 95 percent so
-quitting early cannot cheese them.
+<Detail
+  name="tanoshigo-box"
+  alt="A box with four compartments of cards: 8 new, 2 being learned, 84 almost known and 72 known."
+  whole="tanoshigo-review"
+  wholeAlt="Review page with 22 cards to review, the box of 166 cards and two points of grammar."
+>
+  The review box of one learner. “Hafal” means known by heart: 72 cards.
+</Detail>
 
-**Juku.** A teacher-student classroom, Sensei and Murid in the UI, with four
-membership roles and thirteen documented domain invariants. Two of them carry
-the design: the app grades and the sensei annotates, so completion is always
-computed from the learner's own progress tables and never fabricated; and
-students own their progress, so leaving a class never rewinds a single card.
+</Card>
+<Card title="Practice">
 
-**Speaking and video.** Premium pronunciation practice scored server-side with
-per-mora feedback, plus a video lesson phase.
+There is practice for kana, words, kanji, reading and translation. Words are practised along the map of a real railway, one set for every station.
 
-**Everything around it.** A three-tier subscription model, a Help Center with
-guided tours and screenshot-driven manuals, a persona-driven mascot rig with
-TTS, and an admin dashboard for content, moderation, competitive operations,
-and runtime config.
+<div className="pictures">
 
-## Outcomes
+<Detail
+  name="tanoshigo-read"
+  alt="A short Japanese text with small kana above the kanji, and a field to type how it sounds."
+  whole="tanoshigo-reading"
+  wholeAlt="An open notebook with a short Japanese text on the left and an empty page for the answer on the right."
+>
+  Reading, with small kana above the kanji for as long as you want them. You type how the text sounds.
+</Detail>
 
-- Public beta, live at [tanoshigo.com](https://tanoshigo.com) with the API,
-  admin, and CDN on their own subdomains.
-- Solo build across four workspaces (frontend, backend, admin, shared) plus an
-  offline Python pipeline over JMdict, Tanos JLPT lists, and Tatoeba.
-- Self-hosted on Dokploy across GCP and DigitalOcean, with CI/CD that detects
-  changed services and builds conditionally, plus Docker-based backups.
+<Detail
+  name="tanoshigo-strokes"
+  alt="The kanji for eating: its readings, its first strokes one by one, and a large square to write it in."
+  whole="tanoshigo-writing"
+  wholeAlt="Writing practice for the kanji for eating, with five levels of help and example words."
+>
+  Writing <span lang="ja">食</span>, to eat. There are five levels of help, from an outline down to an empty square.
+</Detail>
 
-## Tech highlights
+</div>
 
-- **Flat MMR ladder.** The original per-mode, per-level ELO rating was retired
-  in favour of one `UserMmr` row per user: a single overall rating on a
-  nineteen-tier ladder. It fixed three problems at once, level shopping, sparse
-  per-level queues, and five confusing ratings per mode.
-- **Database-versioned difficulty.** A 19x5 weight matrix maps each tier to a
-  distribution over N5 to N1, and the matchmaker samples question level from
-  that row. It lives in Postgres with exactly one active version, so retuning
-  difficulty is an admin action rather than a redeploy.
-- **Placement without a cliff.** Seven calibration matches, during which
-  placement is capped below the upper tiers and the tier stays hidden, and the
-  top tier is a snapshot recomputed per region every 24 hours so nobody demotes
-  mid-day.
-- **Payments that survive retries.** The verified webhook is the only trusted
-  writer of a user's tier, mounted above the JSON body parser because providers
-  sign raw bytes. Idempotency is durable in Postgres rather than Redis, since
-  providers retry across process restarts.
-- **kuromoji** token-level scoring drives Reading Sprint, awarding partial
-  credit by morpheme instead of whole-string matching.
-- **Computed, never stored.** Conquest zone membership is a deterministic slice
-  of the live word list, so a dictionary re-import self-heals instead of
-  orphaning progress.
+</Card>
+<Card title="The question bank">
+
+The first questions were generated by a program. In October 2026 a second one checked all 8,516 of those for beginners, and 1,495 were kept.
+
+<QuestionBank />
+
+<Beside
+  figure={
+    <Detail
+      name="tanoshigo-question"
+      alt="A question about particles: a sentence with a gap, and four particles to choose from. The two kanji have small kana above them."
+      whole="tanoshigo-quiz"
+      mat
+    >
+      The words for “cold” and “wind” come later in the course, so they carry their reading.
+    </Detail>
+  }
+>
+
+A question tests only what the course has taught by then. Harder kanji around it come with their reading.
+
+The next level went through the same check. The three above it are still waiting for theirs, and the app tells its users.
+
+</Beside>
+
+</Card>
+<Card title="Classes">
+
+<Beside
+  flip
+  figure={
+    <Detail
+      name="tanoshigo-task"
+      alt="Two tasks of a class: 31 of 50 words mastered, and three texts read, with a comment by the teacher."
+      whole="tanoshigo-class"
+      wholeAlt="Three tasks set by a teacher, one with a comment that the reading already sounds fluent."
+    >
+      The teacher’s comment says: “You already read fluently.”
+    </Detail>
+  }
+>
+
+A teacher can open a class, set tasks with a deadline and post announcements.
+
+The app checks whether a task is done. The teacher writes the comments.
+
+</Beside>
+
+</Card>
+<Card title="On Android">
+
+The Android app has the same tracks and reviews. It adds camera word lookup and a home-screen widget. Reviews, kana, grammar and the lessons that were opened before also work without a connection.
+
+<Screens
+  shape="phone"
+  shots={[
+    {
+      tab: "Path",
+      name: "tanoshigo-android-path",
+      alt: "The kana track on Android, with two finished chapters and the next lesson.",
+      text: "The kana track in the Android app.",
+    },
+    {
+      tab: "Card",
+      name: "tanoshigo-android-card",
+      alt: "A review card on Android with the word Indonesia in katakana.",
+      text: "A review card in the Android app. The word is Indonesia.",
+    },
+    {
+      tab: "Reading",
+      name: "tanoshigo-android-reading",
+      alt: "A short text about a school day on Android, with a field to type how it sounds.",
+      text: "Reading practice in the Android app.",
+    },
+    {
+      tab: "Writing",
+      name: "tanoshigo-android-writing",
+      alt: "Writing practice on Android: the kanji for eating with its strokes numbered.",
+      text: "Writing practice in the Android app.",
+    },
+  ]}
+/>
+
+</Card>
+<Card title="My part">
+
+I started TanoshiGo in February 2026 and have made nearly all of it, with AI agents on the code. One contributor worked on the early Android app. The beginner grammar and the weekly kanji sets come from my Japanese teacher.
+
+Most of the other content was written with AI. Automated rules check it, and a full review by a person is still to come. Beginner grammar stops at chapter 4 for now, and there is no listening section yet.
+
+</Card>
+<Card title="All screens">
+
+December 2026, with sample data. The pictures show the Indonesian interface; there is an English one as well.
+
+<Screens
+  shots={[
+    {
+      tab: "Home",
+      name: "tanoshigo-home",
+      alt: "Home page of a learner: 22 cards to review, the lesson that was left open, and progress on four tracks.",
+      text: "What there is to do today: cards to review, the lesson that was left open, and how far each track has come.",
+    },
+    {
+      tab: "Path",
+      name: "tanoshigo-path",
+      alt: "The grammar track: chapters with their lessons, checkpoints and a link to skip a chapter with a test.",
+      text: "The grammar track. A checkpoint opens the next chapter, and a test lets you skip what you already know.",
+    },
+    {
+      tab: "Lesson",
+      name: "tanoshigo-lesson",
+      alt: "Cover of a lesson as a notebook with a numbered tab for each of its pages.",
+      text: "The cover of a lesson. Each of the seventeen steps has a tab at the side.",
+    },
+    {
+      tab: "Review",
+      name: "tanoshigo-review",
+      alt: "Review page with 22 cards to review, the box of 166 cards and two points of grammar.",
+      text: "Words, kana and grammar that are due today.",
+    },
+    {
+      tab: "Quiz",
+      name: "tanoshigo-quiz",
+      alt: "A question about particles: a sentence with a gap, and four particles to choose from.",
+      text: "One of seven types of question.",
+    },
+    {
+      tab: "Kana",
+      name: "tanoshigo-kana",
+      alt: "Kana practice with a table of all hiragana, the chosen ones in green.",
+      text: "Kana practice. You choose the letters yourself.",
+    },
+    {
+      tab: "Reading",
+      name: "tanoshigo-reading",
+      alt: "An open notebook with a short Japanese text on the left and an empty page for the answer on the right.",
+      text: "A short text on the left, the answer on the right.",
+    },
+    {
+      tab: "Writing",
+      name: "tanoshigo-writing",
+      alt: "Stroke order of the kanji for eating, with a large square to write it in.",
+      text: "Stroke by stroke, on the way to an empty square.",
+    },
+    {
+      tab: "Kanji",
+      name: "tanoshigo-kanji",
+      alt: "Page of the kanji for eating with its readings and a list of words that use it.",
+      text: "A kanji with its readings and the words that use it.",
+    },
+    {
+      tab: "Railways",
+      name: "tanoshigo-rails",
+      alt: "Map of the Yamanote railway line in Tokyo. Seven of its thirty stations have been cleared.",
+      text: "Word practice along the Yamanote line in Tokyo. Each station has its own set of words.",
+    },
+    {
+      tab: "Class",
+      name: "tanoshigo-class",
+      alt: "Three tasks set by a teacher, one with a comment that the reading already sounds fluent.",
+      text: "Tasks of a class.",
+    },
+    {
+      tab: "Matches",
+      name: "tanoshigo-matches",
+      alt: "Page for live matches: quick match, ranked, against a bot and in a room of your own.",
+      text: "Quiz matches against others, kept apart from the lessons.",
+    },
+  ]}
+/>
+
+</Card>
+</Register>

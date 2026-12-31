@@ -46,6 +46,7 @@
 }{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
 
 \pdfgentounicode=1
+\hypersetup{pdftitle={Resume of Muhamad Farhan Syakir}, pdfauthor={Muhamad Farhan Syakir}, pdflang={en}}
 
 % Custom commands
 \newcommand{\resumeItem}[1]{
@@ -80,7 +81,7 @@
 
 \newcommand{\resumeProjectHeading}[2]{
     \vspace{-2pt}\item
-    \begin{tabularx}{0.97\textwidth}{X@{\extracolsep{\fill}}r}
+    \begin{tabularx}{0.97\textwidth}[t]{>{\raggedright\arraybackslash}X@{\extracolsep{\fill}}r}
       \small#1 & #2 \\
     \end{tabularx}\vspace{-7pt}
 }
@@ -104,6 +105,9 @@
 
 \newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
 
+% What a piece of work was made with, after its name.
+\newcommand{\tools}[1]{(#1)}
+
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
@@ -122,11 +126,11 @@
     $|$
     \faAt \hspace{.5pt} \href{mailto:\email}{\email}
     $|$
-    \faLinkedin \hspace{.5pt} \href{https://linkedin.com/in/muhamadfarhansyakir}{linkedin.com/in/muhamadfarhansyakir}
-    $|$
+    \faLinkedin \hspace{.5pt} \href{https://linkedin.com/in/muhamadfarhansyakir}{linkedin.com/in/muhamadfarhansyakir} \\ \vspace{1pt}
     \faGithub \hspace{.5pt} \href{https://github.com/Asweh-Debrej}{github.com/Asweh-Debrej}
     $|$
-    \faGlobe \hspace{.5pt} \href{https://asweh.com}{asweh.com}
+    \faGlobe \hspace{.5pt} \href{https://asweh.com}{asweh.com} \\ \vspace{4pt}
+    \small I build web, mobile and desktop software: operational systems, device integrations and research tools.
 \end{center}
 
 
@@ -135,35 +139,43 @@
     \vspace{3pt}
     \resumeSubHeadingListStart
         \resumeSubheading
-            {Laboratorium Metaverse STEI ITB}{Bandung, Indonesia}
-            {Lab Assistant \& XR Project Contributor}{Sep 2025 \textbf{--} Present, Part-time}
+            {Wira Utama}{Bandung, Indonesia}
+            {Software Engineer}{Oct 2026 \textbf{--} Present, Full-time}
             \resumeItemListStart
-                \resumeItem{Contribute to STEI ITB's XR projects including MindVerse XR; refactored and stabilized the system-wide architecture to support production-ready mixed-reality experiences on HoloLens 2.}
-                \resumeItem{Demonstrated XR projects to visitors across 5+ campus events; assisted students with XR hardware operation and lab maintenance.}
+                \resumeItem{Sole developer of \textbf{Ritase} \tools{TypeScript, React, Fastify, TimescaleDB, Kotlin}, an operations platform for regional waste haulage that covers vehicle tracking, trips, weighbridge records, quotas, violations, reporting and an Android driver app. Tested so far with simulated trucks only.}
+                \resumeItem{Sole developer of \textbf{Wira TruckScale} \tools{Rust, Tauri, React, SQLite}, an offline Windows application that reads weighbridge scales, records each weighing and prints the ticket. In use at one site since 15 December 2026, pending formal acceptance. On the first day the program could not read the site's scale; a version that could was ready the same afternoon.}
+                \resumeItem{Rebuilt a colleague's prototype for \textbf{monitoring heavy equipment} \tools{Node.js, PostgreSQL, MQTT} into a system that tracks activity, engine status and connectivity. Running with real machines since October 2026.}
+                \resumeItem{Work with AI coding agents on all three: specify the behaviour, then review and test the code.}
+            \resumeItemListEnd
+
+        \resumeSubheading
+            {Laboratorium Metaverse STEI ITB}{Bandung, Indonesia}
+            {Lab Assistant}{Sep 2025 \textbf{--} Oct 2026, Part-time}
+            \resumeItemListStart
+                \resumeItem{Demonstrated mixed-reality applications, including \textbf{MindVerse XR}, at five or more campus events, and gave technical support to students working with XR hardware.}
             \resumeItemListEnd
 
         \resumeSubheading
             {Inspektorat Daerah Provinsi Jawa Barat, IRBAN IV}{Bandung, Indonesia}
             {Tech Lead}{Jun 2024 \textbf{--} Sep 2024, Contract}
             \resumeItemListStart
-                \resumeItem{Led a 4-person team (frontend, backend, mobile, QA) to deliver an internal audit web application for the Regional Inspectorate of West Java Province (IRBAN IV), featuring document viewer, audit workflow, and email notifications.}
-                \resumeItem{Owned end-to-end technical decisions including architecture (Next.js + Express + MongoDB), tech stack selection, client communication, and review/oversight of implementation; shipped from kickoff to internal go-live in 3 months and the system is now in internal production at Pemprov Jabar.}
+                \resumeItem{Led a four-person team that built \textbf{In-Jabar} \tools{Next.js, React Native, Express, MongoDB}, a web and mobile platform for officials to submit monthly project reports and auditors to review them. Handed over as a working prototype after ten weeks of development.}
+                \resumeItem{Selected three of the four from 22 applicants, gathered the client's requirements, designed the audit workflow and the system architecture, coordinated the implementation and presented the results to stakeholders.}
             \resumeItemListEnd
 
-        \resumeSubheading
-            {Inspektorat Daerah Provinsi Jawa Barat, IRBAN IV}{Bandung, Indonesia}
+        \resumeSubSubheading
             {Full-stack Developer}{Nov 2023 \textbf{--} Sep 2024, Internship}
             \resumeItemListStart
-                \resumeItem{Built IHCD, the unit's human-capital management platform, solo across the full stack (Next.js + HeroUI + ApexCharts frontend; Express + MongoDB backend): employee data management, training scheduling, competency tracking, certification, and analytics dashboards.}
-                \resumeItem{Contributed to the design and implementation of the unit's audit and compliance internal tooling on the same stack, adding JWT auth, document signing with node-forge, and structured logging with Winston.}
+                \resumeItem{Independently developed \textbf{IHCD} \tools{Next.js, Express, MongoDB}, a prototype that maps jobs to the competencies they require and the training that builds them. Rebuilt the data model in week six, after a review showed that it confused training with competencies.}
             \resumeItemListEnd
 
         \resumeSubheading
             {Unit Robotika ITB (URO), KRAI Team}{Bandung, Indonesia}
             {Control Engineer (Electrical \& Programming)}{Aug 2022 \textbf{--} Jun 2024, Apprenticeship}
             \resumeItemListStart
-                \resumeItem{Built autonomous robots for Kontes Robot ABU Indonesia (KRAI) 2023: contributed motor control (PID), 3-encoder odometry, path tracking (Stanley Pursuit, Sliding Mode Control), and sensor fusion (TFMini ToF, CMPS12 IMU, PS3 joystick) on STM32 with mbed-OS C++.}
-                \resumeItem{2nd most-active contributor on the team's master robot repository (Master\_Elephant2), co-developing the slave robot firmware (Slave\_Elephant) for coordinated master\textendash{}slave operation; reached the national finals of KRAI 2023 with the team.}
+                \resumeItem{Developed firmware for \textbf{the elephant robot} \tools{C++, Mbed OS, STM32}, one of the team's two robots at KRAI 2023, the Indonesian round of ABU Robocon: implemented its throwing presets, tuned the roller speeds and split the program into threads.}
+                \resumeItem{Found and removed an unused sensor reading that added 103 ms to each pass of a loop with a 25 ms pause.}
+                \resumeItem{One of seven programmers. The team placed third in its region and was one of 24 at the national round.}
             \resumeItemListEnd
 
     \resumeSubHeadingListEnd
@@ -175,102 +187,84 @@
     \resumeSubHeadingListStart
         \resumeSubheading
             {Institut Teknologi Bandung}{Bandung, Indonesia}
-            {Master of Informatics}{Sep 2025 \textbf{--} Sep 2026 (expected), defense Aug 2026}
+            {Master of Science in Informatics}{Sep 2025 \textbf{--} Oct 2026}
         \vspace{.2pt}
 
-        \resumeSubheading
-            {Institut Teknologi Bandung}{Bandung, Indonesia}
+        \resumeSubSubheading
             {Bachelor of Science in Information System and Technology; \textbf{GPA: 3.43/4.00}}{Sep 2021 \textbf{--} Aug 2025}
 
     \resumeSubHeadingListEnd
 
 
 %----------- SKILLS -----------
-\section{Skills}
+\section{Technical Skills}
   \vspace{2pt}
   \resumeSubHeadingListStart
     \small{\item{
-        \textbf{Languages:}{ TypeScript, JavaScript, Python, Go, Rust, C\#, SQL, HTML, CSS} \\ \vspace{1pt}
-        \textbf{Technologies:}{ Next.js, React, Tailwind CSS, shadcn/ui, HeroUI, Material-UI, Motion, Konva, Recharts, Express, Hono, Prisma, Mongoose, PostgreSQL, MongoDB, Redis, BullMQ, MinIO, Tauri, FastAPI, Docker, Zod, Auth.js, MSAL, i18n (next-intl), Unity} \\ \vspace{1pt}
-        \textbf{Data \& ML:}{ XGBoost, PyTorch, scikit-learn, SHAP, pandas, Selenium} \\ \vspace{1pt}
-        \textbf{Methodologies:}{ Agile, Scrum, OOP, Functional Programming, CI/CD, DevOps, TDD} \\ \vspace{1pt}
-    }}
-  \resumeSubHeadingListEnd
-
-\section{Spoken Languages}
-  \vspace{2pt}
-  \resumeSubHeadingListStart
-    \small{\item{
-        \textbf{Indonesian}{ (Native proficiency)} $\bullet$
-        \textbf{English}{ (Full professional proficiency)} $\bullet$
-        \textbf{Japanese}{ (Basic proficiency; JLPT N5)} \\ \vspace{1pt}
+        \textbf{Languages:}{ TypeScript, JavaScript, Python, Rust, Kotlin, Dart, C++, C\#, SQL} \\ \vspace{1pt}
+        \textbf{Frontend:}{ React, Next.js, Astro, Tailwind CSS} \\ \vspace{1pt}
+        \textbf{Backend \& Data:}{ Node.js, Fastify, Express, PostgreSQL, TimescaleDB, MongoDB, SQLite, Redis, MQTT} \\ \vspace{1pt}
+        \textbf{Desktop, Mobile \& XR:}{ Tauri, Flutter, Jetpack Compose, Unity} \\ \vspace{1pt}
+        \textbf{Data Science \& ML:}{ XGBoost, PyTorch, scikit-learn, pandas} \\ \vspace{1pt}
+        \textbf{Engineering Practices:}{ System Design, Automated Testing, CI/CD, Docker, Git} \\ \vspace{1pt}
     }}
   \resumeSubHeadingListEnd
 
 
 %----------- PROJECTS -----------
-\section{Projects}
+\section{Selected Projects}
     \vspace{3pt}
     \resumeSubHeadingListStart
 
     \resumeProjectHeading
         {\textbf{TanoshiGo} $|$
-        \emph{\href{https://tanoshigo.com}{\color{blue}https://tanoshigo.com}} $|$
-        Technologies: Next.js, Express, PostgreSQL, Prisma, Redis, Socket.IO, Kuromoji, Docker, Dokploy}{}
+        \emph{\href{https://tanoshigo.com}{\color{blue}tanoshigo.com}} $|$ \emph{Feb 2026 \textbf{--} Present} $|$
+        Technologies: Next.js, Express, PostgreSQL, Redis, Flutter}{}
         \resumeItemListStart
-            \resumeItem{Designed and built a JLPT learning platform combining spaced repetition (modified SM-2 with multi-meaning sibling-sense deduplication) and real-time multiplayer Versus mode across 7 game modes (Speed Quiz, Kana Blitz, Vocab Showdown, Reading Sprint, Sentence Builder, Particle War, Weekly Tournament).}
-            \resumeItem{Implemented a flat 19-tier MMR ladder replacing per-mode ELO, with a 7-match calibration phase and a database-versioned 19\texttimes{}5 weight matrix so question difficulty is retuned by admins rather than redeploys; added a teacher-student classroom, grammar SRS, and tiered subscriptions with idempotent payment webhooks. Deployed via Dokploy on GCP + DigitalOcean; currently in public beta.}
+            \resumeItem{Founder and main developer of a Japanese learning platform for web and Android, now in public beta, with 59 lessons in four tracks, a dictionary, reading exercises, spaced repetition and teacher-managed classes. Built with AI coding agents.}
+            \resumeItem{Built automated checks that screened 8,516 generated beginner questions against the course material and kept the 1,495 that a learner can read.}
         \resumeItemListEnd
 
     \resumeProjectHeading
         {\textbf{SPBE Maturity Toolkit} $|$
-        \emph{\href{https://spbe.asweh.com}{\color{blue}https://spbe.asweh.com}} $|$
-        Technologies: Next.js, React, Turborepo, Prisma, PostgreSQL, MinIO, NextAuth, Playwright}{}
+        \emph{Master's thesis, 2026} $|$
+        Technologies: Next.js, TypeScript, Prisma, PostgreSQL}{}
         \resumeItemListStart
-            \resumeItem{Built the assessment platform for my master's thesis on integrating Indonesia's SPBE regulation with CMMI 2.0 and ISO/IEC 33020: three roles with enforced separation of duties, a DRAFT\textendash{}IN\_REVIEW\textendash{}FINALIZED\textendash{}ARCHIVED lifecycle, and multi-assessor reconciliation via Cohen/Gwet kappa with Monte Carlo uncertainty.}
-            \resumeItem{Ratings are always computed by a side-effect-free TypeScript engine ported from the reference Python calculator; CI runs both implementations against shared fixtures so the deployed tool cannot drift from the thesis it implements.}
+            \resumeItem{Developed, with AI coding agents, an evidence-based platform for assessing the maturity of government software processes, combining Indonesia's e-government framework (SPBE), CMMI 2.0 and ISO/IEC 33020, for my master's research at ITB.}
+            \resumeItem{Implemented scoring from 256 items of evidence and an analysis of agreement between assessors. In a small test with seven raters and a fictional agency, their weighted kappa was 0.56 with it, on the three indicators that at least two people finished, and 0.20 without it, on all six.}
         \resumeItemListEnd
 
     \resumeProjectHeading
         {\textbf{Asisten Akademik Next-Gen} $|$
-        \emph{Personal platform piloted with 150 students for 6 months} $|$
-        Technologies: Next.js, Hono (Bun), MongoDB, Auth.js, MSAL, Zod, OpenAPI, next-intl}{}
+        \emph{Bachelor's thesis, 2025} $|$
+        Technologies: Next.js, Hono (Bun), MongoDB}{}
         \resumeItemListStart
-            \resumeItem{Designed and built a full-stack collaborative academic management platform for ITB students covering course scheduling, academic planning, calendar (ICS), task tracking, and feedback; structured as a 5-package monorepo (frontend, backend, schema, seeder, scraper).}
-            \resumeItem{Ran live for 6 months with 150 active users; integrated Azure AD SSO via MSAL, bilingual UI (English/Indonesian), and Python scraper for SIX ITB academic data.}
+            \resumeItem{Independently designed and developed, without AI, an academic planner for ITB students that reveals clashing classes in a timetable and shares a calendar of deadlines.}
+            \resumeItem{More than 150 students signed up during a six-month pilot in 2025. Ten testers rated it 74.8 out of 100 on the System Usability Scale (SUS).}
         \resumeItemListEnd
 
     \resumeProjectHeading
-        {\textbf{Juragan Properti / Multi-Source Housing Market XAI} $|$
-        \emph{Published at IJHMA (Mar 2026)} $|$
-        Technologies: Next.js, TypeScript, Mapbox GL, Python, Selenium}{}
+        {\textbf{Housing Market Analysis with Explainable AI} $|$
+        \emph{Published research, 2026} $|$
+        Technologies: Python, FastAPI}{}
         \resumeItemListStart
-            \resumeItem{Built a property price prediction and exploration platform powering a published research study on Indonesian housing markets; led web scraping of 99.co.id, exploratory data analysis, feature engineering on facility-based attributes, and the interactive Mapbox-based frontend.}
+            \resumeItem{Second author. Wrote the scraper for one of the two listing sites, cleaned and merged the data, which left 533,142 listings, and built the backend of the research prototype, Juragan Properti. A co-author trained the models.}
         \resumeItemListEnd
 
     \resumeProjectHeading
-        {\textbf{Inspektorat Human Capital Development (IHCD)} $|$
-        \emph{Solo full-stack project} $|$
-        Technologies: Next.js, HeroUI, ApexCharts, Express, MongoDB, Mongoose, JWT}{}
+        {\textbf{Robotic Arm Control} $|$
+        \emph{Teaching rig at ITB, 2025} $|$
+        Technologies: Next.js, TypeScript, WebSocket, C++, ESP32}{}
         \resumeItemListStart
-            \resumeItem{Solo-developed a human-capital management platform for an Inspektorat client (125 commits between January and September 2024): training schedule, competency tracking, certification, and analytics dashboard; handled full SDLC from requirements through deployment.}
+            \resumeItem{Developed the browser control for a two-link robot arm: inverse kinematics, real-time visualisation and the WebSocket link to its ESP32 board. A mechanical engineering student built the arm and its motor control.}
         \resumeItemListEnd
 
     \resumeProjectHeading
-        {\textbf{Crypto Playground} $|$
-        \emph{\href{https://ii-4031-aan-ehan-vester-crypto.vercel.app}{\color{blue}ii-4031-aan-ehan-vester-crypto.vercel.app}} $-$ \emph{\href{https://github.com/Asweh-Debrej/II4031-aan-ehan-vester-crypto}{\color{blue}GitHub}} $|$
-        Technologies: Next.js, NextUI, TypeScript, jsPDF, MongoDB}{}
+        {\textbf{Vengeance Strength} $|$
+        \emph{\href{https://vengeancestrength.com}{\color{blue}vengeancestrength.com}} $|$
+        Technologies: Astro, TypeScript, Cloudflare Pages}{}
         \resumeItemListStart
-            \resumeItem{Lead developer (3-person team, 69\% of commits) of an interactive cryptography education platform: wrote Vigenere, Vigenere extended, Playfair, Affine, Autokey, and Product ciphers from scratch, and implemented or integrated RC4, RSA, AES, and SHA-3 on top of them.}
-            \resumeItem{Built the end-to-end academic-transcript workflow (create, hash, sign, encrypt, submit, decrypt, validate, PDF download) with Mongo persistence and Vercel deployment.}
-        \resumeItemListEnd
-
-    \resumeProjectHeading
-        {\textbf{Pixel Range Measure} $|$
-        \emph{\href{https://pixel-range-measure.asweh.com}{\color{blue}pixel-range-measure.asweh.com}} $|$
-        Technologies: Next.js, Konva.js, Zustand, Tailwind, Motion}{}
-        \resumeItemListStart
-            \resumeItem{Solo web tool for measuring tile distance and attack range on 2D game maps; implemented a Konva.js scene graph for layered overlays (image, grid, range visualization) with sub-pixel calibration.}
+            \resumeItem{Client work: designed and developed, with AI help, the website of a strength coach in Bali, from brief to release, with a guided application that drafts the visitor's message and an effort calculator for lifters. Live since December 2026.}
         \resumeItemListEnd
 
     \resumeSubHeadingListEnd
@@ -281,10 +275,10 @@
     \vspace{3pt}
     \resumeSubHeadingListStart
         \resumePublicationHeading
-            {Integrating Multi-Source Data and Explainable AI for Housing Market Analysis in Indonesia | \href{https://doi.org/10.1108/IJHMA-01-2026-0006}{\color{blue}10.1108/IJHMA-01-2026-0006}}
+            {Integrating Multi-Source Data and Explainable AI for Housing Market Analysis in Indonesia}
             {Mar 2026}
-            {Ivan Aldy Ganesen, Muhamad Farhan Syakir, Fawwaz Abrial Saffa, Ayu Purwarianti and Nugraha Priya Utama}
-            {International Journal of Housing Markets and Analysis (IJHMA), Emerald Publishing}
+            {Ivan Aldy Ganesen, \textbf{Muhamad Farhan Syakir}, Fawwaz Abrial Saffa, Ayu Purwarianti and Nugraha Priya Utama}
+            {International Journal of Housing Markets and Analysis (IJHMA), Emerald Publishing $|$ \href{https://doi.org/10.1108/IJHMA-01-2026-0006}{\color{blue}10.1108/IJHMA-01-2026-0006}}
     \resumeSubHeadingListEnd
 
 
@@ -294,9 +288,21 @@
     \resumeSubHeadingListStart
         \small{\item{
             \textbf{Ganesha Talent Assistantship (GTA) Scholarship 2025}, Institut Teknologi Bandung, Aug 2025 \\ \vspace{1pt}
-            \textbf{34 Mathematics Olympiad awards} (national, regional, and school-level), 2014\textendash{}2020
+            \textbf{Mathematics competitions}, 2014\textendash{}2020: Gold at the Southeast Asian Mathematical Olympiad (SEAMO) 2016 and the Singapore and Asian Schools Math Olympiad (SASMO) 2017, a bronze medal at Indonesia's national KMNR 2019, and more than 30 awards in all.
             \href{https://drive.google.com/file/d/15OSyzEfoumeEOVvfV5zH4Ov3KwE3rl_h/view?usp=sharing}{\color{blue}\,[credentials]}
         }}
     \resumeSubHeadingListEnd
+
+
+%----------- SPOKEN LANGUAGES -----------
+\section{Spoken Languages}
+  \vspace{2pt}
+  \resumeSubHeadingListStart
+    \small{\item{
+        \textbf{Indonesian}{ (Native)} $\bullet$
+        \textbf{English}{ (Full professional proficiency)} $\bullet$
+        \textbf{Japanese}{ (Basic, JLPT N5)} \\ \vspace{1pt}
+    }}
+  \resumeSubHeadingListEnd
 
 \end{document}

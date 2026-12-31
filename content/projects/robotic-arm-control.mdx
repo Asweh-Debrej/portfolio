@@ -1,47 +1,122 @@
 ---
-title: "Robotic Arm Control & Visualization"
+title: "Robotic Arm Control"
+name: "Robotic arm"
 slug: "robotic-arm-control"
 year: 2025
-role: "Web & Visualization Contributor"
-stack: ["Next.js 15", "React 19", "HeroUI", "Konva.js", "WebSocket", "JavaScript", "ESP32"]
-summary: "Web-based control and real-time visualization for a robotic arm lab tool at the ITB Mechanical Engineering lab."
-tags: ["robotics", "visualization", "web", "lab-tool"]
-featured: false
-links:
-  - { label: "GitHub", href: "https://github.com/husnialhanan118/TA_Husni" }
+rank: 5
+accent: "#ff9cc8"
+what: "Browser control for a lab arm"
+lead: "A web page that moves a two-link robot arm in a teaching lab. You give it a place to reach, and it works out what both motors have to do."
+stage: "Teaching rig, 2025"
+status: "Built in 2025 for a teaching rig at ITB."
+role: "Kinematics and web interface"
+part: "In a team"
+audience: "Learners"
+summary: "Browser control for a two-link teaching robot at ITB: inverse kinematics, a planned path you can see first, and a WebSocket link to the motors."
+stack: ["Next.js", "React", "TypeScript", "Konva", "HeroUI", "WebSocket", "ESP32"]
+tags: ["robotics", "kinematics", "visualisation", "education"]
+relation: "Also a robot"
+related: ["elephant-robot-krai"]
 ---
 
-# Robotic Arm Control & Visualization
+import { ArmBench } from "@/components/instruments/ArmBench";
+import { MoveMessage } from "@/components/instruments/MoveMessage";
 
-## Problem
+<ArmBench />
 
-A Mechanical Engineering lab at ITB needed a friendly tool for practicum
-sessions: students should be able to drive a robotic arm and see joint
-angles update in real time without dropping into firmware code.
+<Intro />
 
-## What I built
+## From a point to two angles
 
-I contributed the **web interface, visualization, and FE↔firmware
-communication** layer:
+The page has to turn a place into an angle for each joint, which is called inverse kinematics. There are almost always two answers, with the elbow on one side or on the other, and the person at the page picks the side.
 
-- Full UI with Next.js + HeroUI for two arm configurations (`arm1`, `arm2`).
-- Konva.js **real-time kinematics visualization** of joint angles (theta, omega)
-  with smooth 60fps updates.
-- **WebSocket** channel between the browser and ESP32 firmware.
-- **Forward-kinematics** math in JavaScript so the visualization runs locally
-  without round-tripping to the device.
-- Consulted on firmware architecture for serial communication and stepper
-  motor control.
+<div className="elbows">
+  <Detail
+    name="arm-elbow-left"
+    alt="The arm reaches a point above the base with its elbow on the left."
+  >
+    Elbow on the left.
+  </Detail>
+  <Detail
+    name="arm-elbow-right"
+    alt="The arm reaches the same point with its elbow on the right."
+  >
+    The same point, elbow on the right.
+  </Detail>
+</div>
 
-## Outcomes
+For a straight line the page solves this again for every 50 milliseconds of the move. If any place on the line is out of reach, nothing is sent.
 
-- Actively used during practicum sessions at the ITB Mechanical Engineering
-  lab.
+<Band>
 
-## Tech highlights
+## One message for a whole move
 
-- **Konva scene graph** with hierarchical joint transforms, child joints
-  follow parent rotation naturally.
-- **Smooth 60fps multi-segment arm rendering** even at extreme poses.
-- **NaN handling** for trigonometric edge cases at the singularity of arm
-  reach so the UI never goes blank.
+The board on the arm, an ESP32, opens its own Wi-Fi network. It gets the whole move at once and then plays it back.
+
+<MoveMessage />
+
+</Band>
+
+This was the third way we tried. At first the page made a request for every angle, then it sent a message with every frame of the animation. A whole move is so long that it arrives in pieces, and the board puts them together before it starts.
+
+<Beside
+  figure={
+    <Detail
+      name="arm-panel"
+      alt="Controls of the page: connection, three modes, the position and the angles now and at the target, duration, elbow side, and buttons for the charts and a download."
+      whole="arm-line"
+      wholeAlt="Control page with the arm, a dashed line to the target, and fields for position, angles, duration and elbow side."
+    >
+      “Tidak terhubung”, not connected.
+    </Detail>
+  }
+>
+
+## The controls
+
+Mode 1 draws a straight line, and mode 2 turns both joints evenly. Mode 3 moves the stepper motor alone, by a number of steps.
+
+The target can be dragged, or typed in as a place or as two angles.
+
+After a move the board sends back the angles that its sensors measured. The page draws them over the plan and offers them as a download.
+
+</Beside>
+
+## My part
+
+A friend in mechanical engineering at ITB built the arm as a teaching aid for lab sessions on robot control, and wrote the control of the motors. I made the page, the kinematics, the planning, and the connection between the page and the board.
+
+The limits of the joints are only checked on the page. The board turns to any angle it is given.
+
+## All screens
+
+The build of August 2025. No arm was connected, so the charts show the plan alone.
+
+<Screens
+  shots={[
+    {
+      tab: "Straight line",
+      name: "arm-line",
+      alt: "Control page with the arm, a dashed line to the target, and fields for position, angles, duration and elbow side.",
+      text: "Mode 1. The tip will follow the dashed line to the blue target.",
+    },
+    {
+      tab: "Joint by joint",
+      name: "arm-joints",
+      alt: "The same page in mode 2. The dashed way of the tip is a wide curve.",
+      text: "Mode 2, with both joints turning evenly.",
+    },
+    {
+      tab: "Angles",
+      name: "arm-angles",
+      alt: "Chart of both joint angles over two seconds, a rising curve and a dip.",
+      text: "The angles of both joints during a straight move of two seconds.",
+    },
+    {
+      tab: "Speeds",
+      name: "arm-speeds",
+      alt: "Chart of both joint speeds over the same two seconds.",
+      text: "How fast each joint has to turn in the same move.",
+    },
+  ]}
+/>

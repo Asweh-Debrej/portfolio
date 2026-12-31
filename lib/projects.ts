@@ -1,48 +1,22 @@
 /**
- * Project index facade - wraps `projects.generated.ts` (produced by
- * `scripts/build-projects-index.mjs`) and provides typed defaults so
- * frontmatter fields like `tags`/`stack`/`links` always exist.
- *
- * The generator runs in `predev` and `prebuild`. If you add an MDX file and
- * don't see it, run `npm run gen:projects`.
+ * Every project with all of its metadata. For pages and for the list of works;
+ * the desk itself uses the smaller `lib/works.generated.ts`.
  */
 
-import { generatedProjects, type ProjectEntry } from "./projects.generated";
+import { projects } from "./projects.generated";
 import type { ProjectMeta } from "./projects-types";
 
-function withDefaults(meta: Partial<ProjectMeta>): ProjectMeta {
-  return {
-    title: "",
-    slug: "",
-    year: 0,
-    role: "",
-    summary: "",
-    stack: [],
-    links: [],
-    tags: [],
-    featured: false,
-    cover: undefined,
-    ...meta,
-  };
-}
+const bySlug = new Map(projects.map((p) => [p.slug, p]));
 
-const entries: ProjectEntry[] = generatedProjects.map((e) => ({
-  ...e,
-  meta: withDefaults(e.meta),
-}));
+/** Every project, most relevant first. */
+export const listProjects = (): ProjectMeta[] => projects;
+export const getProject = (slug: string): ProjectMeta | undefined => bySlug.get(slug);
 
-const bySlug = new Map<string, ProjectEntry>(entries.map((e) => [e.slug, e]));
+/**
+ * Where the editorial order changes weight: so many works on the first screen, so
+ * many along the road below it, and the rest as plain text. The desk and the list
+ * of all work both show these three sizes.
+ */
+export const WEIGHTS = { first: 5, road: 8 };
 
-export function listProjects(): ProjectEntry[] {
-  return entries;
-}
-
-export function listProjectSlugs(): string[] {
-  return entries.map((e) => e.slug);
-}
-
-export function getProjectBySlug(slug: string): ProjectEntry | undefined {
-  return bySlug.get(slug);
-}
-
-export type { ProjectEntry, ProjectMeta };
+export type { ProjectMeta };

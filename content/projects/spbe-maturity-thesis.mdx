@@ -1,69 +1,75 @@
 ---
-title: "SPBE Maturity Assessment Framework, S2 Thesis"
+title: "Master’s thesis: SPBE process maturity"
+name: "Master’s thesis"
 slug: "spbe-maturity-thesis"
 year: 2026
-role: "Researcher (S2 Thesis)"
-stack: ["LaTeX", "Python", "Kitchenham SLR", "CMMI 2.0", "ISO/IEC 33020", "Permenpan RB 59/2020", "Quasi-Experiment", "SUS"]
-summary: "Master's thesis at ITB integrating the Indonesian SPBE regulation with CMMI 2.0 and ISO/IEC 33020 into one auditable process-maturity instrument."
-tags: ["research", "government", "thesis"]
-featured: false
+rank: 8
+accent: "#a5d8ff"
+what: "Credible ratings of software processes"
+lead: "People who rate the same government software team can end up levels apart. My thesis tests a method that should help them agree."
+stage: "Defended in 2026"
+status: "Defended in September 2026. Not yet published as an article."
+role: "Author, for my master’s at ITB"
+part: "On my own"
+audience: "Government"
+summary: "Master’s thesis at ITB on credible self-assessment of software process maturity, combining Indonesia’s SPBE rules with CMMI 2.0 and ISO/IEC 33020."
+tags: ["research", "government", "process maturity", "thesis"]
+relation: "The tool made for it"
+related: ["spbe-maturity-toolkit"]
 ---
 
-# SPBE Maturity Assessment Framework
+import { Answer } from "@/components/figures/Answer";
+import { EvidenceCounts } from "@/components/figures/EvidenceCounts";
+import { OneCase } from "@/components/instruments/OneCase";
+import { SixScales } from "@/components/instruments/SixScales";
 
-## Problem
+<SixScales />
 
-Indonesia evaluates government agencies on SPBE maturity under Permenpan RB
-59/2020, but the regulation describes what to measure without specifying how to
-measure it repeatably. Two assessors reading the same evidence can land on
-different levels, and nothing in the process makes that disagreement visible.
-Meanwhile the international standards that do specify measurement rigorously,
-CMMI 2.0 and ISO/IEC 33020, are not written against Indonesian regulation.
+<Intro />
 
-The thesis asks whether the three can be integrated into a single instrument
-that is both compliant with the regulation and defensible as measurement.
+## Three questions
 
-## What I built
+SPBE is Indonesia’s programme for digital government. Agencies have to rate themselves on it, by reading what the regulation says about each level and choosing one. I built a method in which they mark evidence on a checklist and the level is calculated. The thesis asks three things about it.
 
-A process-maturity assessment framework for the software development domain of
-SPBE, plus the instruments needed to validate it.
+<Answer to="Do people agree more?" says="In a small test">
+  With the checklist their agreement was 0.56, and without it 0.20. This is weighted kappa, where 1 means that everybody agrees. The 0.56 covers only the three topics that two or more people finished, and the 0.20 covers all six, so this is not a strict comparison.
+</Answer>
 
-- **A three-standard mapping** that keeps ISO/IEC 33020:2019 process attribute
-  structure verbatim, including Process Assurance, rather than paraphrasing it
-  into something conveniently similar.
-- **Deliberately narrowed scope.** Eight SPBE indicators covering application
-  development, with the remaining thirty-nine documented as future work.
-  Narrowing was a methodological decision, not an omission: a framework
-  validated properly on eight indicators is worth more than one asserted across
-  forty-seven.
-- **A separated weighting model.** Analytic Hierarchy Process weights were
-  reclassified as reporting only, driving gap priority and a weighted index,
-  while the SPBE level itself is derived through an independent staging rule.
-  This keeps a subjective weighting exercise from silently moving the
-  regulatory number.
-- **Validation instruments**: a Kitchenham systematic literature review
-  protocol, an expert review rubric, a quasi-experiment protocol, a
-  Bahasa Indonesia System Usability Scale, and explicit evidence requirements.
-- **A reference calculator in Python** that encodes the scoring rules and acts
-  as the specification the deployed tool is tested against.
+<Answer to="Do experts find the method valid?" says="Mostly">
+  Seven experts judged 22 statements about it, and 21 passed. On the last one only two of the seven agreed: that an agency can realistically supply the minimum evidence. Their doubt was one reason to cut the checklist down to 256 items.
+</Answer>
 
-## Outcomes
+<Answer to="Can the high levels be measured?" says="On paper">
+  The regulation describes levels 4 and 5 in words alone. The method ties them to evidence that can be counted. I showed that by working through the rules, without data from an agency.
+</Answer>
 
-- Thesis defense scheduled for August 2026, graduation September 2026, at the
-  Master of Informatics program, Institut Teknologi Bandung.
-- The framework is implemented and deployed as the
-  [SPBE Maturity Toolkit](/projects/spbe-maturity-toolkit/), which is the
-  instrument used for validation rather than a separate side project.
-- Derived artifacts in progress: a journal manuscript and a policy brief aimed
-  at the ministry that owns the regulation.
+<Band>
 
-## Method notes
+## The case they rated
 
-- **Manuscript revision runs on evidence, not assertion.** Every round produces
-  a machine-generated LaTeX diff against a labelled baseline alongside a written
-  change summary, so an advisor reviews what changed rather than rereading the
-  whole document. The tooling refuses to snapshot a dirty working tree, which
-  forces each round to start from a commit that actually marks a point in time.
-- **The Python calculator and the deployed engine are gated against each other
-  in CI**, so the artifact demonstrated at the defense cannot drift from the
-  rules the thesis describes.
+These papers of the invented agency are about one of the six topics, its software policy.
+
+<OneCase />
+
+</Band>
+
+## From evidence to a level
+
+SPBE says what has to be judged. CMMI 2.0 describes good practice in each area of the work, and ISO/IEC 33020 gives the scale for measuring it. Joining the three is my own proposal, and so is the rule that turns thirteen areas into one level.
+
+<EvidenceCounts />
+
+I built the [SPBE Toolkit](/projects/spbe-maturity-toolkit/) to try this out with people.
+
+## Limits
+
+- Everybody who took part works in government in one province. Each test had seven people, and some took part in more than one.
+- The rules are strict. I wrote the case to land around level 2 or 3, and the checklist put it at 1. For the single topics it gave nothing but 0 and 1.
+- No result was compared with an official SPBE score.
+- The experts did not judge whether the method is faithful to CMMI and ISO.
+
+## My part
+
+The method, the tool and the study are my own work, and Dr. Yani Widyani supervised it. I used AI tools for parts of the text and the programming, which the thesis declares.
+
+Its full title is *Designing Credible Self-Assessment of SPBE Software Process Maturity through the Integration of SPBE, CMMI 2.0, and ISO/IEC 33020*.

@@ -1,59 +1,73 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
+import { StoreBoot } from "@/components/site/StoreBoot";
+import { BOOT_SCRIPT } from "@/lib/boot";
+import { FIELD } from "@/lib/store/settingsStore";
 import {
-  SITE_URL,
-  SITE_NAME,
-  SITE_DESCRIPTION,
+  AUTHOR_ALIASES,
   AUTHOR_NAME,
-  AUTHOR_SHORT,
+  DEFAULT_KEYWORDS,
+  EMAIL,
   GITHUB_URL,
   LINKEDIN_URL,
-  EMAIL,
-  DEFAULT_KEYWORDS,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
 } from "@/lib/site-config";
+
+const park = localFont({
+  src: "./fonts/national-park.woff2",
+  weight: "400 800",
+  variable: "--font-park",
+  fallback: ["Trebuchet MS", "sans-serif"],
+});
+
+/** Holds only the characters this site writes in Japanese. */
+const klee = localFont({
+  src: "./fonts/klee-one.woff2",
+  weight: "600",
+  variable: "--font-klee",
+  adjustFontFallback: false,
+});
+
+const ogImage = {
+  url: "/og/default.png",
+  width: 1200,
+  height: 630,
+  alt: "Farhan Syakir, software engineer in Bandung, Indonesia",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: SITE_NAME,
-    template: "%s - Aan",
-  },
+  title: { default: SITE_TITLE, template: `%s - ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   keywords: DEFAULT_KEYWORDS,
   authors: [{ name: AUTHOR_NAME, url: SITE_URL }],
   creator: AUTHOR_NAME,
-  applicationName: "Aan Portfolio",
+  applicationName: "asweh.com",
   category: "portfolio",
-  alternates: {
-    canonical: SITE_URL,
-  },
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: SITE_NAME,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [
-      {
-        url: "/og-default.png",
-        width: 1200,
-        height: 630,
-        alt: `${AUTHOR_NAME} - Portfolio`,
-      },
-    ],
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_NAME,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/og-default.png"],
+    images: [ogImage.url],
   },
   robots: {
     index: true,
     follow: true,
-    // Allow rich previews in Google Search (image thumbnails, full snippets).
     "max-image-preview": "large",
     "max-snippet": -1,
   },
@@ -64,70 +78,42 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f7fb" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c1224" },
+    { media: "(prefers-color-scheme: light)", color: FIELD.yellow },
+    { media: "(prefers-color-scheme: dark)", color: FIELD.night },
   ],
   width: "device-width",
   initialScale: 1,
 };
 
-/**
- * Inline pre-paint script:
- *  - Reads persisted settings store from localStorage.
- *  - Applies `.dark` class to <html> before React hydrates, preventing FOUC.
- *  - Falls back to OS preference (`prefers-color-scheme: dark`).
- *  - Defensive against malformed JSON / missing keys (early visit).
- */
-const themeBootScript = `
-(function() {
-  try {
-    var raw = localStorage.getItem('aan:settings');
-    var theme = null;
-    if (raw) {
-      var parsed = JSON.parse(raw);
-      theme = parsed && parsed.state && parsed.state.theme;
-    }
-    if (!theme) {
-      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    if (theme === 'dark') document.documentElement.classList.add('dark');
-  } catch (_) { /* swallow */ }
-})();
-`;
-
-/**
- * schema.org Person - helps Google associate the site with its author.
- * Injected as a static JSON-LD block alongside the theme-boot script so it is
- * present in the initial HTML payload seen by crawlers.
- */
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: AUTHOR_NAME,
-  alternateName: AUTHOR_SHORT,
+  alternateName: AUTHOR_ALIASES,
   url: SITE_URL,
   email: EMAIL,
   jobTitle: "Software Engineer",
+  worksFor: { "@type": "Organization", name: "Wira Utama" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Institut Teknologi Bandung" },
+  address: { "@type": "PostalAddress", addressLocality: "Bandung", addressCountry: "ID" },
   sameAs: [GITHUB_URL, LINKEDIN_URL],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${park.variable} ${klee.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
       <body>
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:rounded focus:bg-[var(--color-accent)] focus:px-3 focus:py-2 focus:text-[var(--color-accent-fg)]"
-        >
-          Skip to main content
+        <a href="#main" className="skip">
+          Skip to content
         </a>
+        <StoreBoot />
         {children}
       </body>
     </html>

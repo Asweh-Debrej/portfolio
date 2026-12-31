@@ -1,0 +1,230 @@
+/* The top of every work: how its name and the first thing in the window share the space.
+   `--name` is as tall as the name with its subtitle, `--up` is how far the first thing
+   comes up beside them, and `--column` is the width a name may take. */
+
+@container (min-width: 560px) {
+  /* A line for every word leaves the place beside it free. */
+  :is(.pane[data-id="spbe-maturity-toolkit"], .pane[data-id="paragon-planner"]) .pane-scroll {
+    --ems: var(--word);
+    --lines: var(--words);
+  }
+  :is(.pane[data-id="spbe-maturity-toolkit"], .pane[data-id="paragon-planner"])
+    .pane-head
+    :is(h1, h2) {
+    width: min-content;
+  }
+
+  /* SPBE Toolkit: the steps rise beside the name, and the ball keeps clear of it. */
+  .pane[data-id="spbe-maturity-toolkit"] .pane-scroll {
+    --column: 39cqi;
+    --up: 17cqi;
+    --step: 7.2cqi;
+  }
+
+  /* Paragon Planner: the road climbs past the name, up to what a degree costs. */
+  .pane[data-id="paragon-planner"] .pane-scroll {
+    --column: 42cqi;
+  }
+  .climb {
+    position: relative;
+    overflow: clip visible;
+  }
+  .climb .climb-top {
+    grid-template-columns: none;
+  }
+  .climb .climb-top > :first-child {
+    position: absolute;
+    top: calc(var(--above) + 0.4rem - var(--name));
+    left: 53cqi;
+    right: var(--pad);
+  }
+  .climb .climb-field {
+    height: 42cqi;
+    margin-top: -12cqi;
+  }
+}
+
+@container (min-width: 620px) {
+  :is(.pane[data-id="robotic-arm-control"], .pane[data-id="elephant-robot-krai"]) .pane-scroll {
+    --ems: var(--word);
+    --lines: var(--words);
+  }
+  :is(.pane[data-id="robotic-arm-control"], .pane[data-id="elephant-robot-krai"])
+    .pane-head
+    :is(h1, h2) {
+    width: min-content;
+  }
+
+  /* Robotic arm: the dome fills the right side, and the name has the corner above it. */
+  .pane[data-id="robotic-arm-control"] .pane-scroll {
+    --column: 40cqi;
+    --up: 6cqi;
+  }
+  .bench .bench-stage {
+    width: 72cqi;
+    margin: 0 calc(-0.5 * var(--pad)) -1px auto;
+    translate: none;
+  }
+  .bench .bench-top .choice {
+    top: calc(var(--up) + 0.6rem);
+  }
+  .bench .bench-top .button {
+    top: calc(var(--up) - var(--name) + var(--above) + 0.4rem);
+  }
+
+  /* Elephant robot: the poles stand up beside the name, with what is known about them. */
+  .pane[data-id="elephant-robot-krai"] .pane-scroll {
+    --column: 45cqi;
+    --up: 11cqi;
+  }
+  .throw .throw-says {
+    top: calc(var(--up) - var(--name) + var(--above) + 0.4rem);
+    left: 56cqi;
+    width: auto;
+    padding: 0 var(--pad) 0 0;
+  }
+}
+
+/* A window beside another one is too narrow for this. */
+@container (min-width: 740px) {
+  /* Ritase: what happens in the chosen minute stands beside the name. */
+  .day {
+    position: relative;
+  }
+  .day-text {
+    position: absolute;
+    bottom: calc(100% + var(--below));
+    left: 47cqi;
+    right: var(--pad);
+    padding: 0;
+    color: var(--pane-ink);
+    line-height: 1.42;
+  }
+  .day .day-screens {
+    margin-top: 0;
+  }
+}
+
+/* Asisten Akademik: the week hangs down from the strip, and the rest stands beside it. */
+@container (min-width: 660px) {
+  .pane[data-id="asisten-akademik-next-gen"] .pane-scroll {
+    --ems: var(--word);
+    --lines: var(--words);
+    --subs: 2;
+    --column: 35cqi;
+    --up: var(--name);
+  }
+  .pane[data-id="asisten-akademik-next-gen"] .pane-what {
+    max-width: 9em;
+  }
+  .pane[data-id="asisten-akademik-next-gen"] .pane-head :is(h1, h2) {
+    width: min-content;
+  }
+  .week-plan {
+    --h: clamp(21px, 5.1svh, 5.5cqi);
+    display: grid;
+    grid-template-columns: 42% minmax(0, 1fr);
+  }
+  .week-choice {
+    padding: calc(var(--name) + 0.2rem) 1.4rem 0 var(--pad);
+  }
+  .week-choice h2 {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+  .week-grid {
+    grid-area: 1 / 2;
+    padding: 0 var(--pad) 0 0;
+  }
+  /* The days are written on the lanes, which come out of the strip without a joint. */
+  .week-days {
+    position: relative;
+    z-index: 1;
+    padding-block: 0.9rem 0.7rem;
+    color: #fff;
+  }
+  .week-lanes i {
+    inset-block: -4rem -5px;
+    border-radius: 0 0 14px 14px;
+  }
+  .week-plan figcaption {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Vengeance Strength: one line for the name, and then the picture. */
+@container (min-width: 700px) {
+  .pane[data-id="vengeance-strength"] .pane-scroll {
+    --ems: var(--line);
+    --lines: 1;
+  }
+  .pane[data-id="vengeance-strength"] .pane-head :is(h1, h2) {
+    width: auto;
+  }
+}
+
+/* Lakshana: the statue stands to the right, and the name in the dark beside it. */
+@container (min-width: 560px) {
+  .pane[data-id="laksha-horror-game"] .pane-scroll {
+    --up: calc(var(--name) - 6cqi);
+  }
+  .flashlight .flashlight-stage {
+    --tall: min(56svh, 60cqi);
+    margin-inline: 19cqi -19cqi;
+  }
+  /* The dark comes in from the side, so the picture has no edge there. */
+  .flashlight-stage::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto 0 0;
+    width: 9cqi;
+    background: linear-gradient(90deg, #16130c, transparent);
+    pointer-events: none;
+  }
+}
+
+/* IHCD: the job stands beside the name, and the training comes in below it. */
+@container (min-width: 660px) {
+  .pane[data-id="ihcd"] .pane-scroll {
+    --subs: 2;
+    --up: 8cqi;
+  }
+  .pane[data-id="ihcd"] .pane-what {
+    max-width: 11em;
+  }
+  @media (min-height: 760.02px) {
+    .training {
+      --r: clamp(40px, 6.1cqi, 58px);
+    }
+  }
+  /* Smaller type stands closer to the name, and the words above the line need their room. */
+  @media (max-height: 760px) {
+    .pane[data-id="ihcd"] .pane-scroll {
+      --up: 6cqi;
+    }
+  }
+  .training .training-stage {
+    column-gap: calc(0.4 * var(--r));
+  }
+}
+
+/* TruckScale: the number is as wide as the window. */
+@container (min-width: 620px) {
+  @media (min-height: 760.02px) {
+    .weigh {
+      --n: 19.4cqi;
+    }
+    .weigh-number {
+      grid-column: 1 / -1;
+    }
+    .weigh .weigh-desk {
+      grid-template-columns: 1.15fr 1fr;
+      align-items: start;
+      padding-top: 1.3rem;
+    }
+    .weigh .weigh-act {
+      grid-area: 2 / 1;
+    }
+  }
+}

@@ -1,53 +1,54 @@
 ---
-title: "Elephant Robot, KRAI 2023"
+title: "Elephant robot, KRAI 2023"
+name: "Elephant robot"
 slug: "elephant-robot-krai"
 year: 2023
-role: "Tech Lead & Motor/Odometry Engineer"
-stack: ["C++", "mbed-OS", "STM32 Blue Pill", "PID", "Stanley Pursuit", "Sliding Mode Control", "TFMini", "CMPS12", "ROS1"]
-summary: "Autonomous elephant robot for KRAI 2023 competition, national finalist, with custom motor control, 3-encoder odometry, and path-tracking on STM32/mbed-OS."
-tags: ["robotics", "embedded", "control-systems", "competition"]
-featured: false
-links:
-  - { label: "Master (GitHub)", href: "https://github.com/KRAI-ITB/Master_Elephant2" }
-  - { label: "Slave (GitHub)", href: "https://github.com/KRAI-ITB/Slave_Elephant" }
+rank: 12
+accent: "#ff4326"
+what: "Throws rings onto poles"
+lead: "One of two robots the ITB team built for KRAI 2023, the Indonesian round of the ABU Robocon contest. A person drives it, and rollers throw rings onto poles."
+stage: "KRAI 2023"
+status: "Third in its region, then one of 24 teams in the national round."
+role: "Control engineer, Unit Robotika ITB"
+part: "In a team"
+audience: "Research"
+summary: "Firmware for the ring-throwing robot of ITB’s team at KRAI 2023: throw presets for each pole, four threads and a sensor that took 103 ms to answer."
+stack: ["C++", "Mbed OS", "STM32", "PID control"]
+tags: ["robotics", "embedded", "control systems", "competition"]
+relation: "Also a robot"
+related: ["robotic-arm-control"]
 ---
 
-# Elephant Robot, KRAI 2023
+import { OneThrow } from "@/components/figures/OneThrow";
+import { ShooterLoop } from "@/components/figures/ShooterLoop";
+import { RingThrow } from "@/components/instruments/RingThrow";
 
-## Problem
+<RingThrow />
 
-KRAI 2023 ("Casting Flowers over ANGKOR WAT") asked teams to build an
-autonomous robot that navigates a competition field and accurately throws
-objects within strict time limits, all without GPS, on a resource-constrained
-microcontroller, with reliable master-slave coordination between two robots.
+<Intro />
 
-## What I built
+## The match
 
-Tech lead for the **elephant robot** division at Unit Robotika ITB (URO):
+That year’s rules call the two robots the elephant and the rabbit. The elephant is the larger one. It may not drive up to the poles, so it throws from its own area.
 
-- **Motor driver + PID** (`Motor.cpp`, `pidLo`) tuned for smooth low-RPM
-  response and predictable acceleration profiles.
-- **3-encoder odometry** (`odometriKRAI`) for indoor localization where GPS
-  isn't an option.
-- **Path tracking** with **Stanley Pursuit** for high-speed stability, plus a
-  **Sliding Mode Control** variant tested for disturbance-robust runs.
-- **Sensor fusion** combining TFMini ToF and CMPS12 (IMU/compass) for
-  position correction.
-- `JoystickPS3` manual override for tuning and emergency stops.
-- Also contributed to `Master_Rabbit` for the companion rabbit robot.
+A match lasts three minutes, and there are eleven poles. Somebody drives the robot with a PlayStation 3 controller, turns it towards a pole and fires by hand. The program holds the speeds of the wheels and the rollers.
 
-## Outcomes
+## Four threads
 
-- **National finalist**, KRAI 2023, with the URO ITB team.
-- Hands-on engineering experience under real-time embedded constraints and
-  competition pressure (a humbling tutorial in latency).
+A thread is a part of a program that runs next to the others. In the end this robot had four, one for each of its parts.
 
-## Tech highlights
+<OneThrow />
 
-- **Fixed-point math** for 3-encoder odometry on STM32 to keep the control
-  loop real-time without an FPU.
-- **Stanley Pursuit** chosen over Pure Pursuit for stability at high speed.
-- **Sliding Mode Control** evaluated as a disturbance-robust alternative for
-  uneven competition surfaces.
-- **Complementary filter** (TFMini + CMPS12) lighter than Kalman and good
-  enough for correction without over-compute.
+At first the controller and the wheels shared one loop. I gave the controller a thread of its own on 3 June, and tried ten threads the same evening. The next day I went back to two, because the split did not match the parts of the robot. Two weeks later the magazine and the rollers got their own, which kept the servo of the magazine steady.
+
+## A sensor we no longer used
+
+At the end of May we took the aiming controls off the robot. The program still asked the aiming sensor for its reading, in every round of the loop that fires the rings. On 18 June, six days before the national round, I timed that reading at 103 milliseconds and switched it off.
+
+<ShooterLoop />
+
+## My part
+
+Seven people wrote the program, and mine is the second-largest number of commits. I made the presets that set both rollers for one kind of pole, chose their buttons and tuned the speeds for all three kinds. I also split the program into threads and found the problem with the sensor.
+
+Teammates wrote most of the shooter, the magazine and the wheel control.

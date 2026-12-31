@@ -1,0 +1,465 @@
+/* What the toys need besides their own drawing. */
+
+.toy {
+  display: block;
+  user-select: none;
+  touch-action: manipulation;
+  text-align: left;
+}
+.toy svg {
+  display: block;
+  overflow: visible;
+  /* Firefox measures a sharp join as if its point stuck out, and the desk makes room by measuring. */
+  stroke-linejoin: round;
+}
+.toy text {
+  font-family: var(--font-sans);
+  fill: currentColor;
+  font-variant-numeric: tabular-nums;
+}
+.toy svg [fill="none"] {
+  fill: none;
+}
+/* A piece of road that takes the press, and is drawn underneath in one line with the rest. */
+.toy .road {
+  fill: none;
+  stroke: transparent;
+}
+.slide {
+  transition:
+    transform 0.55s var(--ease),
+    stroke 0.3s;
+}
+/* Only the drawing itself takes the press, not the empty corners of its box. */
+.on-desk.toy,
+.on-phone.toy {
+  pointer-events: none;
+}
+:is(.on-desk, .on-phone).toy > svg > * {
+  pointer-events: auto;
+}
+
+/* The smaller works: what changes between the states of a drawing (`small.tsx`). */
+.steps :is(path, circle, rect, g, .tiny-dark) {
+  transition:
+    transform 0.6s var(--ease),
+    stroke-dashoffset 0.5s var(--ease),
+    clip-path 0.6s var(--ease),
+    fill 0.25s;
+}
+.steps svg svg {
+  overflow: hidden;
+}
+.steps text {
+  fill: var(--paper-ink);
+  font-weight: 760;
+}
+.steps [pathLength] {
+  stroke-dasharray: 1.02 2;
+}
+.tiny-fork {
+  fill: none;
+  stroke-linecap: round;
+}
+[data-step="0"] :is(.tiny-fork [data-more], .tiny-orbs path) {
+  stroke-dashoffset: 1.02;
+}
+/* Together they come closer, by as much as the line pulls. */
+[data-step="0"] .tiny-orbs :nth-child(2) {
+  transform: translate(0, 0.14px);
+}
+.tiny-dark {
+  display: block;
+  position: relative;
+  border-radius: calc(0.24 * var(--t));
+  background: var(--ink);
+  overflow: hidden;
+}
+.tiny-dark svg {
+  clip-path: circle(
+    calc(0.82 * var(--t)) at calc(var(--light, 0.7) * var(--t)) calc(1.6 * var(--t))
+  );
+  transition: clip-path 0.6s var(--ease);
+}
+[data-step="1"] .tiny-dark {
+  --light: 1.8;
+}
+[data-step="2"] .tiny-dark {
+  --light: 2.9;
+}
+.tiny-eyes {
+  stroke: var(--paper);
+  stroke-width: 0.13;
+  stroke-linecap: round;
+}
+.tiny-wheels text {
+  font-size: 0.72px;
+}
+[data-step="1"] .tiny-wheels g {
+  transform: translateY(calc(var(--by) * 1px));
+}
+.tiny-box text {
+  font-size: 0.42px;
+}
+.steps .tiny-tile {
+  transition-duration: 0.9s;
+}
+[data-step="1"] .tiny-tile {
+  transform: translateX(2.3px);
+}
+[data-step="0"] .tiny-bars svg rect {
+  transform: translateY(calc(var(--by) * 1px));
+}
+[data-step="1"] .tiny-lid {
+  transform: translateY(calc(var(--by) * 1px));
+}
+.tiny-field [data-in] {
+  fill: color-mix(in srgb, var(--on) 16%, var(--ink));
+}
+.tiny-field [data-in="own"] {
+  fill: var(--paper);
+}
+[data-step="0"] .tiny-field [data-in*="square"],
+[data-step="1"] .tiny-field [data-in*="diamond"] {
+  fill: var(--mint);
+}
+
+/* Weighbridge */
+.scale {
+  color: var(--blue);
+  font-weight: 800;
+  font-size: calc(2.6 * var(--t));
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 0.8;
+  white-space: nowrap;
+}
+.scale small {
+  margin-left: 0.16em;
+  font-size: 0.33em;
+  letter-spacing: -0.01em;
+}
+
+/* Flash cards */
+.cards {
+  --u: 1;
+  position: relative;
+  width: calc(5.55 * var(--u) * var(--t));
+  height: calc(3.9 * var(--u) * var(--t));
+  perspective: 1200px;
+}
+.card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(4.75 * var(--u) * var(--t));
+  height: calc(3.25 * var(--u) * var(--t));
+  border-radius: calc(0.31 * var(--u) * var(--t));
+  color: var(--paper-ink);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.5s cubic-bezier(0.25, 1.25, 0.4, 1),
+    opacity 0.25s 0.15s;
+}
+.card[data-gone] {
+  opacity: 0;
+}
+.card > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  border-radius: inherit;
+  background: inherit;
+  backface-visibility: hidden;
+  /* Not every engine hides the far side, so it also goes when the card stands on its edge. */
+  transition: visibility 0s 0.13s;
+}
+.card:not([data-turned]) .card-back,
+.card[data-turned] .card-front {
+  visibility: hidden;
+}
+.card-front {
+  font-family: var(--font-jp);
+  font-size: calc(1.22 * var(--u) * var(--t));
+}
+.card-front[data-long] {
+  font-size: calc(var(--u) * var(--t));
+}
+.card-back {
+  transform: rotateY(180deg);
+  font-size: calc(0.78 * var(--u) * var(--t));
+  font-weight: 760;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.card-back small {
+  margin-top: 0.15em;
+  font-size: 0.48em;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Coins */
+.coins {
+  position: relative;
+}
+.coin-slots {
+  position: absolute;
+  inset: 0 calc(0.12 * var(--t));
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+.coin-slots button {
+  border-radius: calc(0.2 * var(--t));
+}
+.coins circle {
+  transition: fill 0.25s 0.3s;
+}
+.coin-fall {
+  animation: coin-fall 0.52s;
+}
+@keyframes coin-fall {
+  from {
+    transform: translateY(var(--h));
+    animation-timing-function: cubic-bezier(0.5, 0, 1, 0.7);
+  }
+  62% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0, 0.4, 0.6, 1);
+  }
+  80% {
+    transform: translateY(-0.2px);
+    animation-timing-function: cubic-bezier(0.4, 0, 1, 0.6);
+  }
+}
+.arm {
+  pointer-events: none;
+}
+.arm-upper {
+  transform: var(--a1);
+}
+.arm-fore {
+  transform: var(--a2);
+}
+
+/* Thesis: a scale painted on the road, and four people on it */
+.ratings {
+  --p: calc(2.3 * var(--t));
+  --d: calc(2.15 * var(--t));
+  position: relative;
+  width: calc(5 * var(--p) + 2 * var(--t));
+  height: calc(5.3 * var(--t));
+}
+.ratings-scale {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--t);
+  color: var(--on);
+  font-size: calc(0.66 * var(--t));
+  font-weight: 800;
+}
+.ratings-scale span {
+  position: absolute;
+  left: calc(var(--t) + var(--n, 0) * var(--p));
+  top: 50%;
+  translate: -50% -50%;
+  line-height: 1;
+}
+.ratings-scale span:nth-child(2) {
+  --n: 1;
+}
+.ratings-scale span:nth-child(3) {
+  --n: 2;
+}
+.ratings-scale span:nth-child(4) {
+  --n: 3;
+}
+.ratings-scale span:nth-child(5) {
+  --n: 4;
+}
+.ratings-scale span:nth-child(6) {
+  --n: 5;
+}
+.rating {
+  position: absolute;
+  left: calc(var(--t) - var(--d) / 2);
+  bottom: var(--t);
+  transform: translate(calc(var(--v) * var(--p)), calc(var(--k) * -1 * var(--d)));
+  transition: transform 0.6s cubic-bezier(0.45, 0, 0.3, 1) calc(var(--i) * 70ms);
+}
+.rating b {
+  display: grid;
+  place-items: center;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  background: var(--sky);
+  color: var(--paper-ink);
+  font-size: calc(0.44 * var(--d));
+  font-weight: 800;
+  line-height: 1;
+}
+/* Two names for one hop, so that it starts again on every press. */
+.ratings[data-counted="true"] b {
+  animation: hop 0.6s calc(var(--i) * 70ms);
+}
+.ratings[data-counted="false"] b {
+  animation: hop-back 0.6s calc(var(--i) * 70ms);
+}
+@keyframes hop {
+  50% {
+    transform: translateY(calc(-1.5 * var(--t)));
+  }
+}
+@keyframes hop-back {
+  50% {
+    transform: translateY(calc(-1.5 * var(--t)));
+  }
+}
+
+/* The coach's barbell: a plate comes in from the side it is loaded from */
+.barbell .disc {
+  transition:
+    transform 0.42s cubic-bezier(0.3, 0, 0.3, 1),
+    opacity 0.12s;
+}
+.barbell .disc[data-off] {
+  transform: translateX(3px);
+  opacity: 0;
+}
+
+/* House prices */
+.drivers {
+  display: grid;
+  gap: calc(0.36 * var(--t));
+}
+.driver {
+  display: flex;
+  align-items: center;
+  gap: calc(0.32 * var(--t));
+  font-size: max(16px, 0.5 * var(--t));
+  font-weight: 640;
+  line-height: 1;
+  white-space: nowrap;
+}
+.driver i {
+  width: calc(var(--w) * 23 * var(--t));
+  height: calc(0.9 * var(--t));
+  border-radius: 9em;
+  background: var(--ink);
+  transition:
+    width 0.5s var(--ease) calc(var(--i) * 45ms),
+    background 0.3s calc(var(--i) * 45ms);
+}
+.driver[data-kind="place"] i {
+  background: var(--pink);
+}
+.driver b {
+  font-weight: inherit;
+  animation: appear 0.3s calc(var(--i) * 45ms) backwards;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
+/* One monthly report. It stands behind the road and slides back along it. */
+.report {
+  width: calc(7.4 * var(--t));
+  padding: calc(0.45 * var(--t)) calc(0.55 * var(--t));
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-radius: calc(0.28 * var(--t)) calc(0.28 * var(--t)) 0 0;
+  transition: transform 0.5s var(--ease);
+}
+/* It goes back where it came from, a little way, and comes to rest under its name. */
+.report[data-back] {
+  animation: sent-back 0.7s var(--ease);
+}
+@keyframes sent-back {
+  35% {
+    transform: translateX(calc(-0.75 * var(--t)));
+  }
+}
+.report button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: calc(1.5 * var(--t));
+  font-size: calc(0.56 * var(--t));
+  font-weight: 680;
+  letter-spacing: -0.01em;
+}
+.mark {
+  flex: none;
+  width: var(--mark, calc(0.98 * var(--t)));
+  height: var(--mark, calc(0.98 * var(--t)));
+}
+.mark circle {
+  fill: #2457ff;
+}
+.mark[data-no] circle {
+  fill: #ff4326;
+}
+.mark path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.13;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 999.98px), (max-height: 559.98px), (max-aspect-ratio: 1/1) {
+  .c-cards .cards {
+    --u: 1.5;
+  }
+  /* Its foot can be pressed too. */
+  .arm .arm-foot {
+    position: absolute;
+    right: calc(0.4 * var(--t));
+    bottom: calc(-0.7 * var(--t));
+    width: calc(2.3 * var(--t));
+    height: calc(2.3 * var(--t));
+    border-radius: 50%;
+    pointer-events: auto;
+  }
+  .barbell svg {
+    width: calc(9.9 * var(--t)) !important;
+    height: calc(3.45 * var(--t)) !important;
+  }
+  .arm-upper {
+    transform: var(--pa1);
+  }
+  .arm-fore {
+    transform: var(--pa2);
+  }
+  .scale {
+    font-size: calc(3.1 * var(--t));
+  }
+  .ratings {
+    --p: calc(1.66 * var(--t));
+    --d: calc(1.56 * var(--t));
+    width: calc(9.58 * var(--t));
+    height: calc(4.12 * var(--t));
+  }
+  .ratings-scale span {
+    left: calc(0.65 * var(--t) + var(--n, 0) * var(--p));
+  }
+  .rating {
+    left: calc(0.65 * var(--t) - var(--d) / 2);
+  }
+  .report button {
+    font-size: calc(0.66 * var(--t));
+  }
+  .report {
+    width: calc(8.4 * var(--t));
+  }
+  .driver {
+    font-size: max(15px, 0.6 * var(--t));
+  }
+}

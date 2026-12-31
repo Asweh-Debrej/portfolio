@@ -1,9 +1,5 @@
-import { DesktopRoot } from "@/components/os/DesktopRoot";
+import { Desk } from "@/components/desk/Desk";
 
-/**
- * Root route - renders the desktop with no auto-opened window.
- * Visitors land on a clean wallpaper + taskbar.
- */
 export default function HomePage() {
-  return <DesktopRoot />;
+  return <Desk />;
 }

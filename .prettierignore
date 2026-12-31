@@ -1,0 +1,9 @@
+# Written by scripts, one work per line.
+*.generated.*
+lib/shots.json
+content/shots.json
+.next
+out
+# Prose keeps the line breaks its author gave it.
+*.md
+*.mdx

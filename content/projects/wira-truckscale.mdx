@@ -1,0 +1,200 @@
+---
+title: "Wira TruckScale"
+name: "Wira TruckScale"
+slug: "wira-truckscale"
+year: 2026
+rank: 1
+accent: "#2457ff"
+what: "Weighbridge software"
+lead: "Windows software for a truck weighbridge. A truck is weighed full, then empty, and the difference goes on a printed ticket. It runs on one computer, without a network."
+stage: "In use at one site"
+status: "In use at one site since December 2026. Formal acceptance is still open."
+role: "Software Engineer at Wira Utama"
+part: "On my own"
+audience: "Companies"
+summary: "Offline weighbridge software for Windows in Rust and React: reads the indicator, weighs each truck twice, prints the ticket and records every correction."
+stack: ["Rust", "Tauri", "React", "TypeScript", "SQLite", "Windows service"]
+tags: ["desktop", "industrial", "offline-first", "hardware"]
+relation: "From the same job"
+related: ["ritase", "fmb-monitoring"]
+---
+
+import { Bytes } from "@/components/instruments/Bytes";
+import { OldVisit } from "@/components/instruments/OldVisit";
+import { TwoScales } from "@/components/instruments/TwoScales";
+import { Weighing } from "@/components/instruments/Weighing";
+
+<Weighing />
+
+<Intro />
+
+## The weighing screen
+
+At the site that uses it, trucks bring in household waste and take away fuel made from it. One operator looks after two scales from one computer, and each scale has its own form.
+
+<Detail
+  name="truckscale-form"
+  alt="Weighing screen: 13,450 kg, steady, above the form for truck F 8274 UJ. Six fields are filled in and marked as suggestions."
+  whole="truckscale-first"
+>
+  Typing the number plate brings up what is known about the truck. Every field filled in that way is marked “Saran”, a suggestion. The save button works once the weight is steady.
+</Detail>
+
+<Beside
+  figure={
+    <Detail
+      name="truckscale-print"
+      alt="Print status of a ticket: sent to the printer, with the question whether it was printed and two buttons."
+      whole="truckscale-ticket"
+    />
+  }
+>
+
+### The printed ticket
+
+Windows only confirms that the printer has taken the job. So the program asks: “Tiket tercetak?”
+
+If a print may have failed, nothing is printed again until somebody has checked the printer.
+
+</Beside>
+
+<Band>
+
+## A truck that comes back a day later
+
+<OldVisit />
+
+</Band>
+
+The program asks about every open visit older than two hours, and saves nothing until it has an answer.
+
+<Detail
+  name="truckscale-question"
+  alt="Yellow notice about a first weighing from the day before, with two buttons to choose from."
+  whole="truckscale-old-visit"
+>
+  “The first weighing of this truck is from 24 hours and 22 minutes ago. Is it only finishing now, or is it back with a new load?”
+</Detail>
+
+<Band>
+
+## The first day at the site
+
+On 15 December 2026, its first day in use, the program could not read the scale. Every make of scale sends its numbers in its own format, and the one set here was not among those it knew.
+
+<Bytes />
+
+</Band>
+
+A panel in the settings shows what comes in when no known format fits. It matched one in the maker’s manual, and a version that could read it was ready the same afternoon.
+
+<Detail
+  name="truckscale-bytes"
+  alt="Settings panel: port COM4 sends data in an unknown format. Below it the received bytes as text and as numbers."
+  whole="truckscale-raw"
+>
+  The same line in that panel, three times over. These are example bytes, not the ones from the site.
+</Detail>
+
+<Beside
+  figure={
+    <Detail
+      name="truckscale-reason"
+      alt="Form in which a supervisor replaces 6,200 kg with 6,140 kg, with evidence, a reason and a password."
+      whole="truckscale-correction"
+    >
+      6,200 kg becomes 6,140 kg here. The reason given: the driver’s assistant was still in the cab.
+    </Detail>
+  }
+>
+
+## Rules against false weights
+
+- A correction needs evidence, a reason and a password. The original measurement stays on file.
+- Typing in a weight by hand is switched off unless an administrator allows it. A typed weight is marked on the ticket and in the report.
+- The receipt after the first weighing says that it is not a weighing ticket, because a printed gross weight could pass as proof of a load.
+
+</Beside>
+
+<Band>
+
+## Working without a network
+
+<TwoScales />
+
+</Band>
+
+The weighbridge computer has no network connection. A Windows service written in Rust reads the scales and owns the database and the print queue. The window on the screen is a separate program, so the scales are still read when it is closed.
+
+<Detail
+  name="truckscale-cable"
+  alt="The two scales side by side. The incoming one reads 12,610 kg, the outgoing one is marked as disconnected."
+  whole="truckscale-two-scales"
+>
+  The program itself with two simulated scales, one of them disconnected.
+</Detail>
+
+A second weighing and its ticket are stored in one step, so neither exists without the other. Backups are checked after they are written, and updates arrive as signed files.
+
+## My part
+
+I am the only developer. I decide how the program should behave, and I check what the AI agents write, which is much of the code. Automated tests run it against a simulated scale, also with the connection cut and after a restart.
+
+One site has been recording its weighings with it since 15 December 2026. The formal acceptance test is still to come. It covers loaded trucks on both scales, the printed form and the work of the operators.
+
+## All screens
+
+Version 0.3.6 with simulated data.
+
+<Screens
+  shots={[
+    {
+      tab: "First weighing",
+      name: "truckscale-first",
+      alt: "Weighing screen with a steady 13,450 kg, a filled-in form for truck F 8274 UJ and an active save button.",
+      text: "A full truck on the incoming scale. On the right, the trucks that still have to be weighed empty.",
+    },
+    {
+      tab: "Second weighing",
+      name: "truckscale-second",
+      alt: "The same truck 35 minutes later at 6,200 kg, with first weighing, second weighing and an expected net load of 7,250 kg.",
+      text: "The same truck on the outgoing scale. What was entered on the way in is fixed, and the net load is already there.",
+    },
+    {
+      tab: "Ticket",
+      name: "truckscale-ticket",
+      alt: "Preview of the weighing ticket with the status sent to printer, and the question whether the ticket was printed.",
+      text: "The ticket on its way to the printer.",
+    },
+    {
+      tab: "Old visit",
+      name: "truckscale-old-visit",
+      alt: "Weighing screen at 13,000 kg with a yellow notice about a first weighing from the day before and two choices.",
+      text: "The first weighing is a day old. Nothing can be finished before the question has an answer.",
+    },
+    {
+      tab: "Correction",
+      name: "truckscale-correction",
+      alt: "Form in which a supervisor replaces 6,200 kg with 6,140 kg, with evidence, a reason and a password.",
+      text: "A supervisor corrects a weight afterwards.",
+    },
+    {
+      tab: "Daily report",
+      name: "truckscale-report",
+      alt: "Daily report: 27 visits, 151,070 kg in and 65,240 kg out, with a total per company and a row per visit.",
+      text: "The day in one table, with incoming and outgoing loads counted apart. The corrected visit is marked.",
+    },
+    {
+      tab: "Unknown format",
+      name: "truckscale-raw",
+      alt: "Settings page that found no scale. Three ports are listed with what was wrong, and below them the received bytes as text and as numbers.",
+      text: "The settings page when no known format fits.",
+    },
+    {
+      tab: "One scale down",
+      name: "truckscale-two-scales",
+      alt: "Weighing screen with two scales. The incoming one reads 12,610 kg, the outgoing one is marked as disconnected in red.",
+      text: "One of the two scales has lost its connection.",
+    },
+  ]}
+/>

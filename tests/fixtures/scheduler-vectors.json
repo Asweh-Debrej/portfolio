@@ -1,0 +1,2884 @@
+{
+  "regenerate": "node mobile/tool/gen_vectors.mjs",
+  "sourceModule": "shared/src/srs-engine.ts",
+  "tolerance": 1e-9,
+  "note": "Every state transition, every grade in every state, the leech and mastery thresholds, extreme intervals, and both sides of a UTC day boundary.",
+  "cases": [
+    {
+      "name": "brand new card, again",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "new",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": null,
+          "difficulty": null,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "again",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "learning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:01:00.000Z",
+          "intervalDays": 0.0006944444444444445,
+          "stability": 0.4072,
+          "difficulty": 7.2102,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "brand new card, again, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "new",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": null,
+          "difficulty": null,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "again",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "learning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:01:00.000Z",
+          "intervalDays": 0.0006944444444444445,
+          "stability": 0.4072,
+          "difficulty": 7.2102,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "brand new card, hard",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "new",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": null,
+          "difficulty": null,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "hard",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "learning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:01:00.000Z",
+          "intervalDays": 0.0006944444444444445,
+          "stability": 1.1829,
+          "difficulty": 6.508547223894037,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "brand new card, hard, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "new",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": null,
+          "difficulty": null,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "hard",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "learning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:01:00.000Z",
+          "intervalDays": 0.0006944444444444445,
+          "stability": 1.1829,
+          "difficulty": 6.508547223894037,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "brand new card, good",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "new",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": null,
+          "difficulty": null,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "good",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "learning",
+          "stepIndex": 1,
+          "due": "2026-08-06T12:10:00.000Z",
+          "intervalDays": 0.006944444444444444,
+          "stability": 3.1262,
+          "difficulty": 5.314577829570867,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "brand new card, good, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "new",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": null,
+          "difficulty": null,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "good",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "learning",
+          "stepIndex": 1,
+          "due": "2026-08-06T12:10:00.000Z",
+          "intervalDays": 0.006944444444444444,
+          "stability": 3.1262,
+          "difficulty": 5.314577829570867,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "brand new card, easy",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "new",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": null,
+          "difficulty": null,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "easy",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-21T12:00:00.000Z",
+          "intervalDays": 15,
+          "stability": 15.4722,
+          "difficulty": 3.28285649513529,
+          "easeFactor": 2.5,
+          "reps": 1,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "brand new card, easy, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "new",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": null,
+          "difficulty": null,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "easy",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-21T12:00:00.000Z",
+          "intervalDays": 15,
+          "stability": 15.4722,
+          "difficulty": 3.28285649513529,
+          "easeFactor": 2.5,
+          "reps": 1,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "brand new card, interval preview",
+      "fn": "previewIntervals",
+      "input": {
+        "card": {
+          "state": "new",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": null,
+          "difficulty": null,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "now": "2026-08-06T12:00:00.000Z"
+      },
+      "expected": {
+        "again": {
+          "dueInMs": 60000,
+          "label": "1m",
+          "unit": "min",
+          "value": 1
+        },
+        "hard": {
+          "dueInMs": 60000,
+          "label": "1m",
+          "unit": "min",
+          "value": 1
+        },
+        "good": {
+          "dueInMs": 600000,
+          "label": "10m",
+          "unit": "min",
+          "value": 10
+        },
+        "easy": {
+          "dueInMs": 1296000000,
+          "label": "15d",
+          "unit": "day",
+          "value": 15
+        }
+      }
+    },
+    {
+      "name": "mid learning, first step done, again",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "learning",
+          "stepIndex": 1,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "again",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "learning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:01:00.000Z",
+          "intervalDays": 0.0006944444444444445,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "mid learning, first step done, again, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "learning",
+          "stepIndex": 1,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "again",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "learning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:01:00.000Z",
+          "intervalDays": 0.0006944444444444445,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "mid learning, first step done, hard",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "learning",
+          "stepIndex": 1,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "hard",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "learning",
+          "stepIndex": 1,
+          "due": "2026-08-06T12:10:00.000Z",
+          "intervalDays": 0.006944444444444444,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "mid learning, first step done, hard, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "learning",
+          "stepIndex": 1,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "hard",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "learning",
+          "stepIndex": 1,
+          "due": "2026-08-06T12:10:00.000Z",
+          "intervalDays": 0.006944444444444444,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "mid learning, first step done, good",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "learning",
+          "stepIndex": 1,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "good",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-09T12:00:00.000Z",
+          "intervalDays": 3,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 1,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "mid learning, first step done, good, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "learning",
+          "stepIndex": 1,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "good",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-09T12:00:00.000Z",
+          "intervalDays": 3,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 1,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "mid learning, first step done, easy",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "learning",
+          "stepIndex": 1,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "easy",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-10T12:00:00.000Z",
+          "intervalDays": 4,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 1,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "mid learning, first step done, easy, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "learning",
+          "stepIndex": 1,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "easy",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-10T12:00:00.000Z",
+          "intervalDays": 4,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 1,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "mid learning, first step done, interval preview",
+      "fn": "previewIntervals",
+      "input": {
+        "card": {
+          "state": "learning",
+          "stepIndex": 1,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "now": "2026-08-06T12:00:00.000Z"
+      },
+      "expected": {
+        "again": {
+          "dueInMs": 60000,
+          "label": "1m",
+          "unit": "min",
+          "value": 1
+        },
+        "hard": {
+          "dueInMs": 600000,
+          "label": "10m",
+          "unit": "min",
+          "value": 10
+        },
+        "good": {
+          "dueInMs": 259200000,
+          "label": "3d",
+          "unit": "day",
+          "value": 3
+        },
+        "easy": {
+          "dueInMs": 345600000,
+          "label": "4d",
+          "unit": "day",
+          "value": 4
+        }
+      }
+    },
+    {
+      "name": "review card, short interval, again",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 3,
+          "stability": 3.2,
+          "difficulty": 5.1,
+          "easeFactor": 2.5,
+          "reps": 4,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-03T12:00:00.000Z"
+        },
+        "grade": "again",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:10:00.000Z",
+          "intervalDays": 3,
+          "stability": 1.0771161606515987,
+          "difficulty": 7.185374441211958,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 1,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "review card, short interval, again, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 3,
+          "stability": 3.2,
+          "difficulty": 5.1,
+          "easeFactor": 2.5,
+          "reps": 4,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-03T12:00:00.000Z"
+        },
+        "grade": "again",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:10:00.000Z",
+          "intervalDays": 3,
+          "stability": 1.0771161606515987,
+          "difficulty": 7.185374441211958,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 1,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "review card, short interval, hard",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 3,
+          "stability": 3.2,
+          "difficulty": 5.1,
+          "easeFactor": 2.5,
+          "reps": 4,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-03T12:00:00.000Z"
+        },
+        "grade": "hard",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-11T12:00:00.000Z",
+          "intervalDays": 5,
+          "stability": 4.895763492919758,
+          "difficulty": 6.145197781211958,
+          "easeFactor": 2.5,
+          "reps": 5,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "review card, short interval, hard, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 3,
+          "stability": 3.2,
+          "difficulty": 5.1,
+          "easeFactor": 2.5,
+          "reps": 4,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-03T12:00:00.000Z"
+        },
+        "grade": "hard",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-11T12:00:00.000Z",
+          "intervalDays": 5,
+          "stability": 4.895763492919758,
+          "difficulty": 6.145197781211958,
+          "easeFactor": 2.5,
+          "reps": 5,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "review card, short interval, good",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 3,
+          "stability": 3.2,
+          "difficulty": 5.1,
+          "easeFactor": 2.5,
+          "reps": 4,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-03T12:00:00.000Z"
+        },
+        "grade": "good",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-18T12:00:00.000Z",
+          "intervalDays": 12,
+          "stability": 11.754603847360551,
+          "difficulty": 5.105021121211958,
+          "easeFactor": 2.5,
+          "reps": 5,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "review card, short interval, good, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 3,
+          "stability": 3.2,
+          "difficulty": 5.1,
+          "easeFactor": 2.5,
+          "reps": 4,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-03T12:00:00.000Z"
+        },
+        "grade": "good",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-18T12:00:00.000Z",
+          "intervalDays": 12,
+          "stability": 11.754603847360551,
+          "difficulty": 5.105021121211958,
+          "easeFactor": 2.5,
+          "reps": 5,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "review card, short interval, easy",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 3,
+          "stability": 3.2,
+          "difficulty": 5.1,
+          "easeFactor": 2.5,
+          "reps": 4,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-03T12:00:00.000Z"
+        },
+        "grade": "easy",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-09-08T12:00:00.000Z",
+          "intervalDays": 33,
+          "stability": 32.85480274250758,
+          "difficulty": 4.064844461211958,
+          "easeFactor": 2.5,
+          "reps": 5,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card, short interval, easy, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 3,
+          "stability": 3.2,
+          "difficulty": 5.1,
+          "easeFactor": 2.5,
+          "reps": 4,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-03T12:00:00.000Z"
+        },
+        "grade": "easy",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-09-09T12:00:00.000Z",
+          "intervalDays": 34,
+          "stability": 32.85480274250758,
+          "difficulty": 4.064844461211958,
+          "easeFactor": 2.5,
+          "reps": 5,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card, short interval, interval preview",
+      "fn": "previewIntervals",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 3,
+          "stability": 3.2,
+          "difficulty": 5.1,
+          "easeFactor": 2.5,
+          "reps": 4,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-03T12:00:00.000Z"
+        },
+        "now": "2026-08-06T12:00:00.000Z"
+      },
+      "expected": {
+        "again": {
+          "dueInMs": 600000,
+          "label": "10m",
+          "unit": "min",
+          "value": 10
+        },
+        "hard": {
+          "dueInMs": 432000000,
+          "label": "5d",
+          "unit": "day",
+          "value": 5
+        },
+        "good": {
+          "dueInMs": 1036800000,
+          "label": "12d",
+          "unit": "day",
+          "value": 12
+        },
+        "easy": {
+          "dueInMs": 2851200000,
+          "label": "1mo",
+          "unit": "month",
+          "value": 1
+        }
+      }
+    },
+    {
+      "name": "review card, long interval near mastery, again",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 20,
+          "stability": 20,
+          "difficulty": 4,
+          "easeFactor": 2.5,
+          "reps": 12,
+          "lapses": 0,
+          "lastReviewAt": "2026-07-17T12:00:00.000Z"
+        },
+        "grade": "again",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:10:00.000Z",
+          "intervalDays": 20,
+          "stability": 3.0633132719896636,
+          "difficulty": 6.111114441211958,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 1,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "review card, long interval near mastery, again, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 20,
+          "stability": 20,
+          "difficulty": 4,
+          "easeFactor": 2.5,
+          "reps": 12,
+          "lapses": 0,
+          "lastReviewAt": "2026-07-17T12:00:00.000Z"
+        },
+        "grade": "again",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:10:00.000Z",
+          "intervalDays": 20,
+          "stability": 3.0633132719896636,
+          "difficulty": 6.111114441211958,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 1,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "review card, long interval near mastery, hard",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 20,
+          "stability": 20,
+          "difficulty": 4,
+          "easeFactor": 2.5,
+          "reps": 12,
+          "lapses": 0,
+          "lastReviewAt": "2026-07-17T12:00:00.000Z"
+        },
+        "grade": "hard",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-09-05T12:00:00.000Z",
+          "intervalDays": 30,
+          "stability": 30.340385539459234,
+          "difficulty": 5.070937781211958,
+          "easeFactor": 2.5,
+          "reps": 13,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card, long interval near mastery, hard, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 20,
+          "stability": 20,
+          "difficulty": 4,
+          "easeFactor": 2.5,
+          "reps": 12,
+          "lapses": 0,
+          "lastReviewAt": "2026-07-17T12:00:00.000Z"
+        },
+        "grade": "hard",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-09-06T12:00:00.000Z",
+          "intervalDays": 31,
+          "stability": 30.340385539459234,
+          "difficulty": 5.070937781211958,
+          "easeFactor": 2.5,
+          "reps": 13,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card, long interval near mastery, good",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 20,
+          "stability": 20,
+          "difficulty": 4,
+          "easeFactor": 2.5,
+          "reps": 12,
+          "lapses": 0,
+          "lastReviewAt": "2026-07-17T12:00:00.000Z"
+        },
+        "grade": "good",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-10-15T12:00:00.000Z",
+          "intervalDays": 70,
+          "stability": 70.49634964219634,
+          "difficulty": 4.030761121211959,
+          "easeFactor": 2.5,
+          "reps": 13,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card, long interval near mastery, good, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 20,
+          "stability": 20,
+          "difficulty": 4,
+          "easeFactor": 2.5,
+          "reps": 12,
+          "lapses": 0,
+          "lastReviewAt": "2026-07-17T12:00:00.000Z"
+        },
+        "grade": "good",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-10-16T12:00:00.000Z",
+          "intervalDays": 71,
+          "stability": 70.49634964219634,
+          "difficulty": 4.030761121211959,
+          "easeFactor": 2.5,
+          "reps": 13,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card, long interval near mastery, easy",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 20,
+          "stability": 20,
+          "difficulty": 4,
+          "easeFactor": 2.5,
+          "reps": 12,
+          "lapses": 0,
+          "lastReviewAt": "2026-07-17T12:00:00.000Z"
+        },
+        "grade": "easy",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2027-02-13T12:00:00.000Z",
+          "intervalDays": 191,
+          "stability": 191.00021014358686,
+          "difficulty": 2.990584461211958,
+          "easeFactor": 2.5,
+          "reps": 13,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card, long interval near mastery, easy, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 20,
+          "stability": 20,
+          "difficulty": 4,
+          "easeFactor": 2.5,
+          "reps": 12,
+          "lapses": 0,
+          "lastReviewAt": "2026-07-17T12:00:00.000Z"
+        },
+        "grade": "easy",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2027-02-16T12:00:00.000Z",
+          "intervalDays": 194,
+          "stability": 191.00021014358686,
+          "difficulty": 2.990584461211958,
+          "easeFactor": 2.5,
+          "reps": 13,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card, long interval near mastery, interval preview",
+      "fn": "previewIntervals",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 20,
+          "stability": 20,
+          "difficulty": 4,
+          "easeFactor": 2.5,
+          "reps": 12,
+          "lapses": 0,
+          "lastReviewAt": "2026-07-17T12:00:00.000Z"
+        },
+        "now": "2026-08-06T12:00:00.000Z"
+      },
+      "expected": {
+        "again": {
+          "dueInMs": 600000,
+          "label": "10m",
+          "unit": "min",
+          "value": 10
+        },
+        "hard": {
+          "dueInMs": 2592000000,
+          "label": "30d",
+          "unit": "day",
+          "value": 30
+        },
+        "good": {
+          "dueInMs": 6048000000,
+          "label": "2mo",
+          "unit": "month",
+          "value": 2
+        },
+        "easy": {
+          "dueInMs": 16502400000,
+          "label": "6mo",
+          "unit": "month",
+          "value": 6
+        }
+      }
+    },
+    {
+      "name": "review card at the mastery interval, again",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 40,
+          "stability": 60,
+          "difficulty": 3,
+          "easeFactor": 2.5,
+          "reps": 20,
+          "lapses": 0,
+          "lastReviewAt": "2026-06-27T12:00:00.000Z"
+        },
+        "grade": "again",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:10:00.000Z",
+          "intervalDays": 40,
+          "stability": 4.7428686815824275,
+          "difficulty": 5.134514441211959,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 1,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "review card at the mastery interval, again, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 40,
+          "stability": 60,
+          "difficulty": 3,
+          "easeFactor": 2.5,
+          "reps": 20,
+          "lapses": 0,
+          "lastReviewAt": "2026-06-27T12:00:00.000Z"
+        },
+        "grade": "again",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:10:00.000Z",
+          "intervalDays": 40,
+          "stability": 4.7428686815824275,
+          "difficulty": 5.134514441211959,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 1,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "review card at the mastery interval, hard",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 40,
+          "stability": 60,
+          "difficulty": 3,
+          "easeFactor": 2.5,
+          "reps": 20,
+          "lapses": 0,
+          "lastReviewAt": "2026-06-27T12:00:00.000Z"
+        },
+        "grade": "hard",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-10-26T12:00:00.000Z",
+          "intervalDays": 81,
+          "stability": 81.01856854116667,
+          "difficulty": 4.094337781211959,
+          "easeFactor": 2.5,
+          "reps": 21,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card at the mastery interval, hard, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 40,
+          "stability": 60,
+          "difficulty": 3,
+          "easeFactor": 2.5,
+          "reps": 20,
+          "lapses": 0,
+          "lastReviewAt": "2026-06-27T12:00:00.000Z"
+        },
+        "grade": "hard",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-10-27T12:00:00.000Z",
+          "intervalDays": 82,
+          "stability": 81.01856854116667,
+          "difficulty": 4.094337781211959,
+          "easeFactor": 2.5,
+          "reps": 21,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card at the mastery interval, good",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 40,
+          "stability": 60,
+          "difficulty": 3,
+          "easeFactor": 2.5,
+          "reps": 20,
+          "lapses": 0,
+          "lastReviewAt": "2026-06-27T12:00:00.000Z"
+        },
+        "grade": "good",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2027-01-13T12:00:00.000Z",
+          "intervalDays": 160,
+          "stability": 160.47579885975858,
+          "difficulty": 3.0541611212119584,
+          "easeFactor": 2.5,
+          "reps": 21,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card at the mastery interval, good, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 40,
+          "stability": 60,
+          "difficulty": 3,
+          "easeFactor": 2.5,
+          "reps": 20,
+          "lapses": 0,
+          "lastReviewAt": "2026-06-27T12:00:00.000Z"
+        },
+        "grade": "good",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2027-01-16T12:00:00.000Z",
+          "intervalDays": 163,
+          "stability": 160.47579885975858,
+          "difficulty": 3.0541611212119584,
+          "easeFactor": 2.5,
+          "reps": 21,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card at the mastery interval, easy",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 40,
+          "stability": 60,
+          "difficulty": 3,
+          "easeFactor": 2.5,
+          "reps": 20,
+          "lapses": 0,
+          "lastReviewAt": "2026-06-27T12:00:00.000Z"
+        },
+        "grade": "easy",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2027-09-05T12:00:00.000Z",
+          "intervalDays": 395,
+          "stability": 394.81897549964896,
+          "difficulty": 2.0139844612119586,
+          "easeFactor": 2.5,
+          "reps": 21,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card at the mastery interval, easy, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 40,
+          "stability": 60,
+          "difficulty": 3,
+          "easeFactor": 2.5,
+          "reps": 20,
+          "lapses": 0,
+          "lastReviewAt": "2026-06-27T12:00:00.000Z"
+        },
+        "grade": "easy",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2027-09-12T12:00:00.000Z",
+          "intervalDays": 402,
+          "stability": 394.81897549964896,
+          "difficulty": 2.0139844612119586,
+          "easeFactor": 2.5,
+          "reps": 21,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card at the mastery interval, interval preview",
+      "fn": "previewIntervals",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 40,
+          "stability": 60,
+          "difficulty": 3,
+          "easeFactor": 2.5,
+          "reps": 20,
+          "lapses": 0,
+          "lastReviewAt": "2026-06-27T12:00:00.000Z"
+        },
+        "now": "2026-08-06T12:00:00.000Z"
+      },
+      "expected": {
+        "again": {
+          "dueInMs": 600000,
+          "label": "10m",
+          "unit": "min",
+          "value": 10
+        },
+        "hard": {
+          "dueInMs": 6998400000,
+          "label": "3mo",
+          "unit": "month",
+          "value": 3
+        },
+        "good": {
+          "dueInMs": 13824000000,
+          "label": "5mo",
+          "unit": "month",
+          "value": 5
+        },
+        "easy": {
+          "dueInMs": 34128000000,
+          "label": "1.1y",
+          "unit": "year",
+          "value": 1.1
+        }
+      }
+    },
+    {
+      "name": "relearning card, again",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0.007,
+          "stability": 1.5,
+          "difficulty": 7,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 3,
+          "lastReviewAt": "2026-08-06T11:50:00.000Z"
+        },
+        "grade": "again",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:10:00.000Z",
+          "intervalDays": 0.007,
+          "stability": 1.5,
+          "difficulty": 7,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 3,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "relearning card, again, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0.007,
+          "stability": 1.5,
+          "difficulty": 7,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 3,
+          "lastReviewAt": "2026-08-06T11:50:00.000Z"
+        },
+        "grade": "again",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:10:00.000Z",
+          "intervalDays": 0.007,
+          "stability": 1.5,
+          "difficulty": 7,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 3,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "relearning card, hard",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0.007,
+          "stability": 1.5,
+          "difficulty": 7,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 3,
+          "lastReviewAt": "2026-08-06T11:50:00.000Z"
+        },
+        "grade": "hard",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:10:00.000Z",
+          "intervalDays": 0.007,
+          "stability": 1.5,
+          "difficulty": 7,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 3,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "relearning card, hard, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0.007,
+          "stability": 1.5,
+          "difficulty": 7,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 3,
+          "lastReviewAt": "2026-08-06T11:50:00.000Z"
+        },
+        "grade": "hard",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:10:00.000Z",
+          "intervalDays": 0.007,
+          "stability": 1.5,
+          "difficulty": 7,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 3,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "relearning card, good",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0.007,
+          "stability": 1.5,
+          "difficulty": 7,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 3,
+          "lastReviewAt": "2026-08-06T11:50:00.000Z"
+        },
+        "grade": "good",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-08T12:00:00.000Z",
+          "intervalDays": 2,
+          "stability": 1.5,
+          "difficulty": 7,
+          "easeFactor": 2.5,
+          "reps": 1,
+          "lapses": 3,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "relearning card, good, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0.007,
+          "stability": 1.5,
+          "difficulty": 7,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 3,
+          "lastReviewAt": "2026-08-06T11:50:00.000Z"
+        },
+        "grade": "good",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-08T12:00:00.000Z",
+          "intervalDays": 2,
+          "stability": 1.5,
+          "difficulty": 7,
+          "easeFactor": 2.5,
+          "reps": 1,
+          "lapses": 3,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "relearning card, easy",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0.007,
+          "stability": 1.5,
+          "difficulty": 7,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 3,
+          "lastReviewAt": "2026-08-06T11:50:00.000Z"
+        },
+        "grade": "easy",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-08T12:00:00.000Z",
+          "intervalDays": 2,
+          "stability": 1.5,
+          "difficulty": 7,
+          "easeFactor": 2.5,
+          "reps": 1,
+          "lapses": 3,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "relearning card, easy, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0.007,
+          "stability": 1.5,
+          "difficulty": 7,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 3,
+          "lastReviewAt": "2026-08-06T11:50:00.000Z"
+        },
+        "grade": "easy",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-08T12:00:00.000Z",
+          "intervalDays": 2,
+          "stability": 1.5,
+          "difficulty": 7,
+          "easeFactor": 2.5,
+          "reps": 1,
+          "lapses": 3,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "relearning card, interval preview",
+      "fn": "previewIntervals",
+      "input": {
+        "card": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0.007,
+          "stability": 1.5,
+          "difficulty": 7,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 3,
+          "lastReviewAt": "2026-08-06T11:50:00.000Z"
+        },
+        "now": "2026-08-06T12:00:00.000Z"
+      },
+      "expected": {
+        "again": {
+          "dueInMs": 600000,
+          "label": "10m",
+          "unit": "min",
+          "value": 10
+        },
+        "hard": {
+          "dueInMs": 600000,
+          "label": "10m",
+          "unit": "min",
+          "value": 10
+        },
+        "good": {
+          "dueInMs": 172800000,
+          "label": "2d",
+          "unit": "day",
+          "value": 2
+        },
+        "easy": {
+          "dueInMs": 172800000,
+          "label": "2d",
+          "unit": "day",
+          "value": 2
+        }
+      }
+    },
+    {
+      "name": "review card one lapse below the leech threshold, again",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 6,
+          "stability": 6,
+          "difficulty": 8,
+          "easeFactor": 2.5,
+          "reps": 9,
+          "lapses": 7,
+          "lastReviewAt": "2026-07-31T12:00:00.000Z"
+        },
+        "grade": "again",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:10:00.000Z",
+          "intervalDays": 6,
+          "stability": 1.5550456217404074,
+          "difficulty": 10,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 8,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": true,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "review card one lapse below the leech threshold, again, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 6,
+          "stability": 6,
+          "difficulty": 8,
+          "easeFactor": 2.5,
+          "reps": 9,
+          "lapses": 7,
+          "lastReviewAt": "2026-07-31T12:00:00.000Z"
+        },
+        "grade": "again",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:10:00.000Z",
+          "intervalDays": 6,
+          "stability": 1.5550456217404074,
+          "difficulty": 10,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 8,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": true,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "review card one lapse below the leech threshold, hard",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 6,
+          "stability": 6,
+          "difficulty": 8,
+          "easeFactor": 2.5,
+          "reps": 9,
+          "lapses": 7,
+          "lastReviewAt": "2026-07-31T12:00:00.000Z"
+        },
+        "grade": "hard",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-13T12:00:00.000Z",
+          "intervalDays": 7,
+          "stability": 7.27446472434125,
+          "difficulty": 8.977337781211958,
+          "easeFactor": 2.5,
+          "reps": 10,
+          "lapses": 7,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "review card one lapse below the leech threshold, hard, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 6,
+          "stability": 6,
+          "difficulty": 8,
+          "easeFactor": 2.5,
+          "reps": 9,
+          "lapses": 7,
+          "lastReviewAt": "2026-07-31T12:00:00.000Z"
+        },
+        "grade": "hard",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-13T12:00:00.000Z",
+          "intervalDays": 7,
+          "stability": 7.27446472434125,
+          "difficulty": 8.977337781211958,
+          "easeFactor": 2.5,
+          "reps": 10,
+          "lapses": 7,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "review card one lapse below the leech threshold, good",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 6,
+          "stability": 6,
+          "difficulty": 8,
+          "easeFactor": 2.5,
+          "reps": 9,
+          "lapses": 7,
+          "lastReviewAt": "2026-07-31T12:00:00.000Z"
+        },
+        "grade": "good",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-20T12:00:00.000Z",
+          "intervalDays": 14,
+          "stability": 14.017750136032149,
+          "difficulty": 7.937161121211958,
+          "easeFactor": 2.5,
+          "reps": 10,
+          "lapses": 7,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "review card one lapse below the leech threshold, good, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 6,
+          "stability": 6,
+          "difficulty": 8,
+          "easeFactor": 2.5,
+          "reps": 9,
+          "lapses": 7,
+          "lastReviewAt": "2026-07-31T12:00:00.000Z"
+        },
+        "grade": "good",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-20T12:00:00.000Z",
+          "intervalDays": 14,
+          "stability": 14.017750136032149,
+          "difficulty": 7.937161121211958,
+          "easeFactor": 2.5,
+          "reps": 10,
+          "lapses": 7,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "review card one lapse below the leech threshold, easy",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 6,
+          "stability": 6,
+          "difficulty": 8,
+          "easeFactor": 2.5,
+          "reps": 9,
+          "lapses": 7,
+          "lastReviewAt": "2026-07-31T12:00:00.000Z"
+        },
+        "grade": "easy",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-09-13T12:00:00.000Z",
+          "intervalDays": 38,
+          "stability": 37.648469510705276,
+          "difficulty": 6.896984461211958,
+          "easeFactor": 2.5,
+          "reps": 10,
+          "lapses": 7,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card one lapse below the leech threshold, easy, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 6,
+          "stability": 6,
+          "difficulty": 8,
+          "easeFactor": 2.5,
+          "reps": 9,
+          "lapses": 7,
+          "lastReviewAt": "2026-07-31T12:00:00.000Z"
+        },
+        "grade": "easy",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-09-14T12:00:00.000Z",
+          "intervalDays": 39,
+          "stability": 37.648469510705276,
+          "difficulty": 6.896984461211958,
+          "easeFactor": 2.5,
+          "reps": 10,
+          "lapses": 7,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card one lapse below the leech threshold, interval preview",
+      "fn": "previewIntervals",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 6,
+          "stability": 6,
+          "difficulty": 8,
+          "easeFactor": 2.5,
+          "reps": 9,
+          "lapses": 7,
+          "lastReviewAt": "2026-07-31T12:00:00.000Z"
+        },
+        "now": "2026-08-06T12:00:00.000Z"
+      },
+      "expected": {
+        "again": {
+          "dueInMs": 600000,
+          "label": "10m",
+          "unit": "min",
+          "value": 10
+        },
+        "hard": {
+          "dueInMs": 604800000,
+          "label": "7d",
+          "unit": "day",
+          "value": 7
+        },
+        "good": {
+          "dueInMs": 1209600000,
+          "label": "14d",
+          "unit": "day",
+          "value": 14
+        },
+        "easy": {
+          "dueInMs": 3283200000,
+          "label": "1mo",
+          "unit": "month",
+          "value": 1
+        }
+      }
+    },
+    {
+      "name": "review card at an extreme interval, again",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 30000,
+          "stability": 30000,
+          "difficulty": 2,
+          "easeFactor": 2.5,
+          "reps": 60,
+          "lapses": 0,
+          "lastReviewAt": "2020-01-01T00:00:00.000Z"
+        },
+        "grade": "again",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:10:00.000Z",
+          "intervalDays": 30000,
+          "stability": 36.14952989361377,
+          "difficulty": 4.157914441211958,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 1,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "review card at an extreme interval, again, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 30000,
+          "stability": 30000,
+          "difficulty": 2,
+          "easeFactor": 2.5,
+          "reps": 60,
+          "lapses": 0,
+          "lastReviewAt": "2020-01-01T00:00:00.000Z"
+        },
+        "grade": "again",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "relearning",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:10:00.000Z",
+          "intervalDays": 30000,
+          "stability": 36.14952989361377,
+          "difficulty": 4.157914441211958,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 1,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "review card at an extreme interval, hard",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 30000,
+          "stability": 30000,
+          "difficulty": 2,
+          "easeFactor": 2.5,
+          "reps": 60,
+          "lapses": 0,
+          "lastReviewAt": "2020-01-01T00:00:00.000Z"
+        },
+        "grade": "hard",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2110-05-07T12:00:00.000Z",
+          "intervalDays": 30589,
+          "stability": 30589.296114041954,
+          "difficulty": 3.117737781211958,
+          "easeFactor": 2.5,
+          "reps": 61,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card at an extreme interval, hard, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 30000,
+          "stability": 30000,
+          "difficulty": 2,
+          "easeFactor": 2.5,
+          "reps": 60,
+          "lapses": 0,
+          "lastReviewAt": "2020-01-01T00:00:00.000Z"
+        },
+        "grade": "hard",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2111-10-25T12:00:00.000Z",
+          "intervalDays": 31125,
+          "stability": 30589.296114041954,
+          "difficulty": 3.117737781211958,
+          "easeFactor": 2.5,
+          "reps": 61,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card at an extreme interval, good",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 30000,
+          "stability": 30000,
+          "difficulty": 2,
+          "easeFactor": 2.5,
+          "reps": 60,
+          "lapses": 0,
+          "lastReviewAt": "2020-01-01T00:00:00.000Z"
+        },
+        "grade": "good",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2116-04-27T12:00:00.000Z",
+          "intervalDays": 32771,
+          "stability": 32771.342424792245,
+          "difficulty": 2.0775611212119585,
+          "easeFactor": 2.5,
+          "reps": 61,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card at an extreme interval, good, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 30000,
+          "stability": 30000,
+          "difficulty": 2,
+          "easeFactor": 2.5,
+          "reps": 60,
+          "lapses": 0,
+          "lastReviewAt": "2020-01-01T00:00:00.000Z"
+        },
+        "grade": "good",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2117-11-22T12:00:00.000Z",
+          "intervalDays": 33345,
+          "stability": 32771.342424792245,
+          "difficulty": 2.0775611212119585,
+          "easeFactor": 2.5,
+          "reps": 61,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card at an extreme interval, easy",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 30000,
+          "stability": 30000,
+          "difficulty": 2,
+          "easeFactor": 2.5,
+          "reps": 60,
+          "lapses": 0,
+          "lastReviewAt": "2020-01-01T00:00:00.000Z"
+        },
+        "grade": "easy",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2126-07-13T12:00:00.000Z",
+          "intervalDays": 36500,
+          "stability": 39118.03309371412,
+          "difficulty": 1.0373844612119583,
+          "easeFactor": 2.5,
+          "reps": 61,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card at an extreme interval, easy, seeded",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 30000,
+          "stability": 30000,
+          "difficulty": 2,
+          "easeFactor": 2.5,
+          "reps": 60,
+          "lapses": 0,
+          "lastReviewAt": "2020-01-01T00:00:00.000Z"
+        },
+        "grade": "easy",
+        "now": "2026-08-06T12:00:00.000Z",
+        "fuzzSeed": "card-abc-123"
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2126-07-13T12:00:00.000Z",
+          "intervalDays": 36500,
+          "stability": 39118.03309371412,
+          "difficulty": 1.0373844612119583,
+          "easeFactor": 2.5,
+          "reps": 61,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T12:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": true
+      }
+    },
+    {
+      "name": "review card at an extreme interval, interval preview",
+      "fn": "previewIntervals",
+      "input": {
+        "card": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 30000,
+          "stability": 30000,
+          "difficulty": 2,
+          "easeFactor": 2.5,
+          "reps": 60,
+          "lapses": 0,
+          "lastReviewAt": "2020-01-01T00:00:00.000Z"
+        },
+        "now": "2026-08-06T12:00:00.000Z"
+      },
+      "expected": {
+        "again": {
+          "dueInMs": 600000,
+          "label": "10m",
+          "unit": "min",
+          "value": 10
+        },
+        "hard": {
+          "dueInMs": 2642889600000,
+          "label": "83.7y",
+          "unit": "year",
+          "value": 83.7
+        },
+        "good": {
+          "dueInMs": 2831414400000,
+          "label": "89.7y",
+          "unit": "year",
+          "value": 89.7
+        },
+        "easy": {
+          "dueInMs": 3153600000000,
+          "label": "99.9y",
+          "unit": "year",
+          "value": 99.9
+        }
+      }
+    },
+    {
+      "name": "day boundary at 2026-08-06T23:59:59.000Z",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "learning",
+          "stepIndex": 1,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "good",
+        "now": "2026-08-06T23:59:59.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-09T23:59:59.000Z",
+          "intervalDays": 3,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 1,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-06T23:59:59.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "day boundary at 2026-08-07T00:00:01.000Z",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "learning",
+          "stepIndex": 1,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "good",
+        "now": "2026-08-07T00:00:01.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-08-10T00:00:01.000Z",
+          "intervalDays": 3,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 1,
+          "lapses": 0,
+          "lastReviewAt": "2026-08-07T00:00:01.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "day boundary at 2026-12-31T23:00:00.000Z",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "learning",
+          "stepIndex": 1,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "good",
+        "now": "2026-12-31T23:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2027-01-03T23:00:00.000Z",
+          "intervalDays": 3,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 1,
+          "lapses": 0,
+          "lastReviewAt": "2026-12-31T23:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    },
+    {
+      "name": "day boundary at 2026-01-01T01:00:00.000Z",
+      "fn": "scheduleReview",
+      "input": {
+        "card": {
+          "state": "learning",
+          "stepIndex": 1,
+          "due": "2026-08-06T12:00:00.000Z",
+          "intervalDays": 0,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 0,
+          "lapses": 0,
+          "lastReviewAt": null
+        },
+        "grade": "good",
+        "now": "2026-01-01T01:00:00.000Z",
+        "fuzzSeed": null
+      },
+      "expected": {
+        "next": {
+          "state": "review",
+          "stepIndex": 0,
+          "due": "2026-01-04T01:00:00.000Z",
+          "intervalDays": 3,
+          "stability": 3,
+          "difficulty": 5,
+          "easeFactor": 2.5,
+          "reps": 1,
+          "lapses": 0,
+          "lastReviewAt": "2026-01-01T01:00:00.000Z"
+        },
+        "leechTriggered": false,
+        "reachedMasteryInterval": false
+      }
+    }
+  ]
+}

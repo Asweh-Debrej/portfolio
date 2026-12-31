@@ -1,68 +1,156 @@
 ---
 title: "SPBE Maturity Toolkit"
+name: "SPBE Toolkit"
 slug: "spbe-maturity-toolkit"
 year: 2026
-role: "Solo Developer & Researcher"
-stack: ["Next.js 15", "React 19", "TypeScript", "Turborepo", "pnpm", "shadcn/ui", "Tailwind", "Prisma 5", "PostgreSQL 16", "MinIO", "NextAuth v5", "Vitest", "Playwright", "Docker", "Dokploy"]
-summary: "Web platform for assessing software process maturity in Indonesian government agencies, with a computed rating engine and multi-assessor reconciliation."
-tags: ["government", "assessment", "full-stack", "research"]
-featured: true
-links:
-  - { label: "Live", href: "https://spbe.asweh.com" }
+rank: 4
+accent: "#00a565"
+what: "Software maturity rating"
+lead: "It turns a checklist of evidence into a level from 1 to 5 and a list of what is missing. Made for government agencies that have to rate their own software work."
+stage: "Research prototype"
+status: "Research prototype. No agency has finished an assessment with it yet."
+role: "Researcher and developer"
+part: "On my own"
+audience: "Government"
+summary: "Assessment platform for software process maturity in Indonesian government agencies. Levels are computed from a checklist of evidence, with the gaps listed."
+stack: ["Next.js", "React", "TypeScript", "Turborepo", "Prisma", "PostgreSQL", "MinIO", "Vitest", "Playwright", "Docker"]
+tags: ["government", "process maturity", "assessment", "research"]
+relation: "Also for government"
+related: ["in-jabar-auditor", "ihcd"]
 ---
 
-# SPBE Maturity Toolkit
+import { Evidence } from "@/components/instruments/Evidence";
+import { MaturityBoard } from "@/components/instruments/MaturityBoard";
 
-## Problem
+<Evidence />
 
-Indonesian government agencies are assessed on SPBE maturity, but the
-assessment itself is usually done in a spreadsheet. Spreadsheets let an
-assessor type a rating directly, offer no way to attach evidence to the claim,
-and give no signal when two assessors disagree. The result is a number nobody
-can audit and nobody can reproduce.
+<Intro />
 
-This is the applied half of my master's thesis: the framework needed a tool
-before anyone could actually run it in the field.
+## The checklist
 
-## What I built
+SPBE is Indonesia’s programme for digital government, and agencies have to rate themselves on it. The official criteria describe each level in general terms, so two people can read the same papers and come to different levels.
 
-A web platform where an assessment is a workflow, not a document.
+The toolkit asks about evidence instead. There are 256 items, and each has a written rule for met, partly met and not met. The level is calculated from the marks.
 
-- **Three roles with hard separation of duties.** The researcher creates
-  assessments and assigns them but cannot fill in a checklist; the assessor
-  fills in the checklist with evidence and submits; the reviewer consolidates
-  and finalizes but never fills anything in. Nobody can rate their own work.
-- **A lifecycle**, `DRAFT` to `IN_REVIEW` to `FINALIZED` to `ARCHIVED`, so a
-  finalized rating is frozen and traceable rather than editable in place.
-- **Computed ratings only.** N/P/L/F is always the output of the assessment
-  engine. There is no field anywhere in the product that lets a human type a
-  rating in.
-- **Multi-assessor reconciliation** under a single `KAPPA_REVIEW` policy, with
-  Cohen and Gwet agreement statistics surfacing exactly where two assessors
-  diverged, plus a robustness module and Monte Carlo uncertainty so a result
-  reports its own confidence.
+<Detail
+  name="toolkit-why"
+  alt="The rating of one cell, P, with the reason: 50 percent from three items. All three are marked S, partly met, each with the rule that applied."
+  whole="toolkit-cells"
+>
+  The three items from above in the app. “Kenapa P?”, why P: up to 50% counts as partly achieved.
+</Detail>
 
-## Outcomes
+<Beside
+  flip
+  figure={
+    <Detail
+      name="toolkit-item"
+      alt="An item marked as critical: test records for the main components. It is met, with a note and a PDF attached."
+      whole="toolkit-checklist"
+      wholeAlt="Checklist for testing. Each item has buttons for met, partly met and not met, with room for a note and a file."
+    />
+  }
+>
 
-- Live at [spbe.asweh.com](https://spbe.asweh.com), self-hosted on
-  Dokploy, seeded with three demo agencies at different maturity levels so the
-  full researcher to assessor to reviewer flow can be walked end to end.
-- Serves as the instrument for the thesis validation study, replacing the
-  conceptual spreadsheet that preceded it.
+### Evidence on file
 
-## Tech highlights
+Every item says what it is there for and gives an example. An assessor can add a note and attach the document.
 
-- **The engine is a pure package.** `@spbe-mt/engine` is TypeScript with zero
-  side effects, a faithful port of the Python calculator that defines the
-  scoring rules in the research repo. Keeping it dependency-free is what makes
-  the scoring testable in isolation and impossible to bypass from the UI.
-- **A parity gate in CI.** Every build runs both sides: the Python self-test
-  (15 capability, 11 staging, 3 integration cases) and the TypeScript suite
-  against committed JSON fixtures. Any domain-logic change that lands on one
-  side without the other fails the build. This is the guard that stops the
-  shipped tool from quietly drifting away from the thesis it implements.
-- **Server actions instead of a separate API.** One deployable, no duplicated
-  validation layer, and authorization enforced centrally through a single
-  capability check rather than scattered across route handlers.
-- **Unauthorized access redirects rather than dead-ends**, so a role that
-  wanders into the wrong page lands back on its dashboard with an explanation.
+Fourteen items are marked “Kritikal”, critical. They only count as met with a file attached. While one is not met, good marks on the others cannot make up for it.
+
+</Beside>
+
+<Band>
+
+## The weakest core area
+
+<MaturityBoard />
+
+</Band>
+
+Each of the thirteen areas of software work gets its own level this way. For its own level, an agency needs a minimum in all of them. The invented agency here plans well and keeps its versions in order, and an average would hide that it hardly tests.
+
+<Detail
+  name="toolkit-failed"
+  alt="Failed condition: for level 3, the lowest core area is still at 1 and all of them have to reach 2."
+  whole="toolkit-gaps"
+  wholeAlt="Two conditions met, one failed, and a list of thirteen areas sorted by gap with testing at the top."
+>
+  “Syarat gagal”, the condition that failed. Below it, the app lists the gaps of all areas, the heaviest first.
+</Detail>
+
+## Assessors who disagree
+
+Several people can fill in the same checklist. In this example three did, and they marked 52 of the 256 items differently. A reviewer sees those items side by side before the result becomes final.
+
+The app also works out how much depends on them. It draws the disputed marks again 2,000 times and counts the levels that come out.
+
+<Detail
+  name="toolkit-doubts"
+  alt="Bars for the levels after 2,000 draws: level 2 in 67 percent, level 3 in 33 percent, all others none."
+  whole="toolkit-doubt"
+  wholeAlt="Uncertainty panel with the bars for each level and a table of the items that decide the most."
+>
+  Two draws out of three end at level 2, the others at 3. Only one disputed item can change the level by itself: the numbered test cases from the top of this page.
+</Detail>
+
+## Roles and records
+
+- Setting up an assessment, filling it in and reviewing it are three separate roles.
+- The same marks always give the same level.
+- Every change is logged, and the log shows when an entry was altered later.
+
+## The prototype in my study
+
+The toolkit covers 8 of the 47 indicators that SPBE is made of. Its result is an estimate for an agency’s own use, not an official score.
+
+About a dozen people used it in my study. Seven of them rated how easy it was, and the average came to 60.7 out of 100, short of the 68 I had aimed for.
+
+## My part
+
+I designed and built the toolkit on my own between May and July 2026, with AI agents on the code. It puts the method of [my master’s thesis](/projects/spbe-maturity-thesis/) to work, and the thesis tests whether people agree more when they use it.
+
+## All screens
+
+Version 0.1.0 with an invented agency.
+
+<Screens
+  shots={[
+    {
+      tab: "Checklist",
+      name: "toolkit-checklist",
+      alt: "Checklist for testing. Each item has buttons for met, partly met and not met, with room for a note and a file.",
+      text: "The checklist for testing, with the level so far on the left.",
+    },
+    {
+      tab: "Cells",
+      name: "toolkit-cells",
+      alt: "A table of 117 coloured cells, thirteen areas by nine attributes. One cell is open and explains its rating.",
+      text: "Thirteen areas by nine attributes. An open cell shows the marks behind its letter.",
+    },
+    {
+      tab: "Result",
+      name: "toolkit-result",
+      alt: "Result page: level 2 with the reason in one sentence, and a radar chart of the thirteen areas with testing at level 1.",
+      text: "The level with its reason. The weighted average is there too, with a note that it is not used.",
+    },
+    {
+      tab: "Gaps",
+      name: "toolkit-gaps",
+      alt: "List of thirteen areas sorted by gap. Verification and validation is first, two levels below its target.",
+      text: "What the agency would have to work on.",
+    },
+    {
+      tab: "Review",
+      name: "toolkit-review",
+      alt: "Review page listing 52 items on which three assessors gave different answers.",
+      text: "The reviewer’s page with the marks of all three assessors.",
+    },
+    {
+      tab: "Uncertainty",
+      name: "toolkit-doubt",
+      alt: "Uncertainty panel: in 2,000 simulated runs the result is level 2 in 67 percent and level 3 in 33 percent.",
+      text: "What the disputed items could change.",
+    },
+  ]}
+/>

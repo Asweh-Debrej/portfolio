@@ -1,125 +1,73 @@
 /**
- * User-facing settings: theme, wallpaper, sound, accent.
+ * The colour the desk is painted, persisted under `aan:settings`.
  *
- * Persisted under `aan:settings` so the pre-paint script in `app/layout.tsx`
- * can read theme synchronously to avoid FOUC. Don't rename the key without
- * updating that script too.
+ * `null` means the visitor has not chosen: yellow by day, night when the system
+ * asks for dark. The script in `lib/boot.ts` reads the same key before the first
+ * paint, so a change here has to be made there too.
  */
 
 import { create } from "zustand";
-import { persist, createJSONStorage } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
 
-export type Theme = "light" | "dark";
-export type WallpaperId = "aurora" | "sunset" | "forest";
+export const PAINTS = ["yellow", "pink", "sky", "mint", "night"] as const;
+export type Paint = (typeof PAINTS)[number];
 
-export const WALLPAPERS: { id: WallpaperId; name: string }[] = [
-  { id: "aurora", name: "Aurora" },
-  { id: "sunset", name: "Sunset" },
-  { id: "forest", name: "Forest" },
-];
+/** Field colours, for the browser's own bars. The style sheet has the same values. */
+export const FIELD: Record<Paint, string> = {
+  yellow: "#ffd01f",
+  pink: "#ffb0d0",
+  sky: "#a5d8ff",
+  mint: "#9ff0cf",
+  night: "#17140d",
+};
+
+interface SettingsStore {
+  paint: Paint | null;
+  setPaint: (paint: Paint) => void;
+}
+
+export const systemPaint = (): Paint =>
+  window.matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "yellow";
+
+export function applyPaint(choice: Paint | null) {
+  if (typeof document === "undefined") return;
+  const paint = choice ?? systemPaint();
+  document.documentElement.dataset.paint = paint;
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+    meta.setAttribute("content", FIELD[paint]);
+  }
+}
+
+const isPaint = (v: unknown): v is Paint => PAINTS.includes(v as Paint);
 
 /**
- * A position on the desktop icon grid. Cells are 88 px wide (icon = 80 px +
- * 8 px gap) and 100 px tall.
+ * Versions 1 and 2 stored a light or dark theme. Version 1 wrote "light" for
+ * everyone, so only its "dark" says what a visitor wanted.
  */
-export interface DesktopIconPos {
-  col: number;
-  row: number;
+export function migrateSettings(persisted: unknown, version: number): { paint: Paint | null } {
+  const old = persisted as { theme?: unknown; paint?: unknown } | null;
+  if (version >= 3) return { paint: isPaint(old?.paint) ? old.paint : null };
+  if (old?.theme === "dark") return { paint: "night" };
+  return { paint: old?.theme === "light" && version === 2 ? "yellow" : null };
 }
-
-export interface SettingsStore {
-  theme: Theme;
-  wallpaper: WallpaperId;
-  soundEnabled: boolean;
-  parallaxEnabled: boolean;
-  hasSeenBoot: boolean;
-  /**
-   * User-arranged positions on the desktop grid, keyed by app id. Missing
-   * entries fall back to the natural order in `listDesktopShortcuts()`.
-   */
-  desktopIconPositions: Record<string, DesktopIconPos>;
-  hydrated: boolean;
-
-  setTheme: (t: Theme) => void;
-  toggleTheme: () => void;
-  setWallpaper: (w: WallpaperId) => void;
-  setSoundEnabled: (v: boolean) => void;
-  setParallaxEnabled: (v: boolean) => void;
-  markBootSeen: () => void;
-  setIconPosition: (id: string, pos: DesktopIconPos) => void;
-  setIconPositions: (positions: Record<string, DesktopIconPos>) => void;
-  resetIconPositions: () => void;
-  reset: () => void;
-  _markHydrated: () => void;
-}
-
-const DEFAULTS = {
-  theme: "light" as Theme,
-  wallpaper: "aurora" as WallpaperId,
-  soundEnabled: false,
-  parallaxEnabled: true,
-  hasSeenBoot: false,
-  desktopIconPositions: {} as Record<string, DesktopIconPos>,
-};
 
 export const useSettingsStore = create<SettingsStore>()(
   persist(
     (set) => ({
-      ...DEFAULTS,
-      hydrated: false,
-      setTheme: (t) => {
-        set({ theme: t });
-        applyThemeClass(t);
+      paint: null,
+      setPaint: (paint) => {
+        set({ paint });
+        applyPaint(paint);
       },
-      toggleTheme: () => {
-        let next: Theme = "light";
-        set((s) => {
-          next = s.theme === "light" ? "dark" : "light";
-          return { theme: next };
-        });
-        applyThemeClass(next);
-      },
-      setWallpaper: (w) => set({ wallpaper: w }),
-      setSoundEnabled: (v) => set({ soundEnabled: v }),
-      setParallaxEnabled: (v) => set({ parallaxEnabled: v }),
-      markBootSeen: () => set({ hasSeenBoot: true }),
-      setIconPosition: (id, pos) =>
-        set((s) => ({
-          desktopIconPositions: { ...s.desktopIconPositions, [id]: pos },
-        })),
-      setIconPositions: (positions) =>
-        set((s) => ({
-          desktopIconPositions: { ...s.desktopIconPositions, ...positions },
-        })),
-      resetIconPositions: () => set({ desktopIconPositions: {} }),
-      reset: () => {
-        set({ ...DEFAULTS, hydrated: true });
-        applyThemeClass(DEFAULTS.theme);
-      },
-      _markHydrated: () => set({ hydrated: true }),
     }),
     {
       name: "aan:settings",
-      version: 1,
+      version: 3,
+      skipHydration: true,
       storage: createJSONStorage(() => localStorage),
-      partialize: (state) => ({
-        theme: state.theme,
-        wallpaper: state.wallpaper,
-        soundEnabled: state.soundEnabled,
-        parallaxEnabled: state.parallaxEnabled,
-        hasSeenBoot: state.hasSeenBoot,
-        desktopIconPositions: state.desktopIconPositions,
-      }),
-      onRehydrateStorage: () => (state) => {
-        if (!state) return;
-        applyThemeClass(state.theme);
-        state._markHydrated();
-      },
+      partialize: ({ paint }) => ({ paint }),
+      migrate: migrateSettings,
+      onRehydrateStorage: () => (state) => applyPaint(state?.paint ?? null),
     },
   ),
 );
-
-function applyThemeClass(theme: Theme) {
-  if (typeof document === "undefined") return;
-  document.documentElement.classList.toggle("dark", theme === "dark");
-}

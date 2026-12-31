@@ -1,49 +1,95 @@
 ---
-title: "IHCD, HR & Competency Platform"
+title: "IHCD"
+name: "IHCD"
 slug: "ihcd"
 year: 2024
-role: "Solo Full-stack Developer"
-stack: ["Next.js", "HeroUI", "ApexCharts", "Framer Motion", "Express", "MongoDB", "Mongoose", "JWT"]
-summary: "HR, training, and competency management platform for Inspektorat Daerah Provinsi Jawa Barat IRBAN IV, 11-month solo build."
-tags: ["hr-tech", "government", "full-stack", "solo-project"]
-featured: false
+rank: 14
+accent: "#2457ff"
+what: "Staff training and skills"
+lead: "Links each job at a provincial inspectorate to the competencies it needs, and to the training that builds them."
+stage: "Prototype, 2024"
+status: "Internship project. A prototype that never ran on real staff data."
+role: "Full-stack developer, internship"
+part: "On my own"
+audience: "Government"
+summary: "Prototype for the West Java inspectorate that links jobs, competency standards and training, built during an internship in 2024."
+stack: ["Next.js", "NextUI", "ApexCharts", "Express", "MongoDB", "JWT"]
+tags: ["government", "training", "full-stack"]
+relation: "For the same inspectorate"
+related: ["in-jabar-auditor"]
 ---
 
-# IHCD, HR & Competency Platform
+import { OneTraining } from "@/components/instruments/OneTraining";
 
-## Problem
+<OneTraining />
 
-Inspektorat IRBAN IV needed a dedicated tool to manage auditor competency
-development, training schedules, and performance reporting, separate from
-the audit workflow itself, but for the same client.
+<Intro />
 
-## What I built
+## From a job to a training
 
-Full stack, solo, **125 commits between January and September 2024**:
+A job at the inspectorate asks for certain competencies, each at a level from 1 to 5. IHCD keeps jobs, competencies, training and staff together, so the personnel office can see which training builds what a job asks for, and who has had it. The office also approves requests for training or turns them down.
 
-- **Frontend** with Next.js + HeroUI, ApexCharts dashboards across multiple
-  chart types, and Framer Motion for the dashboard's micro-interactions.
-- **Backend** with Express + MongoDB, structured into modular domains
-  (users, training, certification, competency) so future features can land
-  without rewiring the core.
-- **JWT** authentication shared with the broader Inspektorat tooling
-  approach.
+<Beside
+  figure={
+    <Detail
+      name="ihcd-linked"
+      alt="Status of a training, finished, above the list of its three related competencies."
+      whole="ihcd-training"
+      wholeAlt="One person’s training: one recommended, one under way and one finished. The finished one, on risk-based audits, took five days and is linked to three competencies."
+    >
+      “Selesai”, finished. The related competencies are audit planning, audit technique and risk management.
+    </Detail>
+  }
+>
 
-This ran in parallel with the In-Jabar Auditor platform under a separate
-contract, for the same client.
+## The mistake in week six
 
-## Outcomes
+At a review in the sixth week I found that I had taken the name of a training for the name of a competency.
 
-- Pilot deployment at Inspektorat IRBAN IV Jawa Barat.
-- 11 months of disciplined solo delivery with atomic commit history kept
-  intentionally clean for handover.
+Everything in the program depends on how these records are linked. I rebuilt most of the data model the same day, and that set the project back by more than 25 percent of its plan.
 
-## Tech highlights
+</Beside>
 
-- **Modular backend domains** (users / training / certification / competency)
-  so extensions don't couple unrelated areas.
-- **ApexCharts** for responsive multi-chart-type dashboards without writing
-  custom SVG.
-- **Per-feature branches + atomic commits** for a readable handover log.
-- **Framer Motion** for a modern-feeling dashboard UX without slowing the
-  bundle.
+## The standard for a job
+
+Staff can look up what their own job asks for, or any other. Every competency opens to a description and the indicators of its level.
+
+<Detail
+  name="ihcd-level"
+  alt="Technical competencies of a job. Audit technique at level 4 is open and shows its description and a table with two indicators."
+  whole="ihcd-job"
+  wholeAlt="What one auditor job asks for: three technical competencies, two managerial and one socio-cultural, each with a level. Audit technique at level 4 is open and lists two indicators."
+>
+  The indicators for audit technique at level 4: designing an approach for complicated cases, and settling differences in interpreting the evidence.
+</Detail>
+
+## My part
+
+I designed and wrote all of it as an intern at the inspectorate. The staff it was meant for gave short feedback in interviews, but had no time for a structured test.
+
+## All screens
+
+The version of 30 November 2024 with sample data. Three other screens still show placeholder data.
+
+<Screens
+  shots={[
+    {
+      tab: "Job",
+      name: "ihcd-job",
+      alt: "What one auditor job asks for: three technical competencies, two managerial and one socio-cultural, each with a level. Audit technique at level 4 is open and lists two indicators.",
+      text: "What one of the auditor jobs asks for, in three groups: technical, managerial and socio-cultural.",
+    },
+    {
+      tab: "Training",
+      name: "ihcd-training",
+      alt: "One person’s training: one recommended, one under way and one finished. The finished one, on risk-based audits, took five days and is linked to three competencies.",
+      text: "One person’s training: one recommended, one under way and one finished.",
+    },
+    {
+      tab: "Staff",
+      name: "ihcd-staff",
+      alt: "A table for administrators with names, employee numbers, jobs and training.",
+      text: "The list for the personnel office: who holds which job, and which training they have had.",
+    },
+  ]}
+/>

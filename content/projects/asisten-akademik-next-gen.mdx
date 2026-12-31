@@ -1,49 +1,142 @@
 ---
-title: "Asisten Akademik Next-Gen"
+title: "Asisten Akademik"
+name: "Asisten Akademik"
 slug: "asisten-akademik-next-gen"
 year: 2025
-role: "Solo Developer"
-stack: ["Bun", "Hono", "MongoDB", "Redis", "Next.js 15", "React 19", "Tailwind", "HeroUI", "next-intl", "Auth.js", "MSAL", "Zod"]
-summary: "Web platform for ITB students covering course management, task tracking, and academic utilities the official systems do not provide."
-tags: ["education", "full-stack", "pwa"]
-featured: false
-links:
-  - { label: "Frontend", href: "https://github.com/Asweh-Debrej/asisten-akademik-next-gen-fe" }
-  - { label: "Backend", href: "https://github.com/Asweh-Debrej/asisten-akademik-next-gen-be" }
-  - { label: "Schema (npm)", href: "https://www.npmjs.com/package/@asweh-debrej/aan-schema" }
+rank: 10
+accent: "#9fefd6"
+what: "Class schedules for students"
+lead: "A planner for students at Institut Teknologi Bandung (ITB): next semester’s timetable before registration opens, and a calendar of deadlines shared with classmates."
+stage: "Pilot, 2025"
+status: "Pilot from May to October 2025. More than 150 students signed up."
+role: "Sole developer, for my bachelor’s thesis"
+part: "On my own"
+audience: "Learners"
+summary: "Planner for ITB students: timetables without clashes and a shared calendar of deadlines. More than 150 students signed up during a six-month pilot."
+stack: ["Bun", "Hono", "MongoDB", "Next.js", "React", "HeroUI", "Auth.js", "Zod"]
+tags: ["education", "full-stack", "planner"]
+relation: "Also for learners"
+related: ["tanoshigo"]
 ---
 
-# Asisten Akademik Next-Gen
+import { Ideas } from "@/components/figures/Ideas";
+import { Timetable } from "@/components/instruments/Timetable";
 
-## Problem
+<Timetable />
 
-ITB students juggle several disconnected academic systems for course information,
-schedules, and task tracking. None of them aggregate the day-to-day flow a
-student actually needs: "what's due today, where do I have class next, and which
-material do I need to read?"
+<Intro />
 
-## What I built
+<Beside
+  figure={
+    <Detail
+      name="aan-tuesday"
+      alt="The mornings of Monday to Wednesday in the app. On Tuesday, databases at 9 and operating systems at 10 overlap, with a red edge on both sides."
+      whole="aan-clash"
+      wholeAlt="Course list on the left and a week on the right. On Tuesday, databases from 9 and operating systems from 10 overlap inside a red frame."
+    >
+      Databases and operating systems, both at ten on Tuesday.
+    </Detail>
+  }
+>
 
-A complete student-facing web platform, designed and shipped solo. Features
-include course management with metadata enrichment, task tracking with
-deadlines, scraped ITB course catalogue, and Microsoft Entra (kampus SSO)
-authentication so students sign in with their existing credentials.
+## Before registration opens
 
-There is **no AI / LLM** in the core product, it is deliberately a
-straightforward web utility built with care: clean APIs, fast pages, and a
-mobile-first PWA experience.
+Students look up the courses they need and see the week those make. Another class of the same course can be previewed in the week before it is saved.
 
-## Outcomes
+The app marks a clash in red and leaves the choice to the student. It does refuse the same course twice, and more than 24 credits.
 
-- 150+ unique users during the May–Oct 2025 pilot at `aan.co.id`.
-- Stable monolith on Bun + Hono handling production traffic on a single VPS.
-- Schema package [`@asweh-debrej/aan-schema`](https://www.npmjs.com/package/@asweh-debrej/aan-schema)
-  published to npm so the FE/BE share a single Zod source of truth.
+</Beside>
 
-## Tech highlights
+<Beside
+  flip
+  figure={
+    <Detail
+      name="aan-note"
+      alt="A task on a phone, created by a classmate, with its description and due date and buttons to ignore it or mark it as done. Edit and delete are greyed out."
+      whole="aan-task"
+      wholeAlt="Another task from a classmate, about database normalisation, open over the calendar on a computer."
+    />
+  }
+>
 
-- **Bun + Hono** for low-latency JSON APIs and a small runtime footprint.
-- **Auth.js + MSAL** for Microsoft Entra single sign-on against ITB accounts.
-- **OpenAPI** spec generated from Zod schemas so the FE consumes a typed client.
-- Companion Python scraper **seven-soup** keeps ITB course data fresh.
-- **next-intl** for ID/EN localization and HeroUI for a polished mobile-first UI.
+## Deadlines shared with classmates
+
+One student writes a deadline down, and everybody who follows that calendar has it too. It helps most when you know nobody else in the class.
+
+Everybody marks a task as done or ignores it for themselves. Only its author can change or delete it.
+
+</Beside>
+
+<Detail
+  name="aan-october"
+  alt="Wednesday to Friday in two weeks of October 2025, with six deadlines in the colours of their courses."
+  whole="aan-deadlines"
+  wholeAlt="Calendar of October 2025 with coloured deadlines. The list on the left has six calendars of the student and five of classmates."
+>
+  Six deadlines in two weeks, from the calendars of five classmates.
+</Detail>
+
+## Seven ideas, rated by students
+
+Before I built anything, I asked students how much they needed each of seven ideas. The alarm came first, but it has to reach a phone, and notifications from a browser do not always arrive. I built the next two.
+
+<Ideas />
+
+The averages are the ones printed in my thesis. The calendar was added to the survey last, and the nine answers shown for it would give 0.78.
+
+## Tests and the pilot
+
+Ten testers gave the app 74.8 out of 100 on the System Usability Scale. Fifteen rated how satisfied they were, 0.84 out of 1 on average. Dropping a course and unfollowing a calendar confused them, and they had trouble finding their class hours in the calendar.
+
+During the pilot, more than 150 students signed up. I closed it in October 2025 because of the cost of the servers. The app never sent reminders.
+
+## My part
+
+This was my bachelor’s thesis. I wrote the website and the server on my own, by hand and without AI.
+
+Both take their data definitions from one shared package. A field that changes there breaks the build of both, until both have followed. Students signed in with their campus Microsoft account.
+
+## All screens
+
+The app as it was in 2025, with invented students and courses.
+
+<Screens
+  shots={[
+    {
+      tab: "Clash",
+      name: "aan-clash",
+      alt: "Course list on the left and a week on the right. On Tuesday, databases from 9 and operating systems from 10 overlap inside a red frame.",
+      text: "Databases and operating systems want the same hour on Tuesday. The app marks it, and leaves the choice to the student.",
+    },
+    {
+      tab: "Another class",
+      name: "aan-preview",
+      alt: "The same week with class 02 of operating systems chosen instead. Its hours now lie on Monday at 13 and Thursday at 9, and nothing is red.",
+      text: "Class 02 of the same course fits. The week shows it before anything has been saved.",
+    },
+    {
+      tab: "Week",
+      name: "aan-week",
+      alt: "The course list with four ticked classes, next to a full week without clashes.",
+      text: "The finished week: 19 credits, of the 24 a student may take.",
+    },
+    {
+      tab: "Deadlines",
+      name: "aan-deadlines",
+      alt: "Calendar of October 2025 with coloured deadlines. The list on the left has six calendars of the student and five of classmates.",
+      text: "Everything that is due in October. Five of the calendars on the left belong to classmates.",
+    },
+    {
+      tab: "Task",
+      name: "aan-task",
+      alt: "An open task about database normalisation, created by a classmate, with buttons to ignore it or mark it as done. Edit and delete are greyed out.",
+      text: "A task from a classmate. You can mark it as done or ignore it for yourself, and only its author can change it.",
+    },
+    {
+      tab: "Follow",
+      name: "aan-follow",
+      alt: "Search results for calendars of the algorithms course. One of them is open, with four deadlines and a subscribe button.",
+      text: "Looking for a calendar of the algorithms course that is worth following.",
+    },
+  ]}
+/>

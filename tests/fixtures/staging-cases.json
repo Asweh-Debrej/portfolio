@@ -1,0 +1,225 @@
+{
+  "description": "Fixtures parity Python  TypeScript untuk derive_tingkat_spbe. Sumber: spreadsheet/create_calculator.py::_self_test (S1-S11).",
+  "cases": [
+    {
+      "id": "S1",
+      "title": "Semua PA L0 → T1 default",
+      "perPALevels": {
+        "TS": 0,
+        "RDM": 0,
+        "VV": 0,
+        "PI": 0,
+        "PLAN": 0,
+        "CM": 0,
+        "PQA": 0,
+        "MC": 0,
+        "CAR": 0,
+        "MPM": 0,
+        "PCM": 0,
+        "GOV": 0,
+        "II": 0
+      },
+      "expectedTingkat": 1
+    },
+    {
+      "id": "S2",
+      "title": "Semua Core L1 + Supporting L0 → T1",
+      "perPALevels": {
+        "TS": 1,
+        "RDM": 1,
+        "VV": 1,
+        "PI": 1,
+        "PLAN": 1,
+        "CM": 1,
+        "PQA": 0,
+        "MC": 0,
+        "CAR": 0,
+        "MPM": 0,
+        "PCM": 0,
+        "GOV": 0,
+        "II": 0
+      },
+      "expectedTingkat": 1
+    },
+    {
+      "id": "S3",
+      "title": "4 Core L2 + 2 Core L1 → T2",
+      "perPALevels": {
+        "TS": 2,
+        "RDM": 2,
+        "VV": 2,
+        "PI": 2,
+        "PLAN": 1,
+        "CM": 1,
+        "PQA": 1,
+        "MC": 1,
+        "CAR": 1,
+        "MPM": 1,
+        "PCM": 1,
+        "GOV": 1,
+        "II": 1
+      },
+      "expectedTingkat": 2
+    },
+    {
+      "id": "S4",
+      "title": "Semua Core L2, 4 Core L3, 3 Supporting L2 → T3",
+      "perPALevels": {
+        "TS": 3,
+        "RDM": 3,
+        "VV": 3,
+        "PI": 3,
+        "PLAN": 2,
+        "CM": 2,
+        "PQA": 2,
+        "MC": 2,
+        "CAR": 2,
+        "MPM": 1,
+        "PCM": 1,
+        "GOV": 1,
+        "II": 1
+      },
+      "expectedTingkat": 3
+    },
+    {
+      "id": "S5",
+      "title": "Semua Core L3, semua Supporting L2 → T3 (belum 3 Core L4)",
+      "perPALevels": {
+        "TS": 3,
+        "RDM": 3,
+        "VV": 3,
+        "PI": 3,
+        "PLAN": 3,
+        "CM": 3,
+        "PQA": 2,
+        "MC": 2,
+        "CAR": 2,
+        "MPM": 2,
+        "PCM": 2,
+        "GOV": 2,
+        "II": 2
+      },
+      "expectedTingkat": 3
+    },
+    {
+      "id": "S6",
+      "title": "3 Core L4, sisa Core L3, MPM+GOV L3 → T4",
+      "perPALevels": {
+        "TS": 4,
+        "RDM": 4,
+        "VV": 4,
+        "PI": 3,
+        "PLAN": 3,
+        "CM": 3,
+        "PQA": 3,
+        "MC": 3,
+        "CAR": 3,
+        "MPM": 3,
+        "PCM": 3,
+        "GOV": 3,
+        "II": 3
+      },
+      "expectedTingkat": 4
+    },
+    {
+      "id": "S7",
+      "title": "MPM=L2 menahan T4 → T3",
+      "perPALevels": {
+        "TS": 4,
+        "RDM": 4,
+        "VV": 4,
+        "PI": 3,
+        "PLAN": 3,
+        "CM": 3,
+        "PQA": 3,
+        "MC": 3,
+        "CAR": 3,
+        "MPM": 2,
+        "PCM": 3,
+        "GOV": 3,
+        "II": 3
+      },
+      "expectedTingkat": 3
+    },
+    {
+      "id": "S8",
+      "title": "3 Core L5, semua Core L4, CAR+MPM+PCM L4 → T5",
+      "perPALevels": {
+        "TS": 5,
+        "RDM": 5,
+        "VV": 5,
+        "PI": 4,
+        "PLAN": 4,
+        "CM": 4,
+        "PQA": 4,
+        "MC": 4,
+        "CAR": 4,
+        "MPM": 4,
+        "PCM": 4,
+        "GOV": 4,
+        "II": 3
+      },
+      "expectedTingkat": 5
+    },
+    {
+      "id": "S9",
+      "title": "CAR=L3 menahan T5 → T4",
+      "perPALevels": {
+        "TS": 5,
+        "RDM": 5,
+        "VV": 5,
+        "PI": 4,
+        "PLAN": 4,
+        "CM": 4,
+        "PQA": 4,
+        "MC": 4,
+        "CAR": 3,
+        "MPM": 4,
+        "PCM": 4,
+        "GOV": 4,
+        "II": 3
+      },
+      "expectedTingkat": 4
+    },
+    {
+      "id": "S10",
+      "title": "Full L5 → T5",
+      "perPALevels": {
+        "TS": 5,
+        "RDM": 5,
+        "VV": 5,
+        "PI": 5,
+        "PLAN": 5,
+        "CM": 5,
+        "PQA": 5,
+        "MC": 5,
+        "CAR": 5,
+        "MPM": 5,
+        "PCM": 5,
+        "GOV": 5,
+        "II": 5
+      },
+      "expectedTingkat": 5
+    },
+    {
+      "id": "S11",
+      "title": "1 Core L0 menjatuhkan ke T1",
+      "perPALevels": {
+        "TS": 5,
+        "RDM": 5,
+        "VV": 5,
+        "PI": 5,
+        "PLAN": 5,
+        "CM": 0,
+        "PQA": 5,
+        "MC": 5,
+        "CAR": 5,
+        "MPM": 5,
+        "PCM": 5,
+        "GOV": 5,
+        "II": 5
+      },
+      "expectedTingkat": 1
+    }
+  ]
+}

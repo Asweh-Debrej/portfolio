@@ -1,0 +1,819 @@
+/* Windows. The strip on top is a piece of the road, the head is painted in the
+   colour of the work, and the paper below it has some of that colour too. */
+
+.pane {
+  --strip: max(44px, var(--t));
+  --gap: calc(0.55 * var(--t));
+  --pad: clamp(20px, 6cqi, 60px);
+  --pane: var(--page);
+  --pane-ink: var(--page-ink);
+  --page: color-mix(in srgb, var(--pane) var(--tint), var(--sheet));
+  --page-well: color-mix(in srgb, var(--pane) var(--tint), var(--page));
+  /* How far the desk lies to the left of the window. Kept up to date while it moves. */
+  --road: 0px;
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  /* Wide and low screens leave room beside the name, and the window takes it. */
+  width: max(
+    15.9 * var(--t) + 0.12 * var(--extra),
+    min(12 * var(--t) + var(--extra), 21.5 * var(--t))
+  );
+  height: calc(100svh - var(--bar) - 2 * var(--gap));
+  top: calc(var(--gap) + var(--slot) * 0.55 * var(--t));
+  /* Two more windows fit beside the first before one would touch Ritase's road. */
+  right: calc(var(--gap) + var(--slot) * 0.6 * var(--t));
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: calc(0.3 * var(--t));
+  background: var(--page);
+  color: var(--page-ink);
+  box-shadow: 0 0 0 max(6px, 0.16 * var(--t)) var(--field);
+}
+.pane[data-paper="plain"] {
+  --page: var(--sheet);
+  --page-well: var(--well);
+}
+/* On dark paper less of a light colour is enough, or the quiet text drowns in it. */
+:root[data-paint="night"] .pane:not([data-paper]) {
+  --page: color-mix(in srgb, var(--pane) min(var(--tint), 20%), var(--sheet));
+}
+/* The same by day and by night. */
+.pane[data-paper="black"] {
+  --page: #16130c;
+  --page-ink: #fff;
+  --page-mute: #c9c3b4;
+  --page-well: #2d2a22;
+  --page-line: #4a463b;
+}
+/* A shifted window keeps its foot above the floor. */
+.pane[data-mode="auto"] {
+  max-height: calc(100svh - var(--bar) - 1.5 * var(--gap) - var(--slot) * 0.55 * var(--t));
+}
+.pane[data-mode="tile"] {
+  --each: calc((100% - var(--gap)) / var(--of));
+  width: calc(var(--each) - var(--gap));
+  top: var(--gap);
+  right: auto;
+  left: calc(var(--gap) + var(--slot) * var(--each));
+}
+.pane[data-mode="fill"] {
+  inset: 0 0 var(--bar);
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+.pane[data-mode="free"] {
+  right: auto;
+}
+
+/* While the keyboard is on the board, the windows wait behind the floor: nobody can
+   use what they cannot see. They return with the focus. */
+.pane {
+  transition: translate 0.32s var(--ease);
+}
+.desk:has(.board :focus-visible) .pane {
+  translate: 0 100vh;
+}
+
+/* ------------------------------------------------------------------ */
+/* Strip                                                               */
+/* ------------------------------------------------------------------ */
+.strip {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: var(--strip);
+  padding-inline: calc(0.5 * var(--t)) calc(0.12 * var(--t));
+  background: var(--ink);
+  color: var(--on);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.pane[data-held] .strip {
+  cursor: grabbing;
+}
+/* The markings belong to the desk, not to the window, so they stay where they are.
+   They end with a whole one before what is written on the road, or before the buttons. */
+.strip::before {
+  --mark: calc(0.58 * var(--t));
+  --end: calc(2 * 44px + 0.4 * var(--t) + var(--stage, 0px));
+  content: "";
+  position: absolute;
+  left: 0;
+  right: calc(var(--end) + mod(100% - var(--end) - var(--road), var(--mark)));
+  top: calc(50% - 0.0325 * var(--t));
+  height: calc(0.065 * var(--t));
+  background: var(--field);
+  mask: var(--dash) var(--road) 50% / var(--mark) 100% repeat-x;
+}
+.strip button {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.strip :focus-visible {
+  outline-color: var(--on);
+  outline-offset: -3px;
+  box-shadow: none;
+}
+.grip {
+  margin-right: auto;
+  height: 100%;
+  padding-inline: 4px;
+  cursor: inherit;
+}
+.grip svg {
+  height: calc(0.68 * var(--strip));
+  fill: var(--truck, #fff);
+}
+.stage {
+  margin-right: 0.1rem;
+  font-weight: 720;
+  white-space: nowrap;
+}
+/* A window that rests is a parked truck: the same colours, and quieter buttons. */
+.pane:not([data-front]) [data-control] {
+  opacity: 0.6;
+}
+.strip [data-control] {
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.strip [data-control] svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  transition: transform 0.2s var(--pop);
+}
+.strip [data-control]:hover svg {
+  transform: scale(1.3);
+}
+.corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26px;
+  height: 26px;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+.corner::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 11px;
+  height: 11px;
+  border: solid var(--page-mute);
+  border-width: 0 3px 3px 0;
+  border-bottom-right-radius: 8px;
+}
+.pane[data-mode="fill"] .corner {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Contents                                                            */
+/* ------------------------------------------------------------------ */
+/* The lane of the scrollbar keeps the colour of the work from top to bottom. */
+/* Holds what is placed freely inside it, so that focus never scrolls the window itself. */
+.pane-scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pane-ink) var(--pane);
+  background: var(--pane);
+}
+/* A title is as large as its line allows, up to a limit. A long one takes a line for
+   every word. `--name` is how tall name and subtitle are together, so that the first
+   thing in the window can place itself beside them. */
+.pane-scroll {
+  --above: calc(0.3 * var(--pad) + 0.35rem);
+  --below: max(0.5 * var(--pad), 18px);
+  --most: min(13cqi, 7rem);
+  --column: calc(100cqi - 2 * var(--pad));
+  --ems: var(--line);
+  --lines: 1;
+  --subs: 1;
+  --size: min(var(--most), 0.98 * var(--column) / var(--ems));
+  --what: clamp(1.25rem, 3.1cqi, 1.75rem);
+  --stage-row: 0px;
+  --name: calc(
+    var(--above) + var(--lines) * 0.94 * var(--size) + (0.42 + 1.2 * var(--subs)) * var(--what) +
+      var(--stage-row) + var(--below)
+  );
+}
+.pane[data-long] .pane-scroll {
+  --ems: var(--word);
+  --lines: var(--words);
+}
+.pane-head {
+  /* Over the first thing in the window, which may come up beside the name. */
+  position: relative;
+  z-index: 2;
+  padding: var(--above) var(--pad) var(--below);
+  color: var(--pane-ink);
+  pointer-events: none;
+}
+.pane-head > * {
+  pointer-events: auto;
+}
+.pane-head :is(h1, h2) {
+  margin-left: -0.04em;
+  font-size: var(--size);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  outline: none;
+}
+.pane[data-long] .pane-head :is(h1, h2) {
+  width: min-content;
+}
+.pane-lead {
+  max-width: 34em;
+  margin-top: 0.9em;
+  font-size: clamp(1.125rem, 2.5cqi, 1.5rem);
+  font-weight: 540;
+  line-height: 1.36;
+}
+/* Under the name of a work: a few words, and then the work itself. */
+.pane-what {
+  margin-top: 0.42em;
+  font-size: var(--what);
+  font-weight: 640;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+/* Where it stands, for the windows without a strip to write it on. */
+.pane-stage {
+  display: none;
+  height: var(--stage-row);
+  align-items: end;
+  font-weight: 520;
+}
+.pane-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 0.3rem;
+}
+.pane-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 760;
+  text-decoration: underline;
+  text-decoration-thickness: 0.13em;
+  text-underline-offset: 0.22em;
+}
+.pane-links a:hover {
+  text-decoration-thickness: 0.24em;
+}
+/* A low screen has room for a smaller name. */
+@media (max-height: 760px) {
+  @container (min-width: 700px) {
+    .pane-scroll {
+      --above: 1rem;
+      --below: 1rem;
+      --most: 4.6rem;
+    }
+    .mail-road .mail-truck textarea {
+      height: 5.6rem;
+    }
+  }
+}
+.pane-head :focus-visible {
+  outline-color: currentColor;
+  box-shadow: none;
+}
+.pane-body {
+  min-height: 100%;
+  padding: calc(0.9 * var(--pad)) var(--pad) calc(1.6 * var(--pad));
+  background: var(--page);
+  color: var(--page-ink);
+}
+/* On plain paper head and text are one field already. */
+.pane[data-paper="plain"] .pane-body {
+  padding-top: calc(0.2 * var(--pad));
+}
+/* Where to go on from here: trucks with the names of other works, and one to me. */
+.pane-foot {
+  display: grid;
+  gap: 1.4rem 2rem;
+  padding: calc(0.8 * var(--pad)) var(--pad) calc(0.9 * var(--pad));
+  background: var(--pane);
+  color: var(--pane-ink);
+}
+:is(.pane-foot, .write-to-me) b {
+  font-weight: 800;
+  text-wrap: balance;
+}
+.pane-foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.8rem;
+}
+:is(.pane-foot > div, .write-to-me) {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.35rem;
+}
+@container (min-width: 620px) {
+  .pane-foot {
+    grid-template-columns: 1.25fr 1fr;
+  }
+}
+
+/* The way to me is larger than the way to the next work. */
+.write-to-me .rig {
+  --rig: 54px;
+  font-size: 1.375rem;
+  letter-spacing: -0.015em;
+}
+.write-to-me .rig-link {
+  min-height: 62px;
+}
+.prose > .write-to-me {
+  margin-top: 3rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Pages of the site: all work, contact, find                          */
+/* ------------------------------------------------------------------ */
+/* Answers to choose from lie on one dark field, and the chosen one is yellow. A black
+   pill on its own is a button (`components/Choice.tsx`). */
+.choice {
+  --track: #16130c;
+  --track-ink: #fff;
+  --tall: 46px;
+}
+.choice > b {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 800;
+}
+.choice > div {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: calc(0.5 * var(--tall));
+  background: var(--track);
+  color: var(--track-ink);
+}
+.choice label {
+  position: relative;
+}
+/* As tall as the field, for a fingertip. */
+.choice input {
+  position: absolute;
+  z-index: 1;
+  inset: -4px 0;
+  width: 100%;
+  height: var(--tall);
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choice input + span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--tall) - 8px);
+  padding-inline: 1.05em;
+  border-radius: 9em;
+  font-weight: 760;
+  transition: background 0.15s;
+}
+.choice input:hover + span {
+  background: color-mix(in srgb, var(--track-ink) 18%, var(--track));
+}
+.choice input:checked + span {
+  background: #ffd01f;
+  color: #16130c;
+}
+.choice :focus-visible + span {
+  outline: 3px solid var(--track-ink);
+  outline-offset: -1px;
+}
+@container (max-width: 420px) {
+  .choice input + span {
+    padding-inline: 0.8em;
+    font-size: 0.9375rem;
+  }
+}
+:is(.all, .contact) .choice {
+  --track: var(--page-ink);
+  --track-ink: var(--page);
+}
+.all section {
+  margin-top: 1.8rem;
+}
+.all section + section {
+  margin-top: 2.6rem;
+}
+.all h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.all-note {
+  max-width: 38em;
+  margin-top: 0.25rem;
+}
+.all ul {
+  display: grid;
+  gap: 8px;
+}
+.all :is(h2, .all-note) + ul {
+  margin-top: 1rem;
+}
+/* A field in the colour of the work, nearly as wide as the window. The lower edge is the
+   ground on which its toy stands. */
+.all li {
+  --tall: 8.6rem;
+  --in: calc(0.55 * var(--pad));
+  margin-inline: calc(-1 * var(--in));
+}
+.all li a {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 0.5rem;
+  min-height: var(--tall);
+  padding: 1.1rem var(--in) 1.2rem;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--lane);
+  color: var(--lane-ink);
+}
+.all .rig {
+  --rig: 40px;
+  font-size: 1.125rem;
+}
+.all-words {
+  max-width: 27em;
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+.all-words > * {
+  display: block;
+}
+.all-words b {
+  font-weight: 760;
+}
+.all-words > span,
+.all-words small {
+  font-size: 1rem;
+  font-weight: 540;
+}
+.all li a:is(:hover, :focus-visible) b {
+  text-decoration: underline;
+  text-decoration-thickness: 0.13em;
+  text-underline-offset: 0.2em;
+}
+.all li a:focus-visible {
+  outline-color: var(--lane-ink);
+  outline-offset: -6px;
+  box-shadow: none;
+}
+.all img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  transition: scale 0.3s var(--ease);
+}
+/* On a phone it stands below the words, on the same ground. */
+@container (max-width: 559.98px) {
+  .all img {
+    --high: 8rem;
+    justify-self: end;
+    width: min(100%, var(--w) * 1px, var(--high) * var(--w) / var(--h));
+    aspect-ratio: var(--w) / var(--h);
+    margin-top: 0.3rem;
+  }
+  .all [data-size="main"] img {
+    --high: 9.5rem;
+  }
+  .all img[data-floor] {
+    margin-bottom: calc(-1.2rem - 1px);
+  }
+  .all img[data-edge] {
+    margin-right: calc(-1 * var(--in) - 1px);
+  }
+}
+.all [data-size="main"] li {
+  --tall: 13rem;
+}
+.all [data-size="main"] .rig {
+  --rig: 54px;
+  font-size: 1.5rem;
+  letter-spacing: -0.015em;
+}
+.all [data-size="main"] b {
+  font-size: 1.25rem;
+}
+.all [data-size="small"] li {
+  --tall: 7.4rem;
+}
+@container (min-width: 560px) {
+  .all li a {
+    padding-right: calc(38% + 1.4rem);
+  }
+  .all img {
+    position: absolute;
+    right: var(--in);
+    top: 50%;
+    max-width: calc(38% - var(--in));
+    max-height: calc(100% - 1.6rem);
+    translate: 0 -50%;
+    transform-origin: 100% 50%;
+  }
+  .all img[data-floor] {
+    top: auto;
+    bottom: -1px;
+    max-height: calc(100% - 0.9rem);
+    translate: none;
+    transform-origin: 100% 100%;
+  }
+  .all img[data-edge] {
+    right: -1px;
+    max-width: 38%;
+  }
+}
+@media (hover: hover) {
+  .all li a:hover img {
+    scale: 1.05;
+  }
+}
+
+/* The visitor's own truck, large enough to write on. */
+.contact .choice + * {
+  margin-top: 0.9rem;
+}
+.contact p {
+  max-width: 38em;
+  font-weight: 540;
+}
+.mail-road {
+  position: relative;
+  margin: 1.3rem calc(-1 * var(--pad)) 1.4rem;
+  padding: 26px var(--pad);
+  overflow: clip;
+  background: var(--ink);
+}
+.mail-road::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 2px) 0 auto;
+  height: 4px;
+  background: var(--on);
+  mask: var(--dash) 0 50% / 36px 100% repeat-x;
+}
+.mail-truck {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(76px, 15cqi, 108px);
+  gap: 5px;
+  max-width: 40rem;
+  color: var(--ink);
+}
+.mail-truck > * {
+  border-radius: 16px;
+  background: var(--on);
+}
+.mail-truck label {
+  display: block;
+  padding: 0.6rem 0.75rem 0.75rem;
+  font-weight: 800;
+}
+.mail-truck label > span {
+  padding-left: 0.4rem;
+}
+.mail-truck textarea {
+  display: block;
+  width: 100%;
+  height: 8.4rem;
+  margin-top: 0.35rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 9px;
+  background: #fff;
+  color: #16130c;
+  font-size: 1.125rem;
+  font-weight: 560;
+  line-height: 1.4;
+  resize: none;
+  outline: none;
+  box-shadow: none;
+}
+.mail-truck label:focus-within {
+  box-shadow:
+    0 0 0 3px var(--ink),
+    0 0 0 6px var(--on);
+}
+.mail-truck a {
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  transition: transform 0.28s var(--ease);
+}
+.mail-truck a:is(:hover, :focus-visible) {
+  transform: translateX(6px);
+}
+.mail-truck a:focus-visible {
+  outline: 3px solid var(--on);
+  outline-offset: 3px;
+}
+.contact dl {
+  display: grid;
+  margin-top: 0.7rem;
+}
+.contact dl > div {
+  display: grid;
+  grid-template-columns: 5.6rem minmax(0, 1fr);
+  align-items: center;
+  min-height: 48px;
+}
+@container (max-width: 420px) {
+  .contact dl > div {
+    grid-template-columns: none;
+  }
+  .contact dt {
+    margin: 0.4rem 0 -0.5rem;
+  }
+}
+.contact dt {
+  font-weight: 540;
+  color: var(--page-mute);
+}
+.contact dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.8rem;
+}
+.contact dd a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.1875rem;
+  font-weight: 760;
+  text-decoration: underline;
+  text-decoration-thickness: 0.13em;
+  text-underline-offset: 0.22em;
+}
+.contact dd a:hover {
+  text-decoration-thickness: 0.24em;
+}
+.contact dd button {
+  min-width: 5.6rem;
+  min-height: 44px;
+  border-radius: 9em;
+  background: var(--page-well);
+  font-weight: 760;
+  cursor: pointer;
+}
+.contact dd button:hover {
+  background: var(--page-line);
+}
+
+.find {
+  width: min(92vw, 640px);
+  max-height: min(76svh, 640px);
+  margin: 12svh auto auto;
+  padding: 0;
+  overflow: hidden auto;
+  border-radius: 18px;
+  background: var(--page);
+  color: var(--page-ink);
+  font-weight: 500;
+}
+.find::backdrop {
+  background: color-mix(in srgb, #16130c 55%, transparent);
+}
+.find input {
+  width: 100%;
+  padding: 1.1rem 1.4rem;
+  background: var(--ink);
+  color: var(--on);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  outline: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+.find input::placeholder {
+  color: color-mix(in srgb, var(--on) 62%, var(--ink));
+  font-weight: 500;
+}
+.find ul {
+  --c: var(--page-ink);
+  padding: 0.5rem;
+}
+.find li a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.7rem;
+  min-height: 48px;
+  padding: 0.6rem 0.9rem 0.6rem 2.1rem;
+  position: relative;
+  border-radius: 12px;
+  white-space: normal;
+}
+.find li a::before {
+  content: "";
+  position: absolute;
+  left: 0.95rem;
+  top: 0.85rem;
+  width: 0.55rem;
+  height: 1rem;
+  border-radius: 9em;
+  background: var(--c);
+}
+.find li b {
+  font-size: 1.1rem;
+  font-weight: 760;
+}
+.find li [aria-selected="true"] {
+  background: var(--page-well);
+}
+.find > p {
+  padding: 0.6rem 1.4rem 1.4rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* One column: an open work is the page                                */
+/* ------------------------------------------------------------------ */
+@media (max-width: 999.98px), (max-height: 559.98px), (max-aspect-ratio: 1/1) {
+  .pane {
+    --pad: clamp(18px, 6cqi, 56px);
+    position: static;
+    width: auto;
+    height: auto;
+    min-height: 100svh;
+    max-height: none !important;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    background: var(--page);
+  }
+  .pane-scroll {
+    --stage-row: 1.7rem;
+  }
+  .pane-stage {
+    display: flex;
+  }
+  /* The last thing on the page ends above the floor. */
+  .pane-scroll > :last-child {
+    padding-bottom: calc(var(--bar) + 0.9 * var(--pad));
+  }
+  .pane:not([data-front]),
+  .strip,
+  .corner {
+    display: none;
+  }
+  .pane-scroll {
+    overflow: visible;
+  }
+  .pane-body {
+    min-height: 0;
+  }
+}
+
+@media print {
+  .floor,
+  .board,
+  .strip,
+  .corner {
+    display: none !important;
+  }
+  .pane {
+    position: static !important;
+    display: block;
+    width: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    box-shadow: none;
+  }
+  .pane-scroll {
+    overflow: visible;
+  }
+}
