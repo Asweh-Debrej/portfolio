@@ -43,6 +43,16 @@
     margin-top: -12cqi;
   }
 }
+/* In the narrowest of these windows the few words under the name take two lines, or they
+   would run into what stands beside it. */
+@container (min-width: 560px) and (max-width: 619.98px) {
+  :is(.pane[data-id="spbe-maturity-toolkit"], .pane[data-id="paragon-planner"]) .pane-scroll {
+    --subs: 2;
+  }
+  :is(.pane[data-id="spbe-maturity-toolkit"], .pane[data-id="paragon-planner"]) .pane-what {
+    max-width: 11em;
+  }
+}
 
 @container (min-width: 620px) {
   :is(.pane[data-id="robotic-arm-control"], .pane[data-id="elephant-robot-krai"]) .pane-scroll {
@@ -57,8 +67,12 @@
 
   /* Robotic arm: the dome fills the right side, and the name has the corner above it. */
   .pane[data-id="robotic-arm-control"] .pane-scroll {
+    --subs: 2;
     --column: 40cqi;
     --up: 6cqi;
+  }
+  .pane[data-id="robotic-arm-control"] .pane-what {
+    max-width: 12em;
   }
   .bench .bench-stage {
     width: 72cqi;
@@ -90,6 +104,10 @@
   /* Ritase: what happens in the chosen minute stands beside the name. */
   .day {
     position: relative;
+  }
+  .pane[data-id="ritase"] .pane-what {
+    max-width: calc(47cqi - var(--pad) - 1.2rem);
+    text-wrap: balance;
   }
   .day-text {
     position: absolute;

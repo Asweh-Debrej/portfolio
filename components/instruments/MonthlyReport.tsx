@@ -20,28 +20,30 @@ const TEXT: Record<Stage, { status: string; words: string }> = {
   filing: {
     status: "Draft",
     words:
-      "The official in charge fills this in every month, on a phone. Photos are taken inside the app, so each one carries its time and address.",
+      "The official prepares a monthly report on a phone. Photos taken through the app include the time and address.",
   },
   overdue: {
     status: "Not sent",
     words:
-      "It is October and nothing has come in. The auditor’s page shows it as missing and offers to send a formal notice.",
+      "It’s October, and the September report hasn’t arrived. The auditor can prepare a formal notice.",
   },
   noticed: {
     status: "Not sent",
-    words: "The notice goes to the official, in the auditor’s own words. The report is still due.",
+    words: "The auditor sends a notice in their own words. The report is still overdue.",
   },
   checking: {
     status: "Not checked yet",
-    words:
-      "Now it is with the auditor. Every attachment gets its own answer, and nothing can be closed while one is missing.",
+    words: "The auditor has to check each attachment before accepting the report.",
   },
   returned: {
     status: "Needs revision",
     words:
-      "One refusal is enough to send a report back. The other answers stand, so only this has to be done again.",
+      "One rejected attachment is enough to send the report back. The official only needs to replace the rejected item, not the ones already approved.",
   },
-  accepted: { status: "Accepted", words: "All five are approved, and the date is on record." },
+  accepted: {
+    status: "Accepted",
+    words: "All attachments are approved. The acceptance date is on record.",
+  },
 };
 
 const useReport = remember("report", DRAFT);
@@ -59,7 +61,7 @@ function next(report: Report): [label: string, act?: () => void] {
     return [back ? "Send it back" : "Accept the report", () => set(close(report))];
   }
   if (stage === "returned" && back)
-    return [back > 1 ? "Replace what was refused" : "Replace the refused one"];
+    return [back > 1 ? "Replace the rejected attachments" : "Replace attachment"];
   return [
     stage === "returned" ? "Send it again" : "Send the report",
     () => set({ ...report, stage: "checking" }),
@@ -105,7 +107,7 @@ export function MonthlyReport() {
                             key={a}
                             type="button"
                             aria-pressed={said === a}
-                            aria-label={`${a === "yes" ? "Approve" : "Refuse"} ${name}`}
+                            aria-label={`${a === "yes" ? "Approve" : "Reject"} ${name}`}
                             onClick={() => set(answer(report, i, said === a ? null : a))}
                           >
                             <Mark yes={a === "yes"} />
@@ -126,7 +128,7 @@ export function MonthlyReport() {
                         {said && (
                           <i data-said={said}>
                             <span className="sr-only">
-                              {said === "yes" ? "Approved" : "Refused"}
+                              {said === "yes" ? "Approved" : "Rejected"}
                             </span>
                             <Mark yes={said === "yes"} />
                           </i>

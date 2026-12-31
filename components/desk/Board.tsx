@@ -21,8 +21,8 @@ const FIRST = [
   { slug: "spbe-maturity-toolkit", toy: "coins", greet: 1200 },
   { slug: "robotic-arm-control", toy: "arm", words: "Steered from a browser" },
 ];
-/** The only work here that is not mine says so before it is opened. */
-const WORDS: Record<string, string> = { "mindverse-xr": "A team’s demo I\u00a0presented" };
+/** Other words than in the list of works: this one is known here by where it was shown. */
+const WORDS: Record<string, string> = { "mindverse-xr": "A mixed-reality lab demo" };
 const SMALLER = works.slice(FIRST.length + way.STOPS.length);
 
 type At = readonly [number, number];
@@ -76,8 +76,8 @@ export function Board({ behind = false }: { behind?: boolean }) {
         </Title>
         <div className="intro" data-room data-tucked={tucked}>
           <p>
-            Software engineer in Bandung. I build software for weighbridges, waste trucks, people
-            learning Japanese and a strength coach in Bali.
+            I’m a software engineer in Bandung. At Wira Utama I build software for trucks and heavy
+            equipment. In my own time I run TanoshiGo, my Japanese learning app.
           </p>
           <p>Press a shape to play, a&nbsp;name to&nbsp;open.</p>
         </div>
@@ -129,7 +129,7 @@ export function Board({ behind = false }: { behind?: boolean }) {
           style={{ ...at("", way.deskList), ...at("p", way.phoneList) }}
           aria-labelledby="smaller"
         >
-          <h2 id="smaller">Smaller works</h2>
+          <h2 id="smaller">Other projects</h2>
           <ul>
             {SMALLER.map(({ slug }, i) => (
               <Cell
@@ -161,7 +161,7 @@ export function Board({ behind = false }: { behind?: boolean }) {
               <Out href="/resume/">Resume</Out>
             </ul>
             <p className="end-open">
-              Open to research collaborations, freelance projects and new&nbsp;roles.
+              Open to freelance work, research collaborations and new&nbsp;roles.
             </p>
             <PaintPots place="end" />
           </div>

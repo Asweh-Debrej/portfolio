@@ -5,8 +5,8 @@ slug: "aan-converter"
 year: 2026
 rank: 18
 accent: "#ff8a1f"
-what: "File converter without uploads"
-lead: "A Windows app that converts images, video, audio, documents and more on your own computer. Nothing is uploaded."
+what: "Convert files without uploading them"
+lead: "A Windows app for converting files on your own computer. Images, audio, video and documents can stay on your machine rather than being uploaded to a website."
 stage: "Alpha, not released"
 status: "Alpha, not released yet."
 role: "Sole developer"
@@ -27,7 +27,7 @@ import { Formats } from "@/components/instruments/Formats";
 
 ## The queue
 
-You pick a preset first and then drop the files on the window. Up to 16 of them are converted side by side.
+Pick a preset and drop in your files. The app runs up to 16 jobs at a time.
 
 <div className="jobs">
 <Detail
@@ -43,7 +43,7 @@ You pick a preset first and then drop the files on the window. Up to 16 of them 
   alt="A finished job, opened: the sound file, the result in another folder, the preset and three times."
   whole="converter-details"
 >
-  The first of the three, finished and opened. It keeps its preset, its times and the place of the result.
+  Open a finished job to see which preset was used, when it ran and where the output went.
 </Detail>
 <Detail
   name="converter-message"
@@ -55,20 +55,20 @@ You pick a preset first and then drop the files on the window. Up to 16 of them 
 </Detail>
 </div>
 
-## The programs behind it
+## What does the conversion
 
-Rust code in the app converts most images. FFmpeg does video and audio, Pandoc does documents, and both come with the app. A converted image loses its EXIF data unless a preset of your own keeps it.
+The Rust code converts most images. FFmpeg handles audio and video; Pandoc handles documents, and both ship with the app. Image conversions remove EXIF data by default unless a preset tells the app to keep it.
 
 ## Limits of the alpha version
 
 - Folders that are dropped on it are not opened.
 - Only the first sheet of a workbook is converted.
 - Scanned pages stay pictures, because there is no OCR.
-- After a crash, unfinished jobs are marked as failed, and you start them again yourself.
+- If the app crashes, unfinished jobs are marked as failed. You can start them again yourself.
 
 ## My part
 
-I designed and wrote it in May and June 2026, with AI helping on the Rust part.
+I designed and built the alpha in May and June 2026. AI helped with the Rust code.
 
 ## All screens
 

@@ -5,14 +5,14 @@ slug: "ritase"
 year: 2026
 rank: 2
 accent: "#ff4326"
-what: "Waste truck operations"
-lead: "Operations software for hauling a region’s waste: where every truck is, which trips count, how many tonnes were tipped, and what happens when a rule is broken."
-stage: "Simulated trucks only"
-status: "Internal test version. It has only run with simulated trucks."
+what: "Operations software for waste trucks"
+lead: "Ritase helps waste-hauling teams follow their trucks from departure to the landfill and back. They can see who is waiting, which trips count, how much waste has been weighed and how much of each region’s quota is left. Supervisors can also review driving violations."
+stage: "Tested in simulation"
+status: "Internal testing only. No real fleet has used it yet."
 role: "Software Engineer at Wira Utama"
 part: "On my own"
 audience: "Companies"
-summary: "Operations software for waste hauling: live trucks, trips that can be proved, weighed tonnes, quotas, violations and a driver app. Tested with simulated trucks."
+summary: "Waste fleet operations software for live tracking, queues, trip records, weighed tonnage, regional quotas and violation review. Tested with simulated trucks."
 stack: ["TypeScript", "Node.js", "Fastify", "Kysely", "PostgreSQL", "TimescaleDB", "PostGIS", "React", "TanStack", "MapLibre", "Kotlin", "Jetpack Compose", "Teltonika"]
 tags: ["fleet tracking", "waste management", "geospatial", "real-time", "android"]
 relation: "From the same job"
@@ -41,20 +41,20 @@ import { Route, Stop } from "@/components/panes/Route";
   }
 >
 
-## The people it is for
+## Who it’s for
 
-- **The control room** follows every truck on a map, the queue at the gate and the loads on their way.
-- **The weighbridge** hands out tickets, which are matched to visits.
+- **Control room staff** see where the trucks are, how long the queue is and what’s on its way to the landfill.
+- **Weighbridge operators** issue tickets that Ritase can match to truck visits.
 - **Supervisors** review violations and the evidence for them.
-- **Drivers** see the expected wait, their place in the queue and their trips of the day.
-- **The heads of the agency** get three sentences, about tonnes, quota and the queue.
+- **Drivers** can see their place in the queue, the expected wait and today’s trips.
+- **Agency managers** can check how much waste has arrived, which regions are close to their quotas and how long the queue is.
 
 </Beside>
 
 <Band>
 <Visit>
 
-## Counting trips
+## What counts as a trip?
 
 </Visit>
 </Band>
@@ -62,7 +62,7 @@ import { Route, Stop } from "@/components/panes/Route";
 <Route>
 <Stop>
 
-“Ritase” is the Indonesian word for these trips there and back. The map, the driver’s app and the reports all count them with the same calculation. A count can be traced back to the positions behind it, and is worked out again when late data comes in.
+“Ritase” is the Indonesian term for these round trips. The dashboard, driver app and reports all use the same trip count. You can trace a trip back to its GPS records, and late records can trigger a recalculation.
 
 <Detail
   name="ritase-days"
@@ -70,7 +70,7 @@ import { Route, Stop } from "@/components/panes/Route";
   whole="ritase-truck"
   wholeAlt="Page of one truck: thirty days with 18 trips and 95.4 tonnes, and how long each part of a trip takes compared with similar trucks."
 >
-  One truck over thirty days. “Menuju” is the way there, “antre” the queue, “TPA” the landfill and “kembali” the way back.
+  A truck’s history over thirty days. “Menuju” means on the way, “antre” is queuing, “TPA” is the landfill and “kembali” is returning.
 </Detail>
 
 </Stop>
@@ -84,25 +84,25 @@ import { Route, Stop } from "@/components/panes/Route";
       whole="ritase-tickets"
       wholeAlt="List of weighbridge tickets with ticket 803005 open. Some of the others have no visit yet."
     >
-      6.07 tonnes, matched to its visit without anybody’s help.
+      This 6.07-tonne ticket was matched to a visit automatically.
     </Detail>
   }
 >
 
 ## The weighbridge ticket
 
-Every load gets a ticket at the weighbridge. Ritase looks for the visit it belongs to by plate, time, region, usual load and order.
+Each load has a weighbridge ticket. To find its matching visit, Ritase checks the plate, time, region, usual load and the order of events.
 
-It matches the two by itself only when one visit fits well and no other comes close. The rest wait for a person.
+Ritase matches a ticket automatically only when one visit is a clear fit. If the match is uncertain, an operator reviews it.
 
 </Beside>
 
 </Stop>
 <Stop>
 
-## The quota
+## Regional quotas
 
-Each region may bring a fixed number of tonnes every fourteen days. Ritase shows who will run out early, and how much they can still send each day.
+Each region can send a set amount of waste over fourteen days. Ritase shows how soon it might run out of quota and what it can still send each day.
 
 <Detail
   name="ritase-runs-out"
@@ -110,15 +110,15 @@ Each region may bring a fixed number of tonnes every fourteen days. Ritase shows
   whole="ritase-quota"
   wholeAlt="Quota per region over fourteen days. One region will run out around 19 December."
 >
-  Talawangi, a made-up region, has 420 tonnes left. They last until about Saturday, and the period ends on Sunday.
+  Talawangi is a fictional region with 420 tonnes left. At its current rate that will last until about Saturday. The period ends on Sunday.
 </Detail>
 
 </Stop>
 <Stop>
 
-## The violation
+## Reviewing driving violations
 
-Ritase detects nine kinds of violation, including speeding, driving outside working hours and suspected illegal dumping. A detection counts only after a supervisor has reviewed the evidence and confirmed it.
+The app flags nine kinds of possible violations, from speeding and driving outside working hours to suspected illegal dumping. A supervisor checks the evidence before confirming a case.
 
 <Detail
   name="ritase-speeding"
@@ -134,7 +134,7 @@ Ritase detects nine kinds of violation, including speeding, driving outside work
 
 ## The warning letter
 
-A confirmed case leads to a talk, a warning letter or a note. The letter is drafted from the same evidence, and it still needs a signature.
+Depending on the outcome of the review, a supervisor can prepare a follow-up, including a warning letter. The letter still needs a signature.
 
 <Detail
   name="ritase-warning"
@@ -162,9 +162,9 @@ A confirmed case leads to a talk, a warning letter or a note. The letter is draf
 
 ## The driver’s app
 
-There is an Android app in Kotlin, and a version for the browser.
+Drivers have an Android app written in Kotlin and can also use it in a browser.
 
-Neither sends the location of the phone. A truck’s position comes from its own tracker.
+Neither version tracks the driver’s phone. Truck locations come from the trackers on the vehicles.
 
 </Beside>
 
@@ -173,16 +173,16 @@ Neither sends the location of the phone. A truck’s position comes from its own
 
 ## Design decisions
 
-- A tracker deletes a position once the server has confirmed it, so the server confirms only what it has stored.
-- Weighed tonnes and estimates are kept apart. In every chart, weighed is solid and estimated is hatched.
-- Quota entries are never edited, only added. A second person must approve an adjustment.
-- Zones, opening hours and limits carry a start date, so an old month is counted with the rules of that month.
+- The tracker deletes a position after the server confirms receipt. Ritase sends that confirmation only after the position is saved.
+- A load that has been weighed and one that is still an estimate are kept separate. On the charts, solid bars are weighed loads and hatched bars are estimates.
+- Quota entries are added rather than edited. An adjustment needs a second person’s approval.
+- The rules for zones, opening hours and limits have effective dates, so last month’s figures are calculated under last month’s rules.
 
 ## My part
 
-I started Ritase at Wira Utama in October 2026, and I am the only developer. AI agents write much of the code. I specify what it should do, review the changes and test them on simulated days.
+I started building Ritase at Wira Utama in October 2026 and am its only developer. I work on the tracker gateway, the rules for counting trips, the web dashboard and the driver app. AI helps with the code; I check the changes against simulated days of operations.
 
-No real fleet has used it yet. It has run with simulated trucks, on emulators and on one phone. It does not plan collection routes, and it does not keep track of fuel or maintenance.
+So far, the app has run with simulated trucks, emulators and one phone. It hasn’t been deployed to a real fleet. It doesn’t plan collection routes or track fuel or maintenance.
 
 ## All screens
 

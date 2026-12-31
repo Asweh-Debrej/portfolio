@@ -48,7 +48,7 @@ export function AskingPrice() {
           <dd>{rupiah(price)}</dd>
         </div>
         <div>
-          <dt>Average error of the best model</dt>
+          <dt>Illustrative average error</dt>
           <dd>{rupiah(miss)}</dd>
         </div>
       </dl>
@@ -86,7 +86,7 @@ export function AskingPrice() {
             usePrice.set(+e.target.value);
           }}
           aria-label="Asking price"
-          aria-valuetext={`${rupiah(price)}, off by about ${rupiah(miss)}`}
+          aria-valuetext={`${rupiah(price)}, illustrative average error of about ${rupiah(miss)}`}
         />
         <div className="ask-ticks" aria-hidden="true">
           {TICKS.map((b) => (
@@ -98,8 +98,9 @@ export function AskingPrice() {
         </div>
       </div>
       <figcaption>
-        White shows that error on either side of the price. It was measured separately for homes
-        below and above Rp 1.6 billion.
+        The white band applies the model’s average percentage error to this price. It gives a sense
+        of how far off the estimate may be, not a prediction interval. We measured error separately
+        for homes up to and above Rp 1.6 billion.
       </figcaption>
     </figure>
   );

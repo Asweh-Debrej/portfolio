@@ -22,17 +22,17 @@ const useStage = remember<Stage>("visit", "full");
 /** What is said at every stage, and the one thing to do next. */
 const TEXT: Record<Stage, { words: string; move: string; to: Stage }> = {
   full: {
-    words: "A full truck has come in. Its weight can be saved once the number stands still.",
+    words: "The truck is loaded. Wait for the weight to settle before saving it.",
     move: "Let it come back empty",
     to: "empty",
   },
   empty: {
-    words: "The same truck on its way out, empty this time.",
+    words: "Same truck, coming back empty.",
     move: "Finish and print the ticket",
     to: "printed",
   },
   printed: {
-    words: "The difference is what the truck brought. The driver takes the ticket along.",
+    words: "Subtract the two weights and you get the load on the driver’s ticket.",
     move: "Weigh another truck",
     to: "full",
   },
@@ -210,13 +210,11 @@ export function Weighing() {
             aria-disabled={!steady}
             onClick={() => steady && go(TEXT[stage].to)}
           >
-            {steady ? TEXT[stage].move : "Wait for a steady weight"}
+            {steady ? TEXT[stage].move : "Wait for a stable reading"}
           </button>
         </div>
       </div>
-      <figcaption>
-        The weights are made up. The program itself reads the number from the scale.
-      </figcaption>
+      <figcaption>The weights here are simulated. The app reads the scale directly.</figcaption>
     </figure>
   );
 }

@@ -5,8 +5,8 @@ slug: "spbe-maturity-toolkit"
 year: 2026
 rank: 4
 accent: "#00a565"
-what: "Software maturity rating"
-lead: "It turns a checklist of evidence into a level from 1 to 5 and a list of what is missing. Made for government agencies that have to rate their own software work."
+what: "Assess software process maturity"
+lead: "I built this tool for government agencies assessing their own software processes. Instead of choosing a maturity level, the assessor answers a checklist and attaches evidence. The tool calculates the result and shows what’s missing."
 stage: "Research prototype"
 status: "Research prototype. No agency has finished an assessment with it yet."
 role: "Researcher and developer"
@@ -28,9 +28,9 @@ import { MaturityBoard } from "@/components/instruments/MaturityBoard";
 
 ## The checklist
 
-SPBE is Indonesia’s programme for digital government, and agencies have to rate themselves on it. The official criteria describe each level in general terms, so two people can read the same papers and come to different levels.
+Indonesia’s SPBE programme asks government agencies to rate their digital maturity. The software criteria are broad enough that two assessors can look at the same evidence and choose different levels.
 
-The toolkit asks about evidence instead. There are 256 items, and each has a written rule for met, partly met and not met. The level is calculated from the marks.
+The toolkit asks about 256 specific items. Each has a rule for what counts as met, partly met or not met. Those answers determine the rating.
 
 <Detail
   name="toolkit-why"
@@ -56,19 +56,19 @@ The toolkit asks about evidence instead. There are 256 items, and each has a wri
 
 Every item says what it is there for and gives an example. An assessor can add a note and attach the document.
 
-Fourteen items are marked “Kritikal”, critical. They only count as met with a file attached. While one is not met, good marks on the others cannot make up for it.
+Fourteen items are critical and need an attached file before they count as met. High marks elsewhere can’t make up for an unmet critical item.
 
 </Beside>
 
 <Band>
 
-## The weakest core area
+## What holds the level back?
 
 <MaturityBoard />
 
 </Band>
 
-Each of the thirteen areas of software work gets its own level this way. For its own level, an agency needs a minimum in all of them. The invented agency here plans well and keeps its versions in order, and an average would hide that it hardly tests.
+Each of the thirteen practice areas gets a level, and the overall rating has minimum requirements. An agency with good planning and version control can still have poor testing. Taking an average would hide that gap.
 
 <Detail
   name="toolkit-failed"
@@ -81,9 +81,9 @@ Each of the thirteen areas of software work gets its own level this way. For its
 
 ## Assessors who disagree
 
-Several people can fill in the same checklist. In this example three did, and they marked 52 of the 256 items differently. A reviewer sees those items side by side before the result becomes final.
+Assessors can disagree even when they work from the same documents. In this example, three people gave different answers on 52 of 256 items. A reviewer can compare them before finalising the result.
 
-The app also works out how much depends on them. It draws the disputed marks again 2,000 times and counts the levels that come out.
+The tool resamples the disputed answers 2,000 times to see how often each overall level comes out.
 
 <Detail
   name="toolkit-doubts"
@@ -96,19 +96,19 @@ The app also works out how much depends on them. It draws the disputed marks aga
 
 ## Roles and records
 
-- Setting up an assessment, filling it in and reviewing it are three separate roles.
+- Assessment setup, scoring and final review are handled by separate roles.
 - The same marks always give the same level.
 - Every change is logged, and the log shows when an entry was altered later.
 
-## The prototype in my study
+## How it did in the study
 
-The toolkit covers 8 of the 47 indicators that SPBE is made of. Its result is an estimate for an agency’s own use, not an official score.
+It covers eight of SPBE’s 47 indicators, not the full regulation. Agencies can use the result internally, but it isn’t an official SPBE score.
 
-About a dozen people used it in my study. Seven of them rated how easy it was, and the average came to 60.7 out of 100, short of the 68 I had aimed for.
+About a dozen people tried it during my study. Seven filled in the usability questionnaire, giving an average System Usability Scale score of 60.7 out of 100, below my target of 68.
 
 ## My part
 
-I designed and built the toolkit on my own between May and July 2026, with AI agents on the code. It puts the method of [my master’s thesis](/projects/spbe-maturity-thesis/) to work, and the thesis tests whether people agree more when they use it.
+I came up with the checklist and scoring rules for [my master’s thesis](/projects/spbe-maturity-thesis/), then built the toolkit from May to July 2026 with help from AI coding agents. My study looked at whether assessors agree more when they use the method.
 
 ## All screens
 

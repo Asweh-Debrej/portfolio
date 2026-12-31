@@ -5,8 +5,8 @@ slug: "pixel-range-measure"
 year: 2026
 rank: 20
 accent: "#9fefd6"
-what: "Range planner for tile games"
-lead: "Paint a range, place it on a grid, and see which tiles are covered, covered twice or missed."
+what: "Plan coverage in tile-based games"
+lead: "I made Pixel Range for planning layouts in tile-based games. Draw the range of a sprinkler or tower, place copies on a grid and see what gets missed or covered more than once."
 stage: "Live"
 status: "Live and free."
 role: "Sole developer"
@@ -29,7 +29,7 @@ import { Garden } from "@/components/instruments/Garden";
 
 ## The shape of a range
 
-In many games a sprinkler or a tower works within a certain range, and the range has a shape. In the tool you make it as a diamond or a square, or you paint it tile by tile. Then you place the thing on an empty grid as often as you like.
+Choose a square or diamond for a sprinkler or tower, or paint its range by hand. Then place as many as you like on the grid.
 
 <Detail
   name="pixel-scarecrow"
@@ -65,9 +65,9 @@ This plan has 70 plants. A green tile is covered once, an orange one more than o
 
 ## My part
 
-I made it on my own, twice. The first version, from March 2026, kept a separate object for every tile. In May I rewrote it as one canvas that is drawn again only when something changes, and that finds a tile by its position.
+I made it twice. In March 2026 I had a separate object for every tile. In May I replaced those with a single canvas that redraws on changes and finds tiles from their coordinates.
 
-It is made for a mouse, and a plan stays in the browser you made it in.
+It’s made for mouse input. Your plans stay in the browser you made them in.
 
 ## All screens
 

@@ -25,9 +25,7 @@ export function Bytes() {
           {read ? "Show the bytes again" : "Read them as text"}
         </button>
         <div className="stacked" aria-live="polite">
-          <p data-on={!read || undefined}>
-            One line of what a scale sends. This is all the program gets.
-          </p>
+          <p data-on={!read || undefined}>One line of data from the scale.</p>
           <p data-on={read || undefined}>
             12,340 kilograms. G is for gross weight, and M says that the truck is still moving.
           </p>

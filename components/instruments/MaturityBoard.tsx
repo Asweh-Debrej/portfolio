@@ -66,7 +66,7 @@ export function MaturityBoard() {
         </b>{" "}
         {tier < 5
           ? `Level ${tier + 1} needs ${missing.map(inWords).join(", ")}.`
-          : "There is nothing above it."}{" "}
+          : "All levels reached."}{" "}
         {changed && (
           <button type="button" className="as-link" onClick={useLevels.reset}>
             Start over

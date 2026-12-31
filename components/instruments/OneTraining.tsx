@@ -21,13 +21,13 @@ const useModel = remember<Model>("training-model", "rebuilt");
 const MODELS: { model: Model; name: string; words: string }[] = [
   {
     model: "first",
-    name: "First model",
-    words: "A training was stored as if it were a competency, so it could count for only one.",
+    name: "Original model",
+    words: "Training was stored as a competency, so a course could count towards only one.",
   },
   {
     model: "rebuilt",
-    name: "Rebuilt model",
-    words: "A training is linked to every competency it serves.",
+    name: "Revised model",
+    words: "One course can now count towards all the skills it teaches.",
   },
 ];
 /** How long the switch stays on the first model when it shows itself. */
@@ -77,12 +77,12 @@ export function OneTraining() {
     >
       <div ref={stage} className="training-stage">
         <p className="training-name">
-          <small>A finished training</small>
+          <small>Completed training</small>
           {TRAINING}
         </p>
         <div className="training-job">
           <p>
-            <span>An auditor’s job asks for</span>
+            <span>Required competencies</span>
             <span aria-hidden="true">Level</span>
           </p>
           <Lines lines={WIDE} on={on} className="if-wide" />
@@ -131,7 +131,7 @@ export function OneTraining() {
         </div>
       </div>
       <figcaption>
-        The data model in small, with an example from the prototype’s screens.
+        A simplified diagram of the data model, with an example from the prototype.
       </figcaption>
     </figure>
   );

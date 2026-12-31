@@ -26,19 +26,19 @@ const HITS: Hit[] = [
   {
     href: "/about/",
     name: "About",
-    what: "Who I am and how I work",
+    what: "Who I am and what I do",
     words: "profile bio farhan syakir asweh aan",
   },
   {
     href: "/resume/",
     name: "Resume",
-    what: "Experience, education and a PDF",
+    what: "Experience, education and resume PDF",
     words: "cv pdf experience education skills",
   },
   {
     href: "/contact/",
     name: "Contact",
-    what: "E-mail, LinkedIn and GitHub",
+    what: "Email, LinkedIn and GitHub",
     words: "email mail hire write linkedin github",
   },
   ...listProjects().map((p) => ({

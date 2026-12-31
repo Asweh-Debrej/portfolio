@@ -10,7 +10,7 @@
 | --- | --- |
 | Projects | `content/projects/<slug>.mdx`, see [mdx-pipeline.md](./mdx-pipeline.md) |
 | The sentence on the first screen | `components/desk/Board.tsx`. The home previews and `SITE_DESCRIPTION` say the same in other words |
-| Words of a toy | The toy, and `words` in `components/desk/way.ts` when the name needs others than `what` |
+| Words of a toy | The toy, and `words` in `components/desk/way.ts` when the name needs others than `what`. `WORDS` in `Board.tsx` does the same for the works under "Other projects" |
 | About | `content/about.mdx`, its lead in `components/panes/Body.tsx`, the moments in the MDX |
 | The roads of the years | `lib/career.ts` |
 | Contact | `components/panes/Contact.tsx`, its lead in `components/panes/Body.tsx` |
@@ -32,6 +32,7 @@
 | Open to work | `components/desk/Board.tsx` and `components/panes/Body.tsx` (Contact) |
 | Employer | `site-config.ts`, `app/layout.tsx` (JSON-LD), `lib/career.ts`, both resumes, three project files |
 | A name, title, colour or toy | the MDX, then redraw its link preview |
+| The names of the three groups in All work | `components/panes/AllWork.tsx`. The last one, "Other projects", is also a heading in `Board.tsx` |
 
 `tests/content.test.ts` compares the two resumes and the years, checks links and
 pictures, and fails on an em-dash, an emoji, a straight apostrophe or a phone number.
@@ -124,3 +125,18 @@ must not come back:
 - The housing paper's lowest price class is left out. Asking price is never market value.
 - The usability score of the SPBE Toolkit, 60.71, is below its target of 68, and the page
   says so.
+
+**2026-12-31, the owner's own wording.** The owner read every text of the site and sent
+477 changes, by number. They went in as written, on every surface except the resumes. The
+wording is theirs: change a sentence when a fact changes, and leave the tone alone. A few
+lines differ from what was sent, because the first version said something that is not so:
+
+- The first questions of TanoshiGo were made by a program out of open data, without a
+  model. The kanji that were taken out are ones the course does not teach at all.
+- The speeds of the ring robot's rollers come from its own program, not from the rules.
+- Born Gain in Limitless Poms goes down by one each time, so no sentence about smaller
+  gains fits all boons.
+- MindVerse XR was built by a team at ITB in 2022 and 2023, and shown by the owner in 2025
+  and 2026.
+
+Spelling is British: "colour", "recognise", "Maximise". A training plan is a "program".

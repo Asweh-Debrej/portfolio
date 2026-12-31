@@ -117,7 +117,7 @@ Open windows are not in a store. They belong to the history entry.
   `lib/site-config.ts` and `TODAY` in `lib/career.ts` are constants, moved by hand.
 - Node built-ins only in `scripts/`, tests and build-time functions.
 - No requests to other origins. Fonts and images are in the repository.
-- Contact has no server to send to. "Send" opens the visitor's mail program with
+- Contact has no server to send to. "Open email draft" opens the visitor's mail program with
   the text in it, and the address stands beside it with a copy button.
 
 ## Server and client

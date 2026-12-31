@@ -7,7 +7,8 @@ import { EMAIL } from "@/lib/site-config";
 import { works } from "@/lib/works.generated";
 
 describe("contact", () => {
-  const send = () => new URL(screen.getByRole("link", { name: "Send" }).getAttribute("href")!);
+  const send = () =>
+    new URL(screen.getByRole("link", { name: "Open email draft" }).getAttribute("href")!);
 
   it("can be used without writing or choosing anything", () => {
     render(<Contact />);
@@ -23,7 +24,7 @@ describe("contact", () => {
     fireEvent.change(screen.getByRole("textbox", { name: "Your message" }), {
       target: { value: text },
     });
-    const href = screen.getByRole("link", { name: "Send" }).getAttribute("href")!;
+    const href = screen.getByRole("link", { name: "Open email draft" }).getAttribute("href")!;
     expect(href).toContain("subject=Research%20through%20asweh.com");
     // Mail programs take a plus literally, and want both characters of a line break.
     expect(href).not.toContain("+");
@@ -43,7 +44,7 @@ describe("all work", () => {
     render(<AllWork />);
     const slugs = works.map((w) => w.slug).sort();
     expect(names()).toEqual(works.map((w) => w.slug));
-    for (const name of ["For whom", "My part", "Year"]) {
+    for (const name of ["Who it’s for", "My part", "Year"]) {
       fireEvent.click(screen.getByRole("radio", { name }));
       expect(names().sort()).toEqual(slugs);
     }

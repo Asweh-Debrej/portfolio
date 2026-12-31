@@ -173,7 +173,7 @@ export function Pane({ state, desk, slot, of }: Props) {
           type="button"
           className="grip"
           onKeyDown={nudge}
-          aria-label={`Move ${name}. Arrow keys move it, with Shift they resize it`}
+          aria-label={`Move ${name}. Use the arrow keys to move it, or hold Shift to resize.`}
         >
           <svg viewBox="-.74 -.34 1.48 .68" aria-hidden="true">
             <Truck color="var(--truck, #fff)" />
@@ -189,7 +189,7 @@ export function Pane({ state, desk, slot, of }: Props) {
           type="button"
           data-control
           onClick={() => desk.fill(id)}
-          aria-label={mode === "fill" ? `Make ${name} smaller` : `Fill the screen with ${name}`}
+          aria-label={mode === "fill" ? `Restore ${name}` : `Maximise ${name}`}
         >
           <svg viewBox="0 0 20 20" aria-hidden="true">
             <path d={mode === "fill" ? "M4 10h12" : "M4 10h12M10 4v12"} />

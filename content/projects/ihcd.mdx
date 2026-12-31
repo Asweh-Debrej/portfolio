@@ -5,8 +5,8 @@ slug: "ihcd"
 year: 2024
 rank: 14
 accent: "#2457ff"
-what: "Staff training and skills"
-lead: "Links each job at a provincial inspectorate to the competencies it needs, and to the training that builds them."
+what: "Training and competency records for staff"
+lead: "I built IHCD during my internship at the Inspectorate. It was designed to help administrators see which staff have the skills their jobs require, and which training they still need."
 stage: "Prototype, 2024"
 status: "Internship project. A prototype that never ran on real staff data."
 role: "Full-stack developer, internship"
@@ -25,9 +25,9 @@ import { OneTraining } from "@/components/instruments/OneTraining";
 
 <Intro />
 
-## From a job to a training
+## What training does each job need?
 
-A job at the inspectorate asks for certain competencies, each at a level from 1 to 5. IHCD keeps jobs, competencies, training and staff together, so the personnel office can see which training builds what a job asks for, and who has had it. The office also approves requests for training or turns them down.
+Roles at the Inspectorate require different competencies at levels 1 to 5. IHCD ties these to training courses and staff records, so administrators can find gaps and decide whether to approve training requests.
 
 <Beside
   figure={
@@ -42,17 +42,17 @@ A job at the inspectorate asks for certain competencies, each at a level from 1�
   }
 >
 
-## The mistake in week six
+## Reworking the data model
 
-At a review in the sixth week I found that I had taken the name of a training for the name of a competency.
+Six weeks in, I realised my data model had treated the name of a training course as a competency.
 
-Everything in the program depends on how these records are linked. I rebuilt most of the data model the same day, and that set the project back by more than 25 percent of its plan.
+Most of the app depended on those records. I rebuilt much of the data model that day, setting the project back by more than 25% of the original plan.
 
 </Beside>
 
 ## The standard for a job
 
-Staff can look up what their own job asks for, or any other. Every competency opens to a description and the indicators of its level.
+Staff could look up the skills needed for their own role or another one, with descriptions and indicators for each level.
 
 <Detail
   name="ihcd-level"
@@ -65,7 +65,7 @@ Staff can look up what their own job asks for, or any other. Every competency op
 
 ## My part
 
-I designed and wrote all of it as an intern at the inspectorate. The staff it was meant for gave short feedback in interviews, but had no time for a structured test.
+I designed and built the prototype on my own as an intern. I received feedback from staff in short interviews, but there wasn’t time for structured user testing.
 
 ## All screens
 

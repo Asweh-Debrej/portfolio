@@ -8,12 +8,13 @@ const SCALES = [
 ];
 /** What follows, by which of the two cables are in. */
 const SAYS = {
-  "true,true": "Both scales are read, and it makes no difference whether the window is open.",
+  "true,true": "Both scales keep reporting, even if you close the window.",
   "true,false":
-    "The outgoing scale shows a dash, so nobody can save an old number. The incoming one goes on weighing.",
+    "The outgoing scale is disconnected. Its last reading can’t be saved, but the incoming scale still works.",
   "false,true":
-    "The incoming scale shows a dash, so nobody can save an old number. The outgoing one goes on weighing.",
-  "false,false": "Nothing can be weighed. When a cable is back, the program reconnects by itself.",
+    "The incoming scale is disconnected. Its last reading can’t be saved, but the outgoing scale still works.",
+  "false,false":
+    "Both scales are disconnected. Plug either one back in and the app will reconnect.",
 };
 
 /** Two scales on one computer, and what is left when a cable comes out. */

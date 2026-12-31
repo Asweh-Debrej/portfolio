@@ -6,7 +6,7 @@ year: 2026
 rank: 9
 accent: "#ff9cc8"
 what: "Estimating house asking prices"
-lead: "A study of house asking prices in Indonesia, and a small app that came out of it. Half a million listings from two sites were merged, and seven models learned to estimate the price."
+lead: "We combined 533,142 property listings from two Indonesian sites and compared seven models for estimating house asking prices. Our published study also looks at which features mattered most. We built a prototype app to try the estimates."
 stage: "Published in 2026"
 status: "Published in the International Journal of Housing Markets and Analysis, 2026."
 role: "Second author, data and backend"
@@ -32,7 +32,7 @@ import { AskingPrice } from "@/components/instruments/AskingPrice";
 
 ## The price a seller asks
 
-In Indonesia, asking prices are public and sale prices are not. The models learned asking prices, so what they estimate is an asking price too. That may not be what the house is worth.
+A listing tells you what the seller wants, not what the buyer eventually pays. We trained the models on asking prices, and that’s what they estimate.
 
 ## One table from two sites
 
@@ -40,28 +40,28 @@ The listings come from 99.co and Lamudi. They have different names for the same 
 
 <Merged />
 
-Place names were checked against lists of Indonesia’s cities, districts and villages. After cleaning and merging, 533,142 listings were left, each with more than 70 attributes. About 95 percent of the homes are on Java.
+We checked place names against lists of Indonesia’s cities, districts and villages. After cleaning and joining the two sources, we had 533,142 listings with over 70 attributes per property. About 95% were on Java.
 
 ## Seven models
 
-The listings were split into price classes first, and each class got models of its own. Tuned XGBoost had the smallest error in both classes shown here, just ahead of a random forest. In the app, whoever asks has to choose the class, and for a home without a price that is a guess.
+We trained each model separately for each price class. Tuned XGBoost had the lowest error in the two classes shown here, just ahead of random forest. One drawback of the prototype is that you have to choose a price class before you get an estimate.
 
 <ModelErrors />
 
 The paper also covers a third class, for the lowest prices.
 
-## The attributes the model relied on
+## What matters to the model?
 
 For cheaper homes the model relied first on the house itself: the garage, then the bathrooms. For expensive homes it relied on the address.
 
 <Leanings />
 
-This shows what the model used. It does not show whether something raises or lowers a price, or why one particular house got its estimate.
+This ranking tells us how important each feature was to the model overall. It doesn’t tell us whether a feature pushes the price up or down, or explain the price of a particular house.
 
 ## My part
 
 The paper is called “Integrating multi-source data and explainable AI for housing market analysis in Indonesia”. I am its second author. Ivan Aldy Ganesen trained the models and led the paper. The other authors are Fawwaz Abrial Saffa, Ayu Purwarianti and Nugraha Priya Utama.
 
-I wrote the scraper for 99.co, explored, cleaned and merged the data, and derived the attributes for facilities.
+I wrote the 99.co scraper, explored and cleaned the data, merged the two sources and derived the attributes for property facilities.
 
-We also made a small web app and called it Juragan Properti, roughly “property boss”. You choose a spot on a map, describe a house and get an estimate. I built the API and the input form, and Fawwaz built most of the map. It stayed a prototype.
+We turned the research into a small prototype called Juragan Properti. Pick a point on a map, fill in the details of a house and get an estimated asking price. I built the API and input form; Fawwaz built most of the map.

@@ -5,10 +5,10 @@ slug: "wira-truckscale"
 year: 2026
 rank: 1
 accent: "#2457ff"
-what: "Weighbridge software"
-lead: "Windows software for a truck weighbridge. A truck is weighed full, then empty, and the difference goes on a printed ticket. It runs on one computer, without a network."
+what: "Offline weighbridge software"
+lead: "Weighbridge software for sites without a network. Operators can weigh trucks, print tickets and look up past transactions on a single Windows PC."
 stage: "In use at one site"
-status: "In use at one site since December 2026. Formal acceptance is still open."
+status: "In use at one site since 15 December 2026. Formal acceptance is pending."
 role: "Software Engineer at Wira Utama"
 part: "On my own"
 audience: "Companies"
@@ -30,14 +30,14 @@ import { Weighing } from "@/components/instruments/Weighing";
 
 ## The weighing screen
 
-At the site that uses it, trucks bring in household waste and take away fuel made from it. One operator looks after two scales from one computer, and each scale has its own form.
+At the first site, trucks bring in household waste and collect fuel made from it. One operator can use both scales from the same computer, with a separate form for each.
 
 <Detail
   name="truckscale-form"
   alt="Weighing screen: 13,450 kg, steady, above the form for truck F 8274 UJ. Six fields are filled in and marked as suggestions."
   whole="truckscale-first"
 >
-  Typing the number plate brings up what is known about the truck. Every field filled in that way is marked “Saran”, a suggestion. The save button works once the weight is steady.
+  Enter a plate number and the app suggests any details it already knows about that truck. Suggested fields are marked “Saran”. The save button becomes available when the scale is steady.
 </Detail>
 
 <Beside
@@ -52,21 +52,21 @@ At the site that uses it, trucks bring in household waste and take away fuel mad
 
 ### The printed ticket
 
-Windows only confirms that the printer has taken the job. So the program asks: “Tiket tercetak?”
+Windows can tell the app that the printer accepted a job, but not that the ticket came out. So the app asks the operator: “Tiket tercetak?”
 
-If a print may have failed, nothing is printed again until somebody has checked the printer.
+If a ticket might not have printed, the operator checks the printer before issuing another one.
 
 </Beside>
 
 <Band>
 
-## A truck that comes back a day later
+## What if the truck comes back tomorrow?
 
 <OldVisit />
 
 </Band>
 
-The program asks about every open visit older than two hours, and saves nothing until it has an answer.
+After two hours, the app asks the operator what happened to an unfinished visit before it lets them save another weighing.
 
 <Detail
   name="truckscale-question"
@@ -80,13 +80,13 @@ The program asks about every open visit older than two hours, and saves nothing 
 
 ## The first day at the site
 
-On 15 December 2026, its first day in use, the program could not read the scale. Every make of scale sends its numbers in its own format, and the one set here was not among those it knew.
+On 15 December 2026, the first day on site, the scale sent a format the app didn’t recognise.
 
 <Bytes />
 
 </Band>
 
-A panel in the settings shows what comes in when no known format fits. It matched one in the maker’s manual, and a version that could read it was ready the same afternoon.
+The raw-data panel in Settings let me see what the scale was sending. I found the format in the manufacturer’s manual and had a working update by that afternoon.
 
 <Detail
   name="truckscale-bytes"
@@ -108,11 +108,11 @@ A panel in the settings shows what comes in when no known format fits. It matche
   }
 >
 
-## Rules against false weights
+## Keeping the original weight on record
 
 - A correction needs evidence, a reason and a password. The original measurement stays on file.
-- Typing in a weight by hand is switched off unless an administrator allows it. A typed weight is marked on the ticket and in the report.
-- The receipt after the first weighing says that it is not a weighing ticket, because a printed gross weight could pass as proof of a load.
+- Only an administrator can enable manual weight entry. Any manually entered weight is marked as such on the ticket and in reports.
+- The first receipt says it isn’t a weighing ticket. The gross weight alone doesn’t prove how much a truck carried.
 
 </Beside>
 
@@ -124,7 +124,7 @@ A panel in the settings shows what comes in when no known format fits. It matche
 
 </Band>
 
-The weighbridge computer has no network connection. A Windows service written in Rust reads the scales and owns the database and the print queue. The window on the screen is a separate program, so the scales are still read when it is closed.
+There’s no network at the site. A Windows service written in Rust reads both scales and manages the database and print queue. The operator can close the window without stopping the service.
 
 <Detail
   name="truckscale-cable"
@@ -134,13 +134,13 @@ The weighbridge computer has no network connection. A Windows service written in
   The program itself with two simulated scales, one of them disconnected.
 </Detail>
 
-A second weighing and its ticket are stored in one step, so neither exists without the other. Backups are checked after they are written, and updates arrive as signed files.
+The second weighing and ticket are saved in the same transaction. The app checks each backup after writing it and accepts signed software updates.
 
 ## My part
 
-I am the only developer. I decide how the program should behave, and I check what the AI agents write, which is much of the code. Automated tests run it against a simulated scale, also with the connection cut and after a restart.
+I’m the sole developer. I work on everything from what the operator sees to how the service talks to the scales. AI helps me write the code, and I test with simulated readings, cable disconnections and restarts.
 
-One site has been recording its weighings with it since 15 December 2026. The formal acceptance test is still to come. It covers loaded trucks on both scales, the printed form and the work of the operators.
+The app has been recording weighings at one site since 15 December 2026. Formal acceptance still needs to cover loaded trucks on both scales, the printed tickets and the operators’ workflow.
 
 ## All screens
 

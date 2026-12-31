@@ -17,11 +17,11 @@
 | Master's thesis | `Thesis` | Moves four ratings from judgement to checklist | Indicator 4 in the appendix of the thesis |
 | Juragan Properti | `Drivers` | Swaps the price class | Feature importance in the paper, `lib/instruments/housing.ts` |
 | Asisten Akademik | `Week` | Moves a class out of a clash | Made up |
-| In-Jabar | `Report` | Refuses one attachment, and the report goes back | The rule of the prototype |
+| In-Jabar | `Report` | Rejects one attachment, and the report goes back | The rule of the prototype |
 | Elephant robot | `Rings` | Throws a ring at the next pole | Pole heights of the contest, drawn |
 | Paragon Planner | `Degrees` | Goes to another degree and its price | The planner's own results, `lib/instruments/paragon.ts` |
 
-The seven works under "Smaller works" have small toys with two or three states. All of
+The seven works under "Other projects" have small toys with two or three states. All of
 them are the same button, `Steps.tsx`, around a drawing from `small.tsx`:
 
 | Work | A press | Where it comes from |

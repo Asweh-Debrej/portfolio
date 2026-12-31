@@ -17,26 +17,26 @@ interface Moment {
 const DAY: Moment[] = [
   {
     clock: "05:57",
-    text: "The gate opens in three minutes. Three trucks have been standing in front of it since last night. This driver has only just left.",
+    text: "Three trucks have been at the gate since last night. It opens in three minutes. This driver has just set off.",
     map: "Map at 05:57. Three trucks stand at the closed gate, and nobody is inside.",
     phone: "The driver’s phone at 05:57: driving at 27 km/h, no trips yet.",
   },
   {
     clock: "08:30",
-    text: "The morning peak. Seventeen trucks queue on the road and three more wait inside for the scale. A truck that joins now waits about two hours. This driver has been in line since 07:57.",
+    text: "Morning rush. Seventeen trucks on the road and three more waiting for the scale. Joining the queue now means a wait of about two hours. This driver has been here since 07:57.",
     map: "Map at 08:30. A line of trucks bends away from the gate, and more wait behind it for the scale.",
     phone: "The driver’s phone at 08:30: in the queue, at the gate, waiting for 34 minutes.",
   },
   {
     clock: "10:44",
-    text: "The wait is down to 22 minutes. This driver’s first trip has been counted, and the second load should reach the gate around 12:01.",
+    text: "The wait is down to 22 minutes. This driver has one trip on record and should reach the gate with the next load around 12:01.",
     map: "Map at 10:44. A handful of trucks is left at the gate.",
     phone:
       "The driver’s phone at 10:44: heading for the landfill, arrival around 12:01, one trip today.",
   },
   {
     clock: "13:46",
-    text: "No queue any more, and 571.9 tonnes have been weighed. This driver has parked after two trips and 162 kilometres.",
+    text: "No queue left. So far, 571.9 tonnes have been weighed. This driver has parked after two trips and 162 kilometres.",
     map: "Map at 13:46. One truck is near the scale and one is tipping its load.",
     phone: "The driver’s phone at 13:46: parked, two trips and 161.7 kilometres today.",
   },
@@ -188,8 +188,8 @@ export function RitaseDay() {
           ))}
         </div>
         <figcaption>
-          The supervisors’ map and one driver’s phone in the same minute. The interface is
-          Indonesian; the client, the places and the trucks are made up. Map data © OpenStreetMap
+          The control room and a driver’s phone at the same time. The interface is in Indonesian;
+          the client, locations and trucks in this demo are fictional. Map data © OpenStreetMap
           contributors, boundaries BPS and OCHA ROAP.
         </figcaption>
       </div>

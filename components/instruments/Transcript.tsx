@@ -47,14 +47,14 @@ export function Transcript() {
   const [one] = changed;
   const news =
     changed.length === 1
-      ? `${COURSES[one].code} went from ${SIGNED_GRADES[one]} to ${grades[one]}.`
+      ? `${COURSES[one].code} changed from ${SIGNED_GRADES[one]} to ${grades[one]}.`
       : `${NUMBERS[changed.length]} grades have changed.`;
   const says = !changed.length ? 0 : !match ? 1 : changed.some((i) => at[i] < READ) ? 3 : 2;
   const sayings = [
     ["Every grade is as it was signed.", "Press one to change it."],
-    [news, "The check notices it."],
-    [news, "The check notices nothing."],
-    [news, "The hash takes this D for an A."],
+    [news, "The check detects the change."],
+    [news, "The check misses the change."],
+    [news, "The hash treats D as A."],
   ];
 
   return (

@@ -43,18 +43,21 @@ export interface Stop {
   phone: Spot;
 }
 
-/** Height of each straight, by the row of works that stands on it. */
+/**
+ * Height of each straight, by the row of works that stands on it. On a phone there is room
+ * for a second line under a name.
+ */
 const DESK = { a: 11.5, b: 22.2, c: 35.9, d: 46.5, end: 62.9 };
 const PHONE = {
   a: 11.4,
-  b: 19.9,
-  c: 28,
-  d: 39.5,
-  week: 54.1,
-  e: 67.4,
-  f: 79.3,
-  g: 90.8,
-  end: 124.4,
+  b: 20.2,
+  c: 28.3,
+  d: 39.8,
+  week: 55.2,
+  e: 69.3,
+  f: 81.2,
+  g: 92.7,
+  end: 126.3,
 };
 /** The left edge of whatever stands on a straight. */
 const LEFT = 3.2;
@@ -68,7 +71,7 @@ export const STOPS: Stop[] = [
   {
     slug: "fmb-monitoring",
     toy: "shift",
-    words: "Which machines are working",
+    words: "Are the machines working?",
     desk: { toy: [17.7, DESK.a - 8.5], plate: [17.9, DESK.a - 8.9] },
     phone: { toy: [2.7, PHONE.a - 8.5], plate: [LEFT_PHONE, PHONE.a - 9] },
   },
@@ -81,7 +84,7 @@ export const STOPS: Stop[] = [
   {
     slug: "spbe-maturity-thesis",
     toy: "thesis",
-    words: "Getting raters to agree",
+    words: "How well do assessors agree?",
     desk: { toy: [LEFT, DESK.b - 4.8], plate: [LEFT, DESK.b - 5.3] },
     phone: { toy: [LEFT_PHONE, PHONE.c - 3.7], plate: [LEFT_PHONE, PHONE.c - 4.2] },
   },

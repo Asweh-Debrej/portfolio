@@ -9,8 +9,8 @@ export default function NotFound() {
     <main id="main" className="lost">
       <h1>No page here</h1>
       <p>
-        The address may have changed. <a href="/">Go to the desk</a> or see{" "}
-        <a href="/projects/">all work</a>.
+        The address may have changed. <a href="/">Head back to the desk</a> or{" "}
+        <a href="/projects/">browse all projects</a>.
       </p>
       <svg viewBox="0 0 20 1" aria-hidden="true">
         <path d="M-30 .5H19.5" className="lost-road" />

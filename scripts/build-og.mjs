@@ -125,7 +125,7 @@ function serve() {
 }
 
 /** Runs in the page: keeps one piece of it and builds the preview around that. */
-function compose({ name, what, field, ink, floor, piece, photo, href }) {
+async function compose({ name, what, field, ink, floor, piece, photo, href }) {
   const box = document.createElement("div");
   box.className = "og";
   const thing = photo
@@ -149,7 +149,7 @@ function compose({ name, what, field, ink, floor, piece, photo, href }) {
     body { width: 1200px; height: 630px; overflow: hidden; background: ${field} !important; color: ${ink} }
     .og { position: absolute; inset: 0; overflow: hidden; letter-spacing: -.028em }
     .og h1 { position: absolute; left: 60px; top: 46px; font-size: 150px; line-height: .9; font-weight: 800; white-space: nowrap }
-    .og > p { position: absolute; left: 66px; top: 196px; max-width: none; font-size: 46px; line-height: 1.15; font-weight: 640; letter-spacing: -.01em }
+    .og > p { position: absolute; left: 66px; top: 196px; max-width: 1068px; font-size: 46px; line-height: 1.15; font-weight: 640; text-wrap: balance; letter-spacing: -.01em }
     .og-piece { position: absolute; letter-spacing: 0 }
     .og-piece .toy { position: static !important }
     .og-piece .ratings-scale { background: var(--ink) }
@@ -162,12 +162,21 @@ function compose({ name, what, field, ink, floor, piece, photo, href }) {
   document.documentElement.dataset.paint = "yellow";
   document.head.append(style);
   document.body.replaceChildren(box);
+  // A photograph has no height before it is read.
+  if (photo) await thing.decode();
   // The name takes the width it can get.
   const title = box.querySelector("h1");
   const fit = Math.min(1, 1080 / title.offsetWidth);
   title.style.fontSize = `${150 * fit}px`;
   title.style.top = `${46 + 20 * (1 - fit)}px`;
-  box.querySelector("p").style.top = `${title.offsetTop + title.offsetHeight + 24}px`;
+  const line = box.querySelector("p");
+  line.style.top = `${title.offsetTop + title.offsetHeight + 24}px`;
+  // A line that would run into the piece stays beside it, on two lines. The box of a toy
+  // can be much wider than what it draws, and then there is no room to speak of.
+  const [words, shape] = [line, spot].map((part) => part.getBoundingClientRect());
+  const room = shape.left - words.left - 30;
+  if (room > 450 && words.width > room && words.bottom > shape.top - 24)
+    line.style.maxWidth = `${room}px`;
 }
 
 const only = process.argv.slice(2);

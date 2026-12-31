@@ -5,10 +5,10 @@ slug: "elephant-robot-krai"
 year: 2023
 rank: 12
 accent: "#ff4326"
-what: "Throws rings onto poles"
-lead: "One of two robots the ITB team built for KRAI 2023, the Indonesian round of the ABU Robocon contest. A person drives it, and rollers throw rings onto poles."
+what: "A robot that throws rings"
+lead: "I worked on the firmware for one of ITB’s two robots at KRAI 2023, the Indonesian ABU Robocon competition. Its driver had to throw rings onto poles at different distances and heights."
 stage: "KRAI 2023"
-status: "Third in its region, then one of 24 teams in the national round."
+status: "Third in our regional round, then one of 24 teams in the national round."
 role: "Control engineer, Unit Robotika ITB"
 part: "In a team"
 audience: "Research"
@@ -33,22 +33,22 @@ That year’s rules call the two robots the elephant and the rabbit. The elephan
 
 A match lasts three minutes, and there are eleven poles. Somebody drives the robot with a PlayStation 3 controller, turns it towards a pole and fires by hand. The program holds the speeds of the wheels and the rollers.
 
-## Four threads
+## Separating the control loops
 
-A thread is a part of a program that runs next to the others. In the end this robot had four, one for each of its parts.
+We eventually split the program into four threads: driving, controller input, the rollers and the ring magazine.
 
 <OneThrow />
 
-At first the controller and the wheels shared one loop. I gave the controller a thread of its own on 3 June, and tried ten threads the same evening. The next day I went back to two, because the split did not match the parts of the robot. Two weeks later the magazine and the rollers got their own, which kept the servo of the magazine steady.
+On 3 June I gave the controller its own thread, then tried ten threads that evening. That split didn’t fit the robot, so the next day I went back to two. Later we gave the magazine and rollers their own threads, which kept the magazine servo steady.
 
 ## A sensor we no longer used
 
-At the end of May we took the aiming controls off the robot. The program still asked the aiming sensor for its reading, in every round of the loop that fires the rings. On 18 June, six days before the national round, I timed that reading at 103 milliseconds and switched it off.
+We had removed the aiming controls in May, but the firing loop still asked the sensor for a reading. Six days before the national round, I timed that read at 103 ms and took it out of the loop.
 
 <ShooterLoop />
 
 ## My part
 
-Seven people wrote the program, and mine is the second-largest number of commits. I made the presets that set both rollers for one kind of pole, chose their buttons and tuned the speeds for all three kinds. I also split the program into threads and found the problem with the sensor.
+Seven of us wrote the firmware; I had the second-highest commit count. My work was on the three pole presets, mapping the buttons, tuning both rollers, splitting the program into threads and finding the slow sensor.
 
-Teammates wrote most of the shooter, the magazine and the wheel control.
+My teammates wrote most of the shooter, magazine and wheel control.

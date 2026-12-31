@@ -22,6 +22,8 @@ const at = (x: number, y = 0) => ({ "--x": x, "--y": y }) as CSSProperties;
 const IN_STACK = 5;
 const ROLLER = 0.33;
 
+const inRpm = (speed: number) => `${speed.toLocaleString("en")} rpm`;
+
 /**
  * Three poles at their real distance and height. A press on one sets the speed
  * of both rollers and throws a ring at it.
@@ -82,8 +84,8 @@ export function RingThrow() {
       <div className="throw-says">
         <h2>Pick a pole</h2>
         <p aria-live="polite">
-          {points} points, {height.toFixed(1)} m high. Rollers at {upper.toLocaleString("en")} rpm
-          above and {lower.toLocaleString("en")} below.
+          {points} points, {height.toFixed(1)} m high. Upper roller: {inRpm(upper)}. Lower roller:{" "}
+          {inRpm(lower)}.
         </p>
       </div>
       <div ref={scene} className="throw-scene">
@@ -132,8 +134,8 @@ export function RingThrow() {
         ))}
       </div>
       <figcaption>
-        Points, heights, distances and roller speeds are the real ones. The robot and the flight are
-        only sketched, and here every ring lands.
+        The scores, pole heights and distances are from the competition, and the roller speeds are
+        from our program. The robot and its flight path are simplified, and here every ring lands.
       </figcaption>
     </figure>
   );

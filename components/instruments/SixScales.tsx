@@ -43,9 +43,9 @@ export function SixScales() {
         }}
       />
       <div className="stacked scales-says" aria-live="polite">
-        <p data-on={way === "chosen" || undefined}>The same papers, and any level from 1 to 5.</p>
+        <p data-on={way === "chosen" || undefined}>Same evidence, different ratings from 1 to 5.</p>
         <p data-on={way === "counted" || undefined}>
-          Nobody ends up more than one level from the others.
+          With the checklist, the ratings here are at most one level apart.
         </p>
       </div>
       <div ref={rows} className="scales-rows" role="list">
@@ -96,9 +96,9 @@ export function SixScales() {
         })}
       </div>
       <figcaption>
-        One ball is one rating by one person. Seven people rated the same invented agency, each on
-        some of these six topics out of the 47 that SPBE has. A checklist can also come out at 0,
-        for work that is not in place yet.
+        Each ball represents one person’s rating. Seven participants assessed the same fictional
+        agency across some of the six topics shown, out of SPBE’s 47 indicators. The checklist can
+        give a level of 0 when a practice is absent.
       </figcaption>
     </figure>
   );

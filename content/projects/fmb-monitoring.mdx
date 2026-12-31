@@ -5,8 +5,8 @@ slug: "fmb-monitoring"
 year: 2026
 rank: 6
 accent: "#ff8a1f"
-what: "Live monitoring of machines"
-lead: "Shows which excavators and bulldozers are working, idling, switched off or out of contact. Each one carries a tracker."
+what: "Monitoring for excavators and bulldozers"
+lead: "A dashboard for people who manage excavators and bulldozers. They can see which machines are working, idling, off or offline, and look back at how each one spent its day."
 stage: "On real machines"
 status: "Running with real machines since October 2026."
 role: "Software Engineer at Wira Utama"
@@ -36,7 +36,7 @@ import { MachineWatch } from "@/components/instruments/MachineWatch";
   “Bekerja” is working and “Mati” is off. Satellite picture: Esri.
 </Detail>
 
-Machines with an alarm come first in the list. On the map, every marker has the colour of its state.
+Machines with an alarm appear first. Their map markers show their current state by colour.
 
 <Beside
   figure={
@@ -49,13 +49,13 @@ Machines with an alarm come first in the list. On the map, every marker has the 
   }
 >
 
-## One day of one machine
+## A day in the life of one machine
 
-The strip shows this bulldozer’s day from midnight to midnight. It worked for 7 hours and 9 minutes, and it idled for an hour and a half.
+This bulldozer worked for 7 hours and 9 minutes and idled for an hour and a half. You can see when each took place on the timeline.
 
 Any moment can be played back, with the place on the map, the speed and the battery at that time.
 
-Records that arrive late fill in the day they belong to. They never change what a machine is doing now.
+If records arrive late, they fill in the day they belong to without changing the machine’s latest status.
 
 </Beside>
 
@@ -79,7 +79,7 @@ Records that arrive late fill in the day they belong to. They never change what 
 - **A low battery.**
 - **An engine that runs** outside working hours.
 
-They appear on the dashboard. It does not send messages yet.
+Alarms appear on the dashboard. The app doesn’t send notifications outside it yet.
 
 </Beside>
 
@@ -96,23 +96,23 @@ They appear on the dashboard. It does not send messages yet.
 
 ## New trackers
 
-A tracker nobody has registered is stored from its first message, but it stays off the map until somebody has approved it.
+When a new tracker connects, the system starts saving its data. It won’t appear on the fleet map until someone approves it.
 
-A tracker only gets its receipt once the data is in the database. Without one, it sends the data again.
+The gateway tells a tracker that its data arrived only after saving it. If the tracker doesn’t get that reply, it sends the data again.
 
-Other systems read the same data through an API. Each agency has its own key, which opens only its own machines.
+Other applications can read the data through an API. Each agency gets a key for its own machines only.
 
 </Beside>
 
 ## My part
 
-A colleague built the first prototype on 20 October 2026. I rewrote the gateway and the dashboard the day after and have developed the system since, with AI agents on the code. It started with real machines that same week.
+A colleague put together the first prototype on 20 October 2026. I rebuilt the gateway and dashboard the next day and have worked on the system since, with AI helping on the code. It began receiving data from actual machines that week.
 
-The calculated engine hours have not been compared with the meters on the machines yet. A battery at 26 volts or more counts as a running engine, and I have measured that on one excavator only. A machine that only drives around counts as working, because the tracker detects movement.
+I haven’t compared the calculated engine hours with the actual meters yet. The 26 V threshold has been checked on one excavator only. For now the system uses movement to decide when a machine is working, so driving alone also counts.
 
 ## All screens
 
-Gateway 2.1.0, with eight invented machines at a place I picked for the pictures.
+Gateway 2.1.0, showing eight fictional machines at a location chosen for the screenshots.
 
 <Screens
   shots={[

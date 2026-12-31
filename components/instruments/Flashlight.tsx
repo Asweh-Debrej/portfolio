@@ -124,7 +124,7 @@ export function Flashlight() {
         </div>
       </div>
       <figcaption>
-        A still from the game. The moving light was added here and brightens it.{" "}
+        A still from the game with an interactive flashlight added for this demo.{" "}
         <a
           className="whole"
           href={`/work/${HALL}.webp`}

@@ -5,11 +5,11 @@ slug: "paragon-planner"
 year: 2026
 rank: 13
 accent: "#a5d8ff"
-what: "Bloons TD 6 cost planner"
-lead: "In the game Bloons TD 6, a Paragon gets stronger with every degree, and every degree has a price. This tool finds the cheapest way to the one you want."
+what: "Find the cheapest Paragon build"
+lead: "If you play Bloons TD 6, give the planner your towers, pops and target Paragon degree. It works out what to buy so you don’t spend more cash than you need to."
 stage: "Live"
 status: "Live and free, version 1.2."
-role: "Sole developer, with an AI agent"
+role: "Sole developer"
 part: "On my own"
 audience: "Players"
 summary: "Planner for Bloons TD 6 Paragons. Say what you own and which degree you want, and it lists up to three routes, from the easiest to the cheapest."
@@ -31,7 +31,7 @@ import { DegreeRoad } from "@/components/instruments/DegreeRoad";
 
 ## Paragons and degrees
 
-In Bloons TD 6 you place towers that pop balloons. Three of the strongest towers of one kind can merge into a Paragon. It takes in all your other towers of that kind, and its degree, from 1 to 100, depends on what those had cost and popped. Money can be paid straight into it as well.
+Three top-tier towers of the same kind can merge into a Paragon. Its degree depends on the value, upgrades and pops of the sacrificed towers and the extra cash you put in.
 
 So there are many ways to a degree: buy more towers first, upgrade the ones you have, pay the rest in cash, or keep playing until they have popped enough.
 
@@ -48,11 +48,11 @@ So there are many ways to a degree: buy more towers first, upgrade the ones you 
 
 ## Up to three routes
 
-You enter what you own and the degree you are after. The planner answers with a list of what to buy.
+Tell the planner what you already own and the degree you want. It gives you up to three shopping lists.
 
-- **Easy** takes the fewest new towers.
-- **Balanced** gives all new towers the same upgrades.
-- **Cheapest** costs the least and can take many towers to place.
+- **Easy:** place the fewest new towers.
+- **Balanced:** use the same upgrades for all new towers.
+- **Cheapest:** spend the least cash, even if that means more towers to place.
 
 </Beside>
 
@@ -62,15 +62,15 @@ On the way to degree 40, placing 28 more towers saves $11,760, which is three pe
 
 <Prices />
 
-## Checks
+## Checking the solver
 
-The search goes through every combination that can matter. On 250 small random problems it gave the same answers as a program that simply tries everything.
+I compared its answers against a slower program that tries every possible option on 250 small, random cases. The results matched in all 250.
 
-The rules and prices come from the data of game version 58.1. No plan has been compared with the game itself yet. Where a rule is unclear, the planner counts with the worse case, so that a plan still holds.
+The rules and prices come from game version 58.1. I haven’t tested the plans in the game yet. Where a mechanic is uncertain, the solver assumes the less favourable case.
 
 ## My part
 
-I built it on my own in a day, from written briefs, with an AI agent on the code. It is a fan-made tool, and Bloons TD 6 belongs to Ninja Kiwi.
+I wrote the specification and built the planner in a day with an AI coding agent. It’s an unofficial fan tool; Bloons TD 6 belongs to Ninja Kiwi.
 
 ## All screens
 

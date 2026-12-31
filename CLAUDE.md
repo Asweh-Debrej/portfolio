@@ -117,6 +117,7 @@ In CSS:
 - `scroll-snap-type` and the browser's own scrolling leave a focused item in a row cut off. `Screens.tsx` scrolls it in.
 - An absolutely placed child makes its scroll container scroll unless something between them is `position: relative`.
 - Neighbouring blocks of one colour show a hairline. Overlap them by a pixel.
+- A longer `what` shows in five places: the desk, the road of a phone, All work, the head of the window and the link preview. Look at all of them, the head at 560 to 720 px as well.
 - Anything scaled on hover next to an invisible `input` rises above it and ends the hover. Give the input `z-index: 1`.
 
 In browsers:

@@ -42,7 +42,7 @@ export function article(file: ArticleFile) {
               ))}
             </ul>
           </div>
-          <WriteToMe field={meta.accent}>Have a question or a project?</WriteToMe>
+          <WriteToMe field={meta.accent}>Have something in mind?</WriteToMe>
         </footer>
       </>
     );

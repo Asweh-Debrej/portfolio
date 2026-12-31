@@ -175,8 +175,8 @@ const pixelRange = (
 
 export const SMALL: Record<string, StepsProps> = {
   ihcd: {
-    labels: ["Link the training to three competencies", "Link it to one again"],
-    says: ["One training for one competency", "One training for three competencies"],
+    labels: ["Link the training course to three competencies", "Link it to one again"],
+    says: ["One course, one competency", "One course, three competencies"],
     children: ihcd,
   },
   "mindverse-xr": {

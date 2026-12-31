@@ -419,6 +419,13 @@
   --track: var(--page-ink);
   --track-ink: var(--page);
 }
+/* The four orders do not fit in one row on a phone. Two and two, or the last stands alone. */
+@container (max-width: 420px) {
+  .all .choice > div {
+    display: grid;
+    grid-template-columns: auto auto;
+  }
+}
 .all section {
   margin-top: 1.8rem;
 }
@@ -631,9 +638,12 @@
   place-items: center;
   align-self: center;
   height: 88%;
+  padding-inline: 0.5rem 0.7rem;
   border-radius: 14px 36% 36% 14px / 14px 26% 26% 14px;
-  font-size: 1.25rem;
+  font-size: clamp(1.0625rem, 3cqi, 1.25rem);
   font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
   transition: transform 0.28s var(--ease);
 }
 .mail-truck a:is(:hover, :focus-visible) {

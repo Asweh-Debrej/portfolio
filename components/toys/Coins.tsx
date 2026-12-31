@@ -89,7 +89,7 @@ export function Coins({ say }: ToyProps) {
             type="button"
             data-play={i === WEAKEST || undefined}
             onClick={() => press(i)}
-            aria-label={`${a.name}, level ${levels[a.key]}. Add one`}
+            aria-label={`${a.name}, level ${levels[a.key]}. Increase level.`}
           />
         ))}
       </div>

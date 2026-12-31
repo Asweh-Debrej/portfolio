@@ -5,14 +5,14 @@ slug: "asisten-akademik-next-gen"
 year: 2025
 rank: 10
 accent: "#9fefd6"
-what: "Class schedules for students"
-lead: "A planner for students at Institut Teknologi Bandung (ITB): next semester’s timetable before registration opens, and a calendar of deadlines shared with classmates."
+what: "Timetables and deadlines with classmates"
+lead: "I built Asisten Akademik for ITB students who wanted to work out their timetable before registration opened. It also gave them a shared place to keep course deadlines."
 stage: "Pilot, 2025"
-status: "Pilot from May to October 2025. More than 150 students signed up."
+status: "Pilot, May–October 2025. More than 150 students registered."
 role: "Sole developer, for my bachelor’s thesis"
 part: "On my own"
 audience: "Learners"
-summary: "Planner for ITB students: timetables without clashes and a shared calendar of deadlines. More than 150 students signed up during a six-month pilot."
+summary: "Academic planner for ITB students, with timetable planning, conflict detection and shared deadlines. More than 150 students registered during its six-month pilot."
 stack: ["Bun", "Hono", "MongoDB", "Next.js", "React", "HeroUI", "Auth.js", "Zod"]
 tags: ["education", "full-stack", "planner"]
 relation: "Also for learners"
@@ -41,9 +41,9 @@ import { Timetable } from "@/components/instruments/Timetable";
 
 ## Before registration opens
 
-Students look up the courses they need and see the week those make. Another class of the same course can be previewed in the week before it is saved.
+Students could look up the courses they wanted, see what their week would look like and try different class sections before adding them.
 
-The app marks a clash in red and leaves the choice to the student. It does refuse the same course twice, and more than 24 credits.
+A clash appears in red, but the student can decide what to do about it. The app blocks adding the same course twice or going over 24 credits.
 
 </Beside>
 
@@ -61,9 +61,9 @@ The app marks a clash in red and leaves the choice to the student. It does refus
 
 ## Deadlines shared with classmates
 
-One student writes a deadline down, and everybody who follows that calendar has it too. It helps most when you know nobody else in the class.
+When someone adds a deadline to a shared calendar, everyone following it sees it. Even if they don’t know anyone else in that class yet.
 
-Everybody marks a task as done or ignores it for themselves. Only its author can change or delete it.
+Students can mark a task done or hide it from their own list. Only the person who added it can change or delete it for everyone.
 
 </Beside>
 
@@ -76,25 +76,25 @@ Everybody marks a task as done or ignores it for themselves. Only its author can
   Six deadlines in two weeks, from the calendars of five classmates.
 </Detail>
 
-## Seven ideas, rated by students
+## What did students actually want?
 
-Before I built anything, I asked students how much they needed each of seven ideas. The alarm came first, but it has to reach a phone, and notifications from a browser do not always arrive. I built the next two.
+Before building the app, I asked students about seven ideas. They wanted attendance alarms most, but I couldn’t guarantee reliable reminders from a browser. I built their next two priorities.
 
 <Ideas />
 
 The averages are the ones printed in my thesis. The calendar was added to the survey last, and the nine answers shown for it would give 0.78.
 
-## Tests and the pilot
+## Testing and the pilot
 
-Ten testers gave the app 74.8 out of 100 on the System Usability Scale. Fifteen rated how satisfied they were, 0.84 out of 1 on average. Dropping a course and unfollowing a calendar confused them, and they had trouble finding their class hours in the calendar.
+Ten testers gave the app an average System Usability Scale score of 74.8/100. Fifteen gave a satisfaction score averaging 0.84/1. They had trouble dropping courses, unfollowing calendars and finding their class times.
 
-During the pilot, more than 150 students signed up. I closed it in October 2025 because of the cost of the servers. The app never sent reminders.
+More than 150 students signed up. I closed the pilot in October 2025 because of hosting costs. I never added reminders.
 
 ## My part
 
-This was my bachelor’s thesis. I wrote the website and the server on my own, by hand and without AI.
+Asisten Akademik was my bachelor’s thesis. I designed and built the web app and server myself, without AI coding assistance.
 
-Both take their data definitions from one shared package. A field that changes there breaks the build of both, until both have followed. Students signed in with their campus Microsoft account.
+The frontend and backend shared one package for their data types, so a change to one couldn’t go unnoticed by the other at build time. Students used their campus Microsoft accounts to sign in.
 
 ## All screens
 

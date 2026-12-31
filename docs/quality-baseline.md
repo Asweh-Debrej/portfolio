@@ -48,7 +48,7 @@ real visitors.
 
 After round 4 the smaller works got toys, the previews of All work were redrawn, the
 way AI helped is said in the same words everywhere, and several sentences were made
-more exact. There was no round after that.
+more exact. Then the owner rewrote 477 texts. There was no round after that.
 
 ### Creative direction and identity: 8
 
@@ -92,6 +92,8 @@ more exact. There was no round after that.
 - Every statement was checked against source code, documents or the owner. What could
   not be was left out. Pictures carry version, date and kind of data.
 - Every work says what was the owner's part and what is still unproven.
+- The words are the owner's own since 31 December. No reviewer has read them yet, so the
+  score stays.
 - **To reach 8:** results. How many weighings, machines or learners, what a client
   says, and one story of a mistake in generated code that a test now catches.
 

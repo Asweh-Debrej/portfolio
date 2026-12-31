@@ -10,6 +10,7 @@ import {
   PLANS,
   question,
   toggleDay,
+  TORN,
   trainsOn,
 } from "@/lib/instruments/application";
 import { remember } from "@/lib/store/instrumentStore";
@@ -30,6 +31,7 @@ export function Application() {
   const [seen, setSeen] = useState(false);
   useFirstSight(paper, () => setSeen(true));
   const { asks } = PLANS[plan];
+  const asked = question(answers);
 
   return (
     <figure className="instrument application" data-seen={seen || undefined}>
@@ -69,8 +71,8 @@ export function Application() {
           Occupation: Product designer
         </p>
         <p>
-          I have some experience with powerlifting. I’d like help with{" "}
-          <Said>{FOCUS[focus].phrase}</Said>. {FOCUS[focus].note}
+          I’ve been powerlifting for a while{FOCUS[focus].lead} <Said>{FOCUS[focus].phrase}</Said>.{" "}
+          {FOCUS[focus].note}
         </p>
         <p>
           I train <Said>{trainsOn(days)}</Said> at the gym.
@@ -80,12 +82,16 @@ export function Application() {
             <>
               I’m interested in <Said>{asks}</Said>.
             </>
+          ) : asked === TORN ? (
+            <>
+              I’m <Said>not sure which plan to pick</Said>.
+            </>
           ) : (
             <>
               Could you <Said>help me choose a plan</Said>?
             </>
           )}{" "}
-          <Said>{question(answers)}</Said>
+          <Said>{asked}</Said>
         </p>
         <p>
           Thanks,
@@ -94,7 +100,7 @@ export function Application() {
         </p>
       </div>
       <figcaption>
-        A shorter copy of the form, with an invented applicant. Nothing is sent from here.
+        A shorter version of the form, using a fictional applicant. Nothing is sent.
       </figcaption>
     </figure>
   );

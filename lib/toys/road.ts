@@ -150,7 +150,7 @@ export const DESK_PIECE = road(from(0.5), [LEAD + 8.9, BACK, 5.1, ON, 2.093]);
  * Between two straights stands one work, its name on top.
  */
 export const PHONE_TOP = 18.15;
-export const PHONE_LANES = { cards: 36.6, scale: 44.8, coins: 57.9, arm: 68.6 };
+export const PHONE_LANES = { cards: 37.3, scale: 45.5, coins: 59.3, arm: 70 };
 const { cards, scale, coins, arm } = PHONE_LANES;
 const THIRD = PHONE_TOP + 0.5 + 6.6;
 /** Where the first five works end, in the middle of the bend after the last one. */

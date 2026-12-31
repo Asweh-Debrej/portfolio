@@ -44,8 +44,14 @@ loses what it added.
 `public/og/`, and the toy or a part of the instrument, cut out, to `public/pieces/` for
 All work. Their names hold a hash, and `lib/pieces.json` says which one is current. They
 are pictures of this site, not of the work, so they need no entry in `content/shots.json`.
-Run it after a change to a name, a colour, a toy or an opening instrument, then build
-again.
+Run it after a change to a name, to `what`, a colour, a toy or an opening instrument, then
+build again. With slugs behind it, it draws only those, and several runs with different
+slugs may go side by side.
+
+Look at every preview afterwards. `what` stands on two lines where one would run into the
+picture, and nothing else on the site shows whether that worked. Another version of the
+browser gives every piece a new name although nothing in it has changed. When only words
+changed, put the old `public/pieces/` and `lib/pieces.json` back.
 
 ## Showing one
 

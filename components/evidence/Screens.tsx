@@ -18,8 +18,8 @@ export interface Screen {
 }
 
 const WAYS = [
-  { key: "back", by: -1, says: "Earlier screens", d: "M12.5 4.5L7 10l5.5 5.5" },
-  { key: "on", by: 1, says: "Further screens", d: "M7.5 4.5L13 10l-5.5 5.5" },
+  { key: "back", by: -1, says: "Previous screens", d: "M12.5 4.5L7 10l5.5 5.5" },
+  { key: "on", by: 1, says: "Next screens", d: "M7.5 4.5L13 10l-5.5 5.5" },
 ] as const;
 
 /**

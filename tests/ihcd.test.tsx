@@ -42,13 +42,13 @@ describe("one training", () => {
     render(<OneTraining />);
     const linked = () =>
       screen.getAllByRole("listitem").filter((li) => li.textContent!.includes("linked")).length;
-    expect(screen.getByRole("radio", { name: "Rebuilt model" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Revised model" })).toBeChecked();
     expect(linked()).toBe(3);
 
-    await user.click(screen.getByRole("radio", { name: "First model" }));
+    await user.click(screen.getByRole("radio", { name: "Original model" }));
     expect(linked()).toBe(1);
-    expect(screen.getByRole("radio", { name: "First model" })).toHaveAccessibleDescription(
-      /as if it were a competency/,
+    expect(screen.getByRole("radio", { name: "Original model" })).toHaveAccessibleDescription(
+      /stored as a competency/,
     );
   });
 });

@@ -23,14 +23,14 @@ const FETCH_PAGE: Record<string, () => Promise<unknown>> = {
 const INTROS: Record<string, ReactNode> = {
   about: (
     <p className="pane-lead">
-      I’m Muhamad Farhan Syakir, a software engineer in Bandung, Indonesia. Call me Farhan. Online I
-      go by Asweh, and some people call me Aan.
+      My full name is Muhamad Farhan Syakir, but Farhan is fine. I’m Asweh online, and some friends
+      know me as Aan. I’m a software engineer based in Bandung, Indonesia.
     </p>
   ),
   contact: (
     <p className="pane-lead">
-      Open to research collaborations, freelance projects and new roles. I’m in Bandung, Indonesia
-      (UTC+7), and English and Indonesian are both fine.
+      I’m open to freelance work, research collaborations and new roles. I’m in Bandung, Indonesia
+      (UTC+7). You can write to me in English or Indonesian.
     </p>
   ),
   resume: (

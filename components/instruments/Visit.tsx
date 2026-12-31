@@ -69,10 +69,10 @@ export function Visit({ children }: { children: ReactNode }) {
   const now = at === "gone" ? verdict : at;
   const words: Record<typeof now, string> = {
     gate: "A truck is waiting in front of the landfill.",
-    inside: `The clock runs from the gate on. The shortest stay that counts is a setting. Here it is ${SHORTEST} minutes.`,
-    trip: `${stay(minutes)} inside, and out again. That is a trip.`,
-    short: `${stay(minutes)} is too short for a trip. The visit is kept, with that reason.`,
-    left: "It left the queue before the gate. This visit is kept as well, with that reason.",
+    inside: `The clock starts at the gate. A visit needs to last at least ${SHORTEST} minutes to count as a trip in this demo.`,
+    trip: `${stay(minutes)} inside, then out. Trip counted.`,
+    short: `${stay(minutes)} inside. Too short to count as a trip. The visit and the reason are still on record.`,
+    left: "Left the queue before reaching the gate. Visit recorded, no trip counted.",
   };
   return (
     <figure className="visit">
@@ -124,7 +124,7 @@ export function Visit({ children }: { children: ReactNode }) {
           ))}
         </dl>
       </div>
-      <figcaption>The rule in small, with made-up trucks.</figcaption>
+      <figcaption>Try the trip-counting rule with simulated trucks.</figcaption>
     </figure>
   );
 }

@@ -80,7 +80,7 @@ export function DegreeRoad() {
           </h2>
           <p>
             {extra > 0
-              ? `The cheapest route takes ${extra} new ${extra === 1 ? "tower" : "towers"}. With none it is ${dollars(bare[degree - 1])}.`
+              ? `The cheapest route uses ${extra} new ${extra === 1 ? "tower" : "towers"}. If you place no new ones, it costs ${dollars(bare[degree - 1])}.`
               : cost > costs[0]
                 ? "The cheapest route takes no new towers."
                 : "That is the price of the Paragon itself."}
@@ -140,13 +140,13 @@ export function DegreeRoad() {
           ))}
         </div>
         <p>
-          Money alone gets you to degree {last}. The next one takes {more.toLocaleString("en")} more
-          pops.
+          Cash alone gets you to degree {last}. For the next degree, you need{" "}
+          {more.toLocaleString("en")} more pops.
         </p>
       </div>
       <figcaption>
-        The road is as high as the price. Worked out by the planner’s own solver for the Apex Plasma
-        Master: Medium, one player, the three towers it needs already bought.
+        The planner calculated these prices for the Apex Plasma Master on Medium in solo play. The
+        three required towers are already bought.
       </figcaption>
     </figure>
   );

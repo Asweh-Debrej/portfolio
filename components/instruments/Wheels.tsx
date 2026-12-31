@@ -54,7 +54,7 @@ export function Wheels() {
           />
         </label>
         <button type="button" className="button" onClick={() => set({ locked: !locked })}>
-          {locked ? "Turn them back" : "Encrypt"}
+          {locked ? "Decrypt" : "Encrypt"}
         </button>
       </div>
       <div ref={wheels} className="wheels-row" data-locked={locked || undefined} aria-hidden="true">
@@ -89,7 +89,8 @@ export function Wheels() {
         {locked ? `Encrypted: ${encrypt(message, key)}` : `Message: ${message}`}
       </p>
       <figcaption>
-        The Vigenère cipher. The numbers say how many places each letter of the key turns its wheel.
+        The Vigenère cipher. Each letter of the key determines how far the corresponding letter of
+        the message shifts.
       </figcaption>
     </figure>
   );

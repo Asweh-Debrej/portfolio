@@ -228,7 +228,7 @@ export function ArmBench() {
               left: percent((target.x - VIEW.left) / VIEW.width),
               top: percent((-target.y - VIEW.top) / VIEW.height),
             }}
-            aria-label={`Target, ${Math.abs(Math.round(target.x))} millimetres to the ${target.x < 0 ? "left" : "right"} and ${Math.round(target.y)} up. Move it with the arrow keys.`}
+            aria-label={`Target: ${Math.abs(Math.round(target.x))} millimetres ${target.x < 0 ? "left" : "right"}, ${Math.abs(Math.round(target.y))} ${target.y < 0 ? "down" : "up"}. Move it with the arrow keys.`}
             onPointerDown={(e) => {
               e.currentTarget.setPointerCapture(e.pointerId);
               held.current = true;
@@ -247,7 +247,7 @@ export function ArmBench() {
         <p aria-live="polite">
           {!now.possible ? (
             <>
-              This line runs through a place the arm cannot reach, so nothing is sent.{" "}
+              Part of the line is out of reach. No command is sent.{" "}
               <button type="button" className="as-link" onClick={() => setMode("joints")}>
                 Go joint by joint
               </button>
@@ -255,9 +255,9 @@ export function ArmBench() {
           ) : now.flips ? (
             "The tip comes back to the same place, with the elbow on the other side."
           ) : move.mode === "line" ? (
-            "The tip draws a straight line. For that, both motors follow a curve."
+            "The tip follows a straight line, but both motors have to vary their speed to get there."
           ) : (
-            "Both motors turn evenly, and the tip draws a curve."
+            "Both joints turn evenly. This time the tip follows a curve."
           )}
         </p>
         <dl>

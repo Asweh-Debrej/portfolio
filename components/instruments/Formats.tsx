@@ -19,7 +19,7 @@ export function Formats() {
     <figure className="instrument formats">
       <div className="formats-box">
         <fieldset>
-          <legend>Pick a kind of file</legend>
+          <legend>Pick a file type</legend>
           {KINDS.map((k, i) => (
             <label key={k.name}>
               <input
@@ -55,9 +55,7 @@ export function Formats() {
         {needs && into.length > 0 && `, and ${needs.into.join(", ")}`}
         {needs && ` with ${needs.program} installed`}.
       </p>
-      <figcaption>
-        From the app’s own list of 119 presets. The ones that only change the size are left out.
-      </figcaption>
+      <figcaption>Some of the app’s 119 presets. Resize-only presets are left out.</figcaption>
     </figure>
   );
 }

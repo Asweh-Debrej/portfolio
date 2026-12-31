@@ -19,12 +19,13 @@ interface Group {
 
 const NOTES: Record<(typeof AUDIENCES)[number], string> = {
   Companies:
-    "Two of these are in use: the weighbridge software at one site, and the monitoring on working excavators and bulldozers. The coach’s website is live.",
-  Government: "These ended as working prototypes and a thesis. No agency relies on them today.",
+    "TruckScale is in use at a weighbridge, equipment monitoring runs on working machines, and Dimas’s coaching website is live.",
+  Government:
+    "Two prototypes for the Inspectorate and my research on software maturity. None has been put into operational use by an agency.",
   Learners:
-    "More than 150 students signed up for the timetable planner during its pilot. TanoshiGo is in public beta.",
-  Research: "A published paper, and a robot that reached the national round.",
-  Players: "All four can be downloaded or opened for free.",
+    "Over 150 students signed up for Asisten Akademik during its pilot. TanoshiGo is in public beta.",
+  Research: "A published housing research paper and a robot that qualified for the national round.",
+  Players: "All four are free to use or download.",
   Everyone: "Not released yet.",
 };
 
@@ -34,15 +35,15 @@ const smaller = WEIGHTS.first + WEIGHTS.road;
 
 const ORDERS: { name: string; groups: Group[] }[] = [
   {
-    name: "Main first",
+    name: "Featured first",
     groups: [
       { title: "", works: works.slice(0, WEIGHTS.first), size: "main" },
-      { title: "More works", works: works.slice(WEIGHTS.first, smaller) },
-      { title: "Smaller works", works: works.slice(smaller), size: "small" },
+      { title: "More projects", works: works.slice(WEIGHTS.first, smaller) },
+      { title: "Other projects", works: works.slice(smaller), size: "small" },
     ],
   },
   {
-    name: "For whom",
+    name: "Who it’s for",
     groups: AUDIENCES.map((a) => ({
       title: a,
       note: NOTES[a],

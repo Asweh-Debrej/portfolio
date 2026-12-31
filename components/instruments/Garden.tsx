@@ -139,13 +139,13 @@ export function Garden() {
           onPick={setShape}
         />
         <p>
-          Both reach 24 tiles. Press a tile to put one down or take it away. Three can cover all the
-          plants.
+          Both shapes cover 24 tiles. Press a tile to place or remove one. Can you cover every plant
+          with three?
         </p>
       </div>
       <figcaption>
-        Drawn for this page with the rules of the tool. Mint is covered once, yellow more than once,
-        and a red ring is a plant out of reach.{" "}
+        Mint tiles are covered once, yellow tiles more than once. A red ring means a plant was
+        missed. The demo uses the same coverage rules as the tool.{" "}
         {!untouched && (
           <button type="button" className="as-link" onClick={startOver}>
             Start over

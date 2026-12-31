@@ -37,15 +37,17 @@ function because({ site, late }: Machine) {
   const { engine, wired, sky, signal } = site;
   if (!signal) {
     return engine
-      ? "Nothing has arrived for ten minutes. The day stays empty until the tracker is heard again."
-      : "Nothing has arrived for 70 minutes. With the engine off, a tracker gets more time than the usual ten.";
+      ? "No report for ten minutes. The gap stays until the tracker reports again."
+      : "No report for 70 minutes. A tracker with the engine off is allowed more time than the usual ten minutes.";
   }
   if (late)
-    return "The tracker kept its records. Now they have arrived, and the gap in the day is filled in.";
-  const gps = sky ? "" : " Without GPS, the map keeps the last known place in grey.";
+    return "The tracker is back online and has sent its stored records. The gap in its history has been filled in.";
+  const gps = sky ? "" : " GPS is lost, so the last known position is shown in grey.";
   if (!engine) return `The engine is off, so the tracker reports less often.${gps}`;
   if (!wired)
-    return `No ignition signal, but 28 volts on the battery. From 26 the engine counts as running.${gps}`;
+    return sky
+      ? "No ignition signal, but the battery reads 28 V. At 26 V or more, the system counts the engine as running."
+      : `No ignition signal, but the battery voltage indicates the engine is running.${gps}`;
   return `The engine is on and the machine is ${site.digging ? "moving" : "standing still"}.${gps}`;
 }
 
@@ -119,8 +121,8 @@ export function MachineWatch() {
         ))}
       </div>
       <figcaption>
-        Each switch moves the clock on by half an hour. The machine and its day are made up, the
-        rules are those of the system.{" "}
+        Every switch advances the clock by half an hour. The machine and its day are fictional, but
+        the rules are from the actual app.{" "}
         {day.length !== MORNING.day.length && (
           <button type="button" className="as-link" onClick={useMachine.reset}>
             Start over

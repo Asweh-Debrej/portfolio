@@ -5,8 +5,8 @@ slug: "ii4031-crypto"
 year: 2024
 rank: 17
 accent: "#00a565"
-what: "Ciphers written from scratch"
-lead: "Eight ciphers you can try in the browser, and a student transcript that gets signed, encrypted and checked."
+what: "Eight ciphers and a signed transcript"
+lead: "A course project where you can try eight ciphers and see how encryption and digital signatures work on a sample student transcript."
 stage: "Course project, 2024"
 status: "Course project by three students, 2024."
 role: "Main developer, team of three"
@@ -44,13 +44,13 @@ import { Wheels } from "@/components/instruments/Wheels";
 
 ## Eight ciphers
 
-Every cipher has a page where you type a message and a key, or load them from a file. Vigenère comes twice, once for letters and once for any kind of file. The others are autokey, Playfair, affine, a product cipher, RC4 with a change of our own, and RSA as a chat between two people.
+Type your own message and key, or load them from files. There are two versions of Vigenère, plus autokey, Playfair, affine, a product cipher, our modified RC4 and an RSA chat.
 
 </Beside>
 
 ## A transcript, signed and checked
 
-The second half of the site uses these ciphers on the grades of a student. The same record goes through four states.
+We also used ciphers to sign, encrypt and verify a student’s grades. Follow one sample transcript through the four stages.
 
 <div className="states">
 <Detail
@@ -87,7 +87,7 @@ The second half of the site uses these ciphers on the grades of a student. The s
 
 </Band>
 
-The page calls this hash SHA-3, which it is not. I wrote it and mistook the block size of 1,088 bits for 1,088 characters, so only the first 200 characters of each block count.
+The project calls this SHA-3. My implementation wasn’t SHA-3, though: I confused a block size of 1,088 bits with 1,088 characters. Only the first 200 characters of each block were being processed.
 
 ## My part
 

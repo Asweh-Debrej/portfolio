@@ -8,14 +8,14 @@ import { useInstrumentStore } from "@/lib/store/instrumentStore";
 describe("the message of an application", () => {
   it("is the one on the picture of the site", () => {
     expect(trainsOn(HANNA.days)).toBe("on Mondays, Wednesdays, and Saturdays");
-    expect(question(HANNA)).toBe("How would weekly feedback work with my schedule?");
+    expect(question(HANNA)).toBe("How would weekly feedback fit around my training days?");
   });
 
   it("asks what fits the answers", () => {
     expect(question({ ...HANNA, days: [1, 4] })).toContain("on Tuesday, could you review it");
     expect(question({ ...HANNA, days: [6] })).toContain("only train once a week");
     expect(question({ ...HANNA, focus: "meet" })).toContain("How far ahead of a meet");
-    expect(question({ ...HANNA, plan: "undecided" })).toContain("a program I follow myself");
+    expect(question({ ...HANNA, plan: "undecided" })).toContain("a self-guided program");
   });
 
   it("always keeps a day, in the order of the week", () => {
@@ -35,11 +35,14 @@ describe("the form", () => {
     const { container } = render(<Application />);
     const text = () => container.querySelector(".application-message")!.textContent;
     await user.click(screen.getByLabelText("Deadlift"));
-    expect(text()).toContain("I’d like help with my deadlift.");
+    expect(text()).toContain("want to improve my deadlift.");
     await user.click(screen.getByLabelText("Saturday"));
     expect(text()).toContain("I train on Mondays and Wednesdays at the gym.");
     expect(text()).toContain("If I send a video on Monday");
     await user.click(screen.getByLabelText("Help me choose"));
-    expect(text()).toContain("Could you help me choose a plan?");
+    expect(text()).toContain("I’m not sure which plan to pick. Would a self-guided program");
+    await user.click(screen.getByLabelText("Meet prep"));
+    expect(text()).toContain("I’m preparing for my first meet. I’d like some guidance.");
+    expect(text()).toContain("Could you help me choose a plan? How far ahead of a meet");
   });
 });

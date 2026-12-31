@@ -52,11 +52,12 @@ export function Evidence() {
           </span>
           <div className="stacked">
             <p data-on={testing === 1 || undefined}>
-              It takes more than half. Testing stays at 1, and for level 3 every core area needs a
-              2.
+              Half isn’t enough. Testing stays at level 1, but all core areas need at least level 2
+              before the overall rating can reach 3.
             </p>
             <p data-on={testing === 2 || undefined}>
-              More than half, so testing reaches 2. That was all the agency needed for level 3.
+              Now Testing reaches level 2. That was the last requirement holding the overall rating
+              at level 2.
             </p>
           </div>
         </div>

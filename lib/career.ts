@@ -23,7 +23,7 @@ export const CAREER: Stretch[] = [
     title: "Bachelor’s, Institut Teknologi Bandung",
     from: "2021-09",
     to: "2025-08",
-    text: "Information systems and technology. My final project was a planner for class schedules and deadlines, and more than 150 students signed up for it.",
+    text: "Information Systems and Technology. For my final project, I made a timetable and deadline planner. Over 150 students signed up during its pilot.",
     works: ["asisten-akademik-next-gen", "robotic-arm-control", "ii4031-crypto"],
   },
   {
@@ -32,7 +32,7 @@ export const CAREER: Stretch[] = [
     title: "Unit Robotika ITB",
     from: "2022-08",
     to: "2024-06",
-    text: "The robotics unit of the university. I was one of seven people who programmed a robot that throws rings onto poles.",
+    text: "I helped write the firmware for a robot that throws rings onto poles. Seven of us worked on the program, and the team reached the national round of KRAI 2023.",
     works: ["elephant-robot-krai"],
   },
   {
@@ -41,7 +41,7 @@ export const CAREER: Stretch[] = [
     title: "West Java Provincial Inspectorate",
     from: "2023-11",
     to: "2024-09",
-    text: "First an internship, in which I built a prototype for staff training. Then a contract to lead four people who built one for audits.",
+    text: "I built a staff training prototype during my internship, then led a team of four on a reporting and audit system.",
     works: ["ihcd", "in-jabar-auditor"],
   },
   {
@@ -50,7 +50,7 @@ export const CAREER: Stretch[] = [
     title: "Master’s, Institut Teknologi Bandung",
     from: "2025-09",
     to: "2026-10",
-    text: "Informatics. The thesis is about rating software work in government, and I built the tool that does the rating. A paper on house asking prices came out in 2026.",
+    text: "Informatics. I researched how government agencies could assess their software processes more consistently and built the tool that puts the method into practice. I also co-authored a published paper on Indonesian housing asking prices.",
     works: [
       "spbe-maturity-thesis",
       "spbe-maturity-toolkit",
@@ -64,7 +64,7 @@ export const CAREER: Stretch[] = [
     title: "Metaverse Lab, STEI ITB",
     from: "2025-09",
     to: "2026-10",
-    text: "Part-time assistant. I showed visitors around in mixed reality and helped students with the headsets.",
+    text: "Part-time lab assistant. I showed visitors the mixed-reality projects and helped students with the headsets.",
     works: ["mindverse-xr"],
   },
   {
@@ -72,7 +72,7 @@ export const CAREER: Stretch[] = [
     name: "TanoshiGo",
     title: "TanoshiGo",
     from: "2026-02",
-    text: "My own product, a place to learn Japanese on the web and on Android. It is in public beta.",
+    text: "I started TanoshiGo, a Japanese learning app for the web and Android. It’s in public beta.",
     works: ["tanoshigo"],
   },
   {
@@ -80,7 +80,7 @@ export const CAREER: Stretch[] = [
     name: "Side projects",
     title: "Side projects",
     from: "2026-03",
-    text: "A website for a strength coach, planners and a mod for games I play, and a file converter for my own computer.",
+    text: "A strength coach’s website, tools and mods for games I play, and an offline file converter.",
     works: [
       "vengeance-strength",
       "paragon-planner",
@@ -94,7 +94,7 @@ export const CAREER: Stretch[] = [
     name: "Wira Utama",
     title: "Software engineer, Wira Utama",
     from: "2026-10",
-    text: "My job, full-time. I build software for waste trucks, weighbridges and heavy equipment.",
+    text: "I work full-time on software for waste trucks, weighbridges and heavy equipment at Wira Utama.",
     works: ["ritase", "wira-truckscale", "fmb-monitoring"],
   },
 ];

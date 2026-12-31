@@ -18,7 +18,7 @@ export const SITE_TITLE = "Farhan Syakir, software engineer in Bandung";
  * cut without a warning, so `tests/content.test.ts` checks it.
  */
 export const SITE_DESCRIPTION =
-  "Farhan Syakir is a software engineer in Bandung, Indonesia. Software for weighbridges, waste trucks, Japanese lessons and more, with a piece of each to try.";
+  "Farhan Syakir (Asweh), software engineer in Bandung and founder of TanoshiGo. Explore my projects through interactive demos, from industrial software to games.";
 
 /** Formal name with both degrees, for metadata and the profile. */
 export const AUTHOR_NAME = "Muhamad Farhan Syakir, S.T., M.T.";

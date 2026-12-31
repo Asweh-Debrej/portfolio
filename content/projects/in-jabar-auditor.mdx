@@ -5,8 +5,8 @@ slug: "in-jabar-auditor"
 year: 2024
 rank: 11
 accent: "#2457ff"
-what: "Auditing monthly reports"
-lead: "A system for the monthly reports on strategic projects in West Java. Officials would report from a phone, and auditors would check every attachment in the browser."
+what: "Monthly reporting for government auditors"
+lead: "I led a team building In-Jabar for the West Java Provincial Inspectorate. Officials would submit their monthly progress reports by phone, and auditors could check attachments, find overdue reports and prepare notices in one place."
 stage: "Prototype, 2024"
 status: "Handed over as a working prototype in September 2024."
 role: "Tech lead of four people, on contract"
@@ -28,32 +28,32 @@ import { MonthlyReport } from "@/components/instruments/MonthlyReport";
 
 ## Late reports
 
-Every strategic project of the province has an official who answers for it, and who reports each month on progress and money. Many of those reports came in late. An auditor then had to write a formal warning by hand, and nothing kept track of who was behind.
+Officials had monthly reports to submit on progress and spending. Many arrived late, leaving auditors to write formal warnings by hand without a single record of which reports were missing.
 
-## Two apps and the service behind them
+## Two apps, one backend
 
-- **A phone app for the officials.** It counts down to the end of the month and takes the report. Its camera adds the time and the address to every photo.
-- **A web app for the auditors.** It shows which months are missing, opens two documents next to each other, and keeps an answer for every attachment.
-- **The service behind both.** It tells every auditor of a project when a new report comes in.
+- **Officials** use the mobile app to prepare monthly reports, check deadlines and take photos with dates and locations attached.
+- **Auditors** use the web app to find missing reports, compare documents side by side and record a decision on each attachment.
+- **The backend** notifies the assigned auditors when a new report arrives.
 
 ## Two features we dropped
 
-Auditors and officials were going to write to each other inside the app. The auditors were worried that a message meant for one official could reach another, so we dropped it.
+The inspectors worried that an in-app message might reach the wrong official, so we took messaging out.
 
-A discussion page for each project went too, because everybody already had an app for that.
+We also dropped project discussions because the people involved already used another app for them.
 
 ## The team
 
-I led four people. One came from my own course at ITB. The other three I picked from 22 applicants, with a form and an hour of interview each.
+I recruited and led four people. One was a classmate from ITB. For the other three positions, 22 people applied, and I interviewed applicants individually.
 
 <Team />
 
 ## My part
 
-The team wrote all of the code. This was my work:
+My team wrote the code. Here’s what I handled:
 
-- **Before they started,** I interviewed the auditors, worked out the process with them and sketched the phone app.
-- **During the ten weeks,** I chose the framework for each part and set the rules. Where two parts exchanged data, we fixed the format before building either.
-- **With the inspectorate,** I presented the work and passed on the team’s questions, so that the auditors did not get them from five people.
+- **Before development,** I interviewed the auditors, worked through their reporting process with them and sketched the mobile interface.
+- **Over ten weeks** I chose the framework for each part and agreed on how the systems would work together. We settled the format of data they exchanged before building it.
+- **I kept the Inspectorate up to date** and brought the team’s questions to the auditors, so they had one person to deal with rather than five.
 
-In September 2024 we handed over the prototype with its source code, a guide and the documentation. It had not been deployed or tested with real data.
+We handed over a working prototype in September 2024, with source code, a guide and documentation. It hadn’t been deployed or tested with real data.

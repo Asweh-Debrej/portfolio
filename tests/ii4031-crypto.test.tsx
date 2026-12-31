@@ -79,7 +79,7 @@ describe("the transcript in the window", () => {
     fireEvent.click(key("CT105"));
     expect(key("CT105")).toHaveAccessibleName("CT105 B, Jaringan Komputer");
     expect(verdict).toHaveTextContent(/^Match$/);
-    expect(container.querySelector("[data-on]")).toHaveTextContent("notices nothing");
+    expect(container.querySelector("[data-on]")).toHaveTextContent("misses the change");
     expect(container.querySelectorAll("[data-lit]")).toHaveLength(1);
 
     fireEvent.click(key("CT102"));

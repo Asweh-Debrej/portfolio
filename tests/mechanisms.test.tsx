@@ -67,9 +67,9 @@ describe("the two scales", () => {
     await user.click(screen.getByRole("checkbox", { name: "Cable of the outgoing scale" }));
     expect(screen.queryByText("6,200")).toBeNull();
     expect(screen.getByText("12,610")).toBeInTheDocument();
-    expect(document.querySelector("[data-on]")).toHaveTextContent(/The incoming one goes on/);
+    expect(document.querySelector("[data-on]")).toHaveTextContent(/the incoming scale still works/);
     await user.click(screen.getByRole("checkbox", { name: "Cable of the incoming scale" }));
-    expect(document.querySelector("[data-on]")).toHaveTextContent(/Nothing can be weighed/);
+    expect(document.querySelector("[data-on]")).toHaveTextContent(/Both scales are disconnected/);
   });
 });
 
@@ -79,7 +79,7 @@ describe("the landfill", () => {
     const count = (label: string) => screen.getByText(label).nextElementSibling!.textContent;
     await press("Drive in");
     await press("Drive out");
-    expect(screen.getByText(/is too short for a trip/)).toBeInTheDocument();
+    expect(screen.getByText(/Too short to count as a trip/)).toBeInTheDocument();
     await press("Next truck");
     await press("Turn back");
     // The button that was pressed is gone, and the keyboard is still inside.
@@ -93,8 +93,8 @@ describe("the lesson", () => {
     useInstrumentStore.setState({ lesson: { page: 2, picks: ["sushi", "nui"], marked: false } });
     const { container } = render(<Lesson />);
     fireEvent.submit(container.querySelector("form")!);
-    expect(screen.getByText("You know this one from the menu.")).toBeInTheDocument();
-    await press("Page 2 has it");
+    expect(screen.getByText("You might recognise this one from a menu.")).toBeInTheDocument();
+    await press("See page 2 for a hint");
     expect(useInstrumentStore.getState().lesson).toMatchObject({ page: 1 });
   });
 });
@@ -123,7 +123,7 @@ describe("the maturity board", () => {
     expect(result()).toMatch(/^Level 3/);
     for (const slider of screen.getAllByRole("slider"))
       fireEvent.change(slider, { target: { value: 5 } });
-    expect(screen.getByText(/There is nothing above it/)).toBeInTheDocument();
+    expect(screen.getByText(/All levels reached/)).toBeInTheDocument();
     await press("Start over");
     expect(result()).toMatch(/^Level 2/);
   });
@@ -153,7 +153,7 @@ describe("the monthly report", () => {
     for (const name of ["Payment papers", "Progress papers", "Photo 1", "Photo 2"])
       await press(`Approve ${name}`);
     expect(main()).toHaveTextContent("1 still to check");
-    await press("Refuse Photo 3");
+    await press("Reject Photo 3");
     await press("Send it back");
     await press("Replace Photo 3");
     await press("Send it again");

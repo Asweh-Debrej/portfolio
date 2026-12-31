@@ -107,7 +107,7 @@ export function Timetable() {
         </p>
       </div>
       <figcaption>
-        The made-up semester from the pictures below.{" "}
+        Try it with a fictional semester.{" "}
         {picks.some((p, i) => p !== FIRST_PICKS[i]) && (
           <button type="button" className="as-link" onClick={usePicks.reset}>
             Start over

@@ -9,22 +9,22 @@ const KINDS = [
   {
     name: "A project",
     subject: "A project",
-    hint: "Tell me who will use it, what they use now and when you need it.",
+    hint: "Tell me a little about the people who’ll use it, what they use now and when you need it.",
   },
   {
     name: "A role",
     subject: "A role",
-    hint: "Tell me what the team does, what you need and where it is based.",
+    hint: "Tell me about your team, the role and where you’re based.",
   },
   {
     name: "Research",
     subject: "Research",
-    hint: "Tell me the question, the data you have and the part you have in mind for me.",
+    hint: "Tell me what you’re researching, what data you have and how I could help.",
   },
   {
     name: "Other",
     subject: "A message",
-    hint: "Questions about anything on this site are welcome.",
+    hint: "Questions about anything here are welcome.",
   },
 ];
 
@@ -72,7 +72,7 @@ export function Contact() {
   return (
     <div className="contact">
       <Choice
-        label="What is it about?"
+        label="What’s on your mind?"
         shown
         name="contact-kind"
         options={KINDS.map((k, key) => ({ key, text: k.name }))}
@@ -98,14 +98,17 @@ export function Contact() {
             />
           </label>
           <a href={mailTo(mail)} onClick={roundTrip}>
-            Send
+            Open email draft
           </a>
         </div>
       </div>
-      <p>Send opens your own mail program with the text in it. You can also find me here:</p>
+      <p>
+        Your email app opens with the draft, so you can check it before sending. You can also reach
+        me here:
+      </p>
       <dl>
         <div>
-          <dt>E-mail</dt>
+          <dt>Email</dt>
           <dd>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             <button type="button" onClick={copy}>

@@ -15,16 +15,16 @@ const FALSE_LOAD = net({ first: FULL.kg, second: NEXT_DAY })!;
 const SHOWN: Record<Answer, { kg: number; words: string }> = {
   none: {
     kg: NEXT_DAY,
-    words: `The same truck, the next morning. Yesterday it was weighed at ${inKilos(FULL.kg)} kg and drove off without a second weighing. What is this number?`,
+    words: `It left yesterday at ${inKilos(FULL.kg)} kg without a second weighing. Now it’s back. Is this the same visit or a new load?`,
   },
   second: {
     kg: FALSE_LOAD,
-    words: `Then its load was ${inKilos(FALSE_LOAD)} kg. But the truck was full both times, so this load never existed.`,
+    words: `That would put the load at ${inKilos(FALSE_LOAD)} kg, even though the truck was full both times.`,
   },
   new: {
     kg: NEXT_DAY,
     words:
-      "Then yesterday’s visit is closed with a reason, and today’s begins with a first weighing.",
+      "Yesterday’s unfinished visit gets closed with a reason. Today’s starts with a new first weighing.",
   },
 };
 const ANSWERS = Object.keys(SHOWN) as Answer[];

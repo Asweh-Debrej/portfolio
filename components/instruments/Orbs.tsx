@@ -133,7 +133,7 @@ export function Orbs() {
 
   return (
     <figure className="instrument orbs">
-      <h2>Hold one idea against another</h2>
+      <h2>Connect two ideas</h2>
       <div ref={stage} className="orbs-stage">
         <svg aria-hidden="true">
           {links.map(([a, b]) => (
@@ -172,7 +172,8 @@ export function Orbs() {
         })}
       </div>
       <figcaption>
-        A flat sketch. In the headset, ideas float in the room and you take them by hand.{" "}
+        A flat version of the demo. In HoloLens, the ideas float around you and can be moved with
+        your hands.{" "}
         {links.length > FIRST_MIND.links.length && (
           <button type="button" className="as-link" onClick={again}>
             Start over

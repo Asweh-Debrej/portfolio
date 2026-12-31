@@ -22,10 +22,10 @@ export function Blasts() {
           Level {level}: {moments.length} {moments.length === 1 ? "blast" : "blasts"} in six seconds
         </h2>
         <p>
-          It takes {WAITS[level - 1]} seconds to come back.{" "}
+          {WAITS[level - 1]} seconds between blasts.{" "}
           {level > GAME_STOPS
             ? "Only the mod goes this far."
-            : level === GAME_STOPS && "Here the game stops."}
+            : level === GAME_STOPS && "This is where the game stops."}
         </p>
       </div>
       <fieldset>

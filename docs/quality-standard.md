@@ -539,3 +539,10 @@ turned down. Only its content is ours to change, see
 the desk ended weakly there. Each now has a small toy with two or three states. They
 share one button and are drawn on the server, so the script of the home page did not
 grow. The cost is that a new work always needs a drawing.
+
+**2026-12-31, the site speaks in the owner's words.** The texts had been written for the
+owner, and the owner rewrote 477 of them. Their wording stands even where another would be
+shorter, and the layout made room: names on the road of a phone moved apart, words under a
+name may take a second line, and three window heads did too. Sentences that had become
+untrue were changed back in meaning, not in tone, see
+[content.md](./content.md#refresh-log).

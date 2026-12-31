@@ -1,30 +1,34 @@
 /**
  * How the answers of an application become a message to the coach.
  *
- * A shorter version of what vengeancestrength.com does, in its own words: one goal, one
+ * A shorter version of what vengeancestrength.com does, worded for this site: one goal, one
  * level and training at a gym. The question at the end depends on the answers as well.
  */
 
 export const FOCUS = {
   squat: {
     label: "Squat",
+    lead: " and could use some help with",
     phrase: "my squat",
-    note: "I lose depth on the last two reps of most sets.",
+    note: "I tend to lose depth on the last two reps.",
   },
   bench: {
     label: "Bench press",
-    phrase: "my bench press",
-    note: "My touch point changes as I get tired.",
+    lead: ". I’d like to work on",
+    phrase: "my bench",
+    note: "My touch point changes when I get tired.",
   },
   deadlift: {
     label: "Deadlift",
+    lead: " and want to improve",
     phrase: "my deadlift",
-    note: "I get stuck getting the bar off the floor.",
+    note: "Getting the bar off the floor is where I struggle.",
   },
   meet: {
     label: "Meet prep",
-    phrase: "preparing for a meet",
-    note: "It would be my first one.",
+    lead: " and I’m preparing for",
+    phrase: "my first meet",
+    note: "I’d like some guidance.",
   },
 } as const;
 export type Focus = keyof typeof FOCUS;
@@ -70,13 +74,15 @@ const listed = (words: string[]) =>
 export const trainsOn = (days: number[]) =>
   days.length === DAYS.length ? "every day" : `on ${listed(days.map((d) => `${DAYS[d]}s`))}`;
 
+/** The question of somebody who has nothing else to ask than which plan it should be. */
+export const TORN =
+  "Would a self-guided program be enough for me, or would weekly feedback make more sense?";
+
 /** What is most useful to ask, given everything else. */
 export function question({ focus, days, plan }: Answers): string {
   if (focus === "meet") return "How far ahead of a meet should we start working together?";
   if (days.length === 2 && plan !== "undecided")
     return `If I send a video on ${DAYS[days[0]]}, could you review it before I train again on ${DAYS[days[1]]}?`;
-  if (days.length === 1) return "What would you prioritize if I can only train once a week?";
-  return plan === "undecided"
-    ? "Would a program I follow myself be enough, or would I benefit from weekly feedback?"
-    : "How would weekly feedback work with my schedule?";
+  if (days.length === 1) return "What would you prioritise if I can only train once a week?";
+  return plan === "undecided" ? TORN : "How would weekly feedback fit around my training days?";
 }

@@ -93,6 +93,7 @@ a:is(:hover, :focus-visible) > .rig span {
   font-weight: 560;
   letter-spacing: 0;
   line-height: 1.25;
+  text-wrap: balance;
 }
 
 /* ------------------------------------------------------------------ */
@@ -193,7 +194,7 @@ a:is(:hover, :focus-visible) > .rig span {
   translate: 0 calc(-7.7 * var(--t));
 }
 .c-road .plate {
-  left: calc(2.75 * var(--t));
+  left: calc(1.7 * var(--t));
   top: calc(-6.34 * var(--t));
 }
 .c-cards {
@@ -697,6 +698,11 @@ a:is(:hover, :focus-visible) > .rig span {
   :is(.first, .way) .cell > .plate {
     inset: calc(var(--lpy) * var(--t)) auto auto calc(var(--lpx) * var(--t));
     translate: 0 -100%;
+    /* As far as the road on the right. A longer line takes a second one. */
+    max-width: calc(10.4 * var(--t));
+  }
+  /* The road has not turned yet beside the first name. */
+  .first .c-road > .plate {
     max-width: none;
   }
   .c-coins {

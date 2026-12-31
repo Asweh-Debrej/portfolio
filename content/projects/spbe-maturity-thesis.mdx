@@ -5,8 +5,8 @@ slug: "spbe-maturity-thesis"
 year: 2026
 rank: 8
 accent: "#a5d8ff"
-what: "Credible ratings of software processes"
-lead: "People who rate the same government software team can end up levels apart. My thesis tests a method that should help them agree."
+what: "A more consistent way to assess software maturity"
+lead: "My master’s thesis asks why people can reach different maturity ratings from the same evidence, and whether a more explicit set of rules helps. I proposed a method for SPBE and built a tool to test it."
 stage: "Defended in 2026"
 status: "Defended in September 2026. Not yet published as an article."
 role: "Author, for my master’s at ITB"
@@ -29,25 +29,25 @@ import { SixScales } from "@/components/instruments/SixScales";
 
 ## Three questions
 
-SPBE is Indonesia’s programme for digital government. Agencies have to rate themselves on it, by reading what the regulation says about each level and choosing one. I built a method in which they mark evidence on a checklist and the level is calculated. The thesis asks three things about it.
+Under SPBE, agencies rate their own digital maturity by reading descriptions of each level and interpreting the evidence. I proposed a checklist with a calculated result. I wanted to find out three things.
 
-<Answer to="Do people agree more?" says="In a small test">
-  With the checklist their agreement was 0.56, and without it 0.20. This is weighted kappa, where 1 means that everybody agrees. The 0.56 covers only the three topics that two or more people finished, and the 0.20 covers all six, so this is not a strict comparison.
+<Answer to="Do people agree more?" says="A small study">
+  Weighted kappa was 0.56 with the checklist and 0.20 without it, where 1 means full agreement. These aren’t directly comparable: 0.56 covers only the three topics completed by two or more people, while 0.20 covers all six.
 </Answer>
 
-<Answer to="Do experts find the method valid?" says="Mostly">
-  Seven experts judged 22 statements about it, and 21 passed. On the last one only two of the seven agreed: that an agency can realistically supply the minimum evidence. Their doubt was one reason to cut the checklist down to 256 items.
+<Answer to="Do experts find the method valid?" says="21 of 22 statements passed">
+  Seven experts assessed 22 statements and 21 passed. The exception was whether agencies could realistically provide the minimum evidence. Only two experts agreed, and that was one reason I reduced the checklist to 256 items.
 </Answer>
 
-<Answer to="Can the high levels be measured?" says="On paper">
-  The regulation describes levels 4 and 5 in words alone. The method ties them to evidence that can be counted. I showed that by working through the rules, without data from an agency.
+<Answer to="Can the high levels be measured?" says="Shown through the rules">
+  The regulation describes levels 4 and 5 in general terms. I worked through how the scoring rules could measure them. I didn’t have an agency’s actual data to validate those higher levels.
 </Answer>
 
 <Band>
 
 ## The case they rated
 
-These papers of the invented agency are about one of the six topics, its software policy.
+Here are some of the fictional documents participants saw for the software policy indicator.
 
 <OneCase />
 
@@ -55,21 +55,21 @@ These papers of the invented agency are about one of the six topics, its softwar
 
 ## From evidence to a level
 
-SPBE says what has to be judged. CMMI 2.0 describes good practice in each area of the work, and ISO/IEC 33020 gives the scale for measuring it. Joining the three is my own proposal, and so is the rule that turns thirteen areas into one level.
+SPBE says what agencies need to assess. CMMI 2.0 describes the practices, and ISO/IEC 33020 provides a measurement framework. I brought the three together and proposed a rule for turning thirteen practice area ratings into one maturity level.
 
 <EvidenceCounts />
 
-I built the [SPBE Toolkit](/projects/spbe-maturity-toolkit/) to try this out with people.
+The [SPBE Toolkit](/projects/spbe-maturity-toolkit/) is the tool I built for assessors to try the method.
 
 ## Limits
 
 - Everybody who took part works in government in one province. Each test had seven people, and some took part in more than one.
-- The rules are strict. I wrote the case to land around level 2 or 3, and the checklist put it at 1. For the single topics it gave nothing but 0 and 1.
+- The case I wrote was meant to land around level 2 or 3. The checklist put it at 1. Across the individual topics it gave only levels 0 and 1.
 - No result was compared with an official SPBE score.
 - The experts did not judge whether the method is faithful to CMMI and ISO.
 
 ## My part
 
-The method, the tool and the study are my own work, and Dr. Yani Widyani supervised it. I used AI tools for parts of the text and the programming, which the thesis declares.
+I wrote the method, built the tool and carried out the study under Dr. Yani Widyani’s supervision. The thesis declares my use of AI for parts of the writing and programming.
 
 Its full title is *Designing Credible Self-Assessment of SPBE Software Process Maturity through the Integration of SPBE, CMMI 2.0, and ISO/IEC 33020*.

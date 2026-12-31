@@ -12,19 +12,19 @@ const SQUARES = squaresOf(LEFT[0]);
 const EACH = 900;
 
 const STAGES: { label: string; says: ReactNode }[] = [
-  { label: "All", says: "Everything the program had made for beginners." },
+  { label: "All", says: "All the original beginner questions." },
   {
     label: "Without templates",
     says: (
       <>
-        Questions put together from templates are out. Some of them were not Japanese, and one
-        practised <span lang="ja">まだ朝ごはんを返さない</span>, “still not giving back breakfast”.
+        I removed questions made from templates. Some sounded wrong in Japanese, like{" "}
+        <span lang="ja">まだ朝ごはんを返さない</span>, roughly “still not returning breakfast”.
       </>
     ),
   },
   {
     label: "Taught kanji",
-    says: "Questions with kanji that the course does not teach are out as well, unless the reading above them was enough.",
+    says: "Questions using kanji the course doesn’t teach were also removed, unless the reading above the kanji was enough.",
   },
 ];
 
@@ -53,7 +53,7 @@ export function QuestionBank() {
         ))}
       </div>
       <Choice
-        label="Checks the questions have been through"
+        label="Question bank checks"
         name="bank"
         options={STAGES.map(({ label }, i) => ({ key: i, text: label }))}
         on={checks}

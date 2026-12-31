@@ -5,8 +5,8 @@ slug: "robotic-arm-control"
 year: 2025
 rank: 5
 accent: "#ff9cc8"
-what: "Browser control for a lab arm"
-lead: "A web page that moves a two-link robot arm in a teaching lab. You give it a place to reach, and it works out what both motors have to do."
+what: "A robotic arm controlled in the browser"
+lead: "For an ITB teaching rig, I built the browser controls for a two-link robotic arm. Students can choose a point, see the motion the arm will make and compare it with what the sensors measure."
 stage: "Teaching rig, 2025"
 status: "Built in 2025 for a teaching rig at ITB."
 role: "Kinematics and web interface"
@@ -28,7 +28,7 @@ import { MoveMessage } from "@/components/instruments/MoveMessage";
 
 ## From a point to two angles
 
-The page has to turn a place into an angle for each joint, which is called inverse kinematics. There are almost always two answers, with the elbow on one side or on the other, and the person at the page picks the side.
+Given a point, inverse kinematics gives us the two joint angles. For most reachable points, the arm can get there with its elbow on either side. The operator chooses which.
 
 <div className="elbows">
   <Detail
@@ -45,19 +45,19 @@ The page has to turn a place into an angle for each joint, which is called inver
   </Detail>
 </div>
 
-For a straight line the page solves this again for every 50 milliseconds of the move. If any place on the line is out of reach, nothing is sent.
+For a straight line, the browser calculates the angles every 50 milliseconds along the path. If any point is out of reach, it won’t send the move.
 
 <Band>
 
-## One message for a whole move
+## One command for a whole move
 
-The board on the arm, an ESP32, opens its own Wi-Fi network. It gets the whole move at once and then plays it back.
+The ESP32 has its own Wi-Fi network. Once it receives the complete plan, it carries out the move on its own.
 
 <MoveMessage />
 
 </Band>
 
-This was the third way we tried. At first the page made a request for every angle, then it sent a message with every frame of the animation. A whole move is so long that it arrives in pieces, and the board puts them together before it starts.
+We first sent a request for every angle, then a message for every animation frame. We settled on sending the entire motion plan before the arm starts. Long plans arrive in chunks and the ESP32 puts them together.
 
 <Beside
   figure={
@@ -84,9 +84,9 @@ After a move the board sends back the angles that its sensors measured. The page
 
 ## My part
 
-A friend in mechanical engineering at ITB built the arm as a teaching aid for lab sessions on robot control, and wrote the control of the motors. I made the page, the kinematics, the planning, and the connection between the page and the board.
+A mechanical engineering student at ITB built the arm and motor controller. I wrote the browser interface, the kinematics and motion planning, and the communication with the ESP32.
 
-The limits of the joints are only checked on the page. The board turns to any angle it is given.
+The browser checks the joint limits. The controller doesn’t check them independently.
 
 ## All screens
 

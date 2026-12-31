@@ -26,7 +26,7 @@ const QUESTIONS = [
     word: "すし",
     right: "sushi",
     choices: ["shisu", "sushi", "nushi"],
-    means: "You know this one from the menu.",
+    means: "You might recognise this one from a menu.",
     page: 0,
   },
   { word: "いぬ", right: "inu", choices: ["nui", "ishi", "inu"], means: "It means dog.", page: 1 },
@@ -104,7 +104,7 @@ function Check({
                 <>
                   Not yet.{" "}
                   <button type="button" className="as-link" onClick={() => set({ page: q.page })}>
-                    Page {q.page + 1} has it
+                    See page {q.page + 1} for a hint
                   </button>
                 </>
               )}
@@ -128,12 +128,12 @@ function Check({
             })
           }
         >
-          Answer again
+          Try again
         </button>
       )}
       {passed && (
         <button type="button" className="button" onClick={() => set({ page: REVIEW })}>
-          Go to the review
+          Start the review
         </button>
       )}
     </form>
@@ -154,13 +154,13 @@ function Review({ grades }: { grades: Grade[] }) {
         <p aria-live="polite">
           {last ? (
             <>
-              It comes back in <b>{inWords(history.at(-1)!)}</b>. How well do you know it then?
+              Back in <b>{inWords(history.at(-1)!)}</b>. Do you still remember it?
             </>
           ) : (
-            "How well did you remember this one?"
+            "How well did you remember it?"
           )}
         </p>
-        <div role="group" aria-label="Grade the word">
+        <div role="group" aria-label="Rate your recall">
           {GRADES.map((g) => (
             <button
               key={g}
@@ -218,7 +218,7 @@ export function Lesson() {
               ))}
             </div>
             <button type="button" className="button" onClick={() => set({ page: i + 1 })}>
-              {i + 1 < CHECK ? "Next page" : "Take the check"}
+              {i + 1 < CHECK ? "Next page" : "Check what you know"}
             </button>
           </div>
         ))}
@@ -230,8 +230,8 @@ export function Lesson() {
         </div>
       </div>
       <figcaption>
-        A lesson of two pages, made for this site. As in the app, a missed question points back to
-        the page that taught it, and the app’s own scheduler sets the review times.
+        Two pages from a lesson made for this site. A wrong answer points you back to the page that
+        teaches it, and the review times use the same scheduler as the app.
       </figcaption>
     </figure>
   );

@@ -79,6 +79,8 @@ Every work gets its own order and one thing that no other page has. If the page 
 - What the keyboard reaches must not end up behind the floor: `scroll-padding` on the page takes care of it. In a row that is pushed aside it has to come in whole, and `Screens.tsx` does that itself.
 - `ul`, `ol` and `li` inside an instrument inherit the lists of the text. Reset the marker, the padding and the `max-width`, or use `div role="list"`.
 
+- `--subs` in `pane.css` says on how many lines `what` stands, and the first thing in the window places itself by it. A head that lets `what` wrap sets `--subs: 2` and a `max-width` in the same rule.
+
 ## Looking at the result
 
 Look at every page in the built site at 1440x900, 1366x640, 1024x768, 768x1024, 390x844 and 320 wide, in the yellow and the night paint, and press everything once with the mouse and once with the keyboard. Then name the weakest part and fix it.
