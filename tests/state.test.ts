@@ -21,8 +21,24 @@ const system = (dark: boolean) =>
 
 beforeEach(() => {
   delete root.dataset.paint;
+  document.head.replaceChildren();
   localStorage.clear();
   system(false);
+});
+
+const icons = () =>
+  [...document.querySelectorAll('link[rel="icon"]')].map((l) => l.getAttribute("href"));
+
+describe("the icon of the tab", () => {
+  it("is there once, in the colour of the desk, and follows it", () => {
+    system(true);
+    boot();
+    expect(icons()).toEqual(["/icon-night.svg"]);
+    for (const paint of PAINTS) {
+      useSettingsStore.getState().setPaint(paint);
+      expect(icons()).toEqual([`/icon-${paint}.svg`]);
+    }
+  });
 });
 
 describe("paint before the first paint", () => {

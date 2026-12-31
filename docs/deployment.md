@@ -48,9 +48,9 @@ to be public, cacheable HTML/JS.
 - `public/og/` has one image per project plus `default.png`. Redraw them with
   `npm run gen:og` after a build, when a name, `what`, colour, toy or the first screen has
   changed.
-- `app/icon.svg`, `app/favicon.ico` and `app/apple-icon.png` are the logo. `npm run gen:logo`
-  makes them from `brand/`, see [logo.md](./logo.md). `favicon.ico` has no hash in its
-  name, so a browser that uses it may show an older icon for some time.
+- `public/icon-<paint>.svg`, `app/favicon.ico` and `app/apple-icon.png` are the logo.
+  `npm run gen:logo` makes them from `brand/`, see [logo.md](./logo.md). The first two have no
+  hash in their names, so a browser may show an older icon for some time.
 
 ## Cache strategy
 

@@ -36,6 +36,9 @@ export function applyPaint(choice: Paint | null) {
   for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
     meta.setAttribute("content", FIELD[paint]);
   }
+  document
+    .querySelector('link[rel="icon"][type="image/svg+xml"]')
+    ?.setAttribute("href", `/icon-${paint}.svg`);
 }
 
 const isPaint = (v: unknown): v is Paint => PAINTS.includes(v as Paint);

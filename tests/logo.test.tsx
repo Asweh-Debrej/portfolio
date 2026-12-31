@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Logo } from "@/components/Logo";
+import { FIELD } from "@/lib/store/settingsStore";
 
 const drawing = (file: string) => {
   const svg = readFileSync(file, "utf8");
@@ -23,8 +24,13 @@ describe("the logo", () => {
     expect(svg.getAttribute("aria-hidden")).toBe("true");
   });
 
-  it("is the icon of the site", () => {
-    expect(drawing("app/icon.svg")).toEqual(drawing("brand/icon.svg"));
+  it("is the icon of the tab in every paint", () => {
+    for (const [paint, field] of Object.entries(FIELD)) {
+      const file = `public/icon-${paint}.svg`;
+      expect(drawing(file)).toEqual(drawing("brand/icon.svg"));
+      const colours = [...readFileSync(file, "utf8").matchAll(/fill="([^"]+)"/g)].map(([, c]) => c);
+      expect(colours).toEqual([field, paint === "night" ? FIELD.yellow : "#16130c"]);
+    }
   });
 
   it("has every version in every colour", () => {

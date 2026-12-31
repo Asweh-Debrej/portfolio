@@ -59,7 +59,7 @@ npx prettier --check app components lib content tests scripts docs
 | `lib/toys/road.ts`        | The road as numbers                                    |
 | `lib/instruments/`        | The mechanisms' maths, no React                        |
 | `lib/store/`              | Zustand stores                                         |
-| `lib/boot.ts`             | The paint of the desk, before the first paint          |
+| `lib/boot.ts`             | The paint of the desk and the icon of the tab, before the first paint |
 | `tests/`                  | Vitest tests                                           |
 | `docs/`                   | Topic docs, the quality standard and its baseline      |
 | `CLAUDE.md`               | This file. The only copy; there is no mirror           |
@@ -92,7 +92,8 @@ npx prettier --check app components lib content tests scripts docs
 ## Things that bite
 
 - Both stores use `skipHydration`. `StoreBoot` reads them after hydration, so the first render always matches the server. A component that reacts to stored state must also handle a store that hydrated before it mounted.
-- The paint is read in two places, `lib/boot.ts` and `lib/store/settingsStore.ts`. Change both or neither.
+- The paint is read in two places, `lib/boot.ts` and `lib/store/settingsStore.ts`. Change both or neither. A new paint also needs its icon: `npm run gen:logo`.
+- React adds a `<link>` of the metadata again when a script changed its `href` before the page came alive. What a script changes in the head has to be added by a script.
 - The wide layout is defined once as `WIDE` in `lib/workspace/wide.ts`, and its opposite stands in four style sheets. Change all of them.
 - `klee-one.woff2` holds only the Japanese characters the site uses. A new word needs a new subset.
 - `COPYRIGHT_YEAR`, and `TODAY` and `END` in `lib/career.ts`, are constants. Never `new Date()` in anything that is rendered.

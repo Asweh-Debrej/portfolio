@@ -83,7 +83,17 @@ Yellow on white is 1.5 to 1. Do not use it. When in doubt, use ink on yellow.
 - `components/Logo.tsx` is the small mark, in the bottom bar beside the name. It is hidden
   from assistive technology, because the name says the same. Under 350 px, and under an
   open page on a phone, it makes room for the words.
-- `app/icon.svg`, `app/favicon.ico` and `app/apple-icon.png` come from `brand/`.
+- The icon of the tab has the colour of the desk: `public/icon-<paint>.svg`, one for each
+  paint, ink on the colour and yellow on ink at night. `lib/boot.ts` puts it into the page
+  and `applyPaint` changes its address. There may be only one: of two, Chrome takes the
+  first and Firefox the last. It is not in `app/`, because an icon from there belongs to
+  React, which adds it again when a script has changed it.
+- `app/favicon.ico` and `app/apple-icon.png` stay yellow. The first is for browsers without
+  SVG icons, for search engines and for a page without scripts, the second for a phone's
+  home screen.
+- All of these come from `brand/`. They have no hash in their names and are cached for a
+  year, so a new drawing needs new names in `build-logo.mjs`, `boot.ts` and
+  `settingsStore.ts`.
 - `tests/logo.test.tsx` keeps the copies equal to the drawings.
 
 ## Change it

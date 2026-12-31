@@ -1,6 +1,6 @@
 /**
  * Makes everything that follows from the drawings of the logo in `brand/`: the three
- * colours of each version, and the icons of the site.
+ * colours of each version, the icons of the site, and the icon of the tab for every paint.
  *
  *   npm run gen:logo
  *
@@ -8,8 +8,9 @@
  * and commit the result. The logo beside the name is `components/Logo.tsx`. A test
  * compares it with `brand/mark-small.svg`.
  */
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
+import { FIELD } from "../lib/store/settingsStore.ts";
 
 const COLOURS = { ink: "#16130c", white: "#ffffff", yellow: "#ffd01f" };
 const VERSIONS = ["mark", "mark-small", "lockup", "lockup-stacked"];
@@ -48,7 +49,13 @@ for (const [colour, value] of Object.entries(COLOURS)) {
     writeFileSync(`brand/${colour}/${name}.svg`, read(name).replaceAll("currentColor", value));
 }
 
-copyFileSync("brand/icon.svg", "app/icon.svg");
+for (const [paint, field] of Object.entries(FIELD)) {
+  const [ground, trucks] = paint === "night" ? [field, COLOURS.yellow] : [field, COLOURS.ink];
+  const icon = read("icon").replace(/#ffd01f|#16130c/g, (c) =>
+    c === COLOURS.ink ? trucks : ground,
+  );
+  writeFileSync(`public/icon-${paint}.svg`, icon);
+}
 const pictures = await Promise.all(
   ICO_SIZES.map(async (size) => ({ size, data: await png("icon", size) })),
 );

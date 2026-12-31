@@ -24,7 +24,7 @@ views differed the lower one was recorded. The two numbers cannot be compared.
 | Interaction and motion | 15% | 8 | Everything runs by mouse, touch and keyboard, and slow phones are unproven |
 | Content and project presentation | 10% | 7 | Every fact has a source, and few works can show what they changed |
 | Responsive and accessibility | 10% | 8 | Clean in every automatic check, with no real device or screen reader yet |
-| Engineering and performance | 10% | 9 | 129 kB, complete without scripts, 303 tests |
+| Engineering and performance | 10% | 9 | 129 kB, complete without scripts, 304 tests |
 
 Weighted: 1.60 + 1.60 + 1.05 + 1.20 + 0.70 + 0.80 + 0.90 = 7.85, recorded as 7.8.
 
@@ -110,7 +110,7 @@ more exact. Then the owner rewrote 477 texts. There was no round after that.
 ### Engineering and performance: 9
 
 - First Load JS for `/` is 129 kB with twenty toys, under the ceiling of 130 kB.
-- 303 tests, among them the ported maths against vectors of its source repositories.
+- 304 tests, among them the ported maths against vectors of its source repositories.
 - Every page is complete without JavaScript.
 
 ## Blockers
