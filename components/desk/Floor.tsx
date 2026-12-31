@@ -5,6 +5,7 @@ import { type CSSProperties, useEffect, useState } from "react";
 import { getPlace } from "@/lib/workspace/places";
 import { SITE_HOST } from "@/lib/site-config";
 import { inkOn, truckColor } from "@/lib/work-colors";
+import { Logo } from "@/components/Logo";
 import { PaintPots } from "./Paint";
 import type { Desk } from "./useDesk";
 
@@ -47,7 +48,8 @@ export function Floor({ desk }: { desk: Desk }) {
   return (
     <nav className="floor" aria-label="Site" data-scrolled={scrolled || undefined}>
       <a href="/" id="home" className="floor-home">
-        <svg viewBox="0 0 20 20" aria-hidden="true">
+        <Logo />
+        <svg viewBox="0 0 20 20" aria-hidden="true" className="arrow">
           <path d="M16 10H4.5M9.5 4.5L4 10l5.5 5.5" />
         </svg>
         <span>

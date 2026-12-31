@@ -41,6 +41,7 @@ components/
   figures/          drawings that cannot
   evidence/         screenshots: a detail, a row of whole screens, the viewer
   Choice.tsx        answers to choose from, wherever there are any
+  Logo.tsx          the small mark beside the name
   profile/          parts of About and Resume
 content/            see content.md
 lib/
@@ -50,13 +51,14 @@ lib/
   store/            settings, and what the visitor did in each mechanism
   boot.ts           what runs before the first paint
   works.generated.ts, projects.generated.ts
-scripts/            generators for the lists, the pictures and the link previews
+brand/              the logo, and the source of the icons in app/. Not part of the site
+scripts/            generators for the lists, the pictures, the icons and the link previews
 ```
 
 Topic docs: [toys.md](./toys.md), [windows.md](./windows.md),
 [instruments.md](./instruments.md), [evidence.md](./evidence.md),
 [mdx-pipeline.md](./mdx-pipeline.md), [content.md](./content.md),
-[deployment.md](./deployment.md).
+[logo.md](./logo.md), [deployment.md](./deployment.md).
 
 ## Addresses and windows
 

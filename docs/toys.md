@@ -40,6 +40,20 @@ space between its rows gives way when names take a second line. The arm serves
 the coin board: a press on a column sends it there with a coin
 (`components/toys/armLink.ts`, the one place where two toys know each other).
 
+## The truck
+
+One truck from above, everywhere. In hundredths of a stroke: a load of 88 by 56 with
+corners of 8, a gap of 8, and a cab of 36 by 48 whose nose is an ellipse of 16 by 20. The
+round nose and the narrower cab say which way it drives. `Truck` in `kit.tsx` draws it,
+and the logo is made of two ([logo.md](./logo.md)).
+
+Four places draw their own, because their size follows the words or the weight. Change
+them together: `.rig` and `.truck` in `desk.css`, `.mail-truck` in `pane.css`, where the
+nose is flatter because the cab is so high, and the large truck in `Weighing.tsx`.
+
+The cab is a `path`. A rule for every `path` in a drawing also hits the trucks on it, so
+name the road: `svg > path`.
+
 ## Rules for a toy
 
 - Flat shapes in strokes (`--t`). `kit.tsx` has the parts: `Drawing`, `Truck`,

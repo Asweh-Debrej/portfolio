@@ -172,8 +172,11 @@ export function Weighing() {
           <svg viewBox="-1.12 -.33 2.24 .66" aria-hidden="true">
             <rect x="-1.1" y="-.31" width="1.52" height=".62" rx=".1" fill="#fff" />
             <rect x="-1" y="-.21" width="1.32" height=".42" rx=".05" fill="#00a565" />
-            <rect x=".5" y="-.31" width=".5" height=".62" rx=".15" fill="#ffd01f" />
-            <rect x=".72" y="-.23" width=".13" height=".46" rx=".05" fill="#16130c" />
+            <path
+              d="M.59-.265H.8A.2.22 0 0 1 1-.045V.045A.2.22 0 0 1 .8.265H.59A.09.09 0 0 1 .5.175V-.175A.09.09 0 0 1 .59-.265Z"
+              fill="#ffd01f"
+            />
+            <rect x=".7" y="-.2" width=".12" height=".4" rx=".05" fill="#16130c" />
           </svg>
         </button>
       </div>

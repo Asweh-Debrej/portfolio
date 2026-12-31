@@ -73,11 +73,11 @@ export function Drawing({ w, h, children, className }: DrawingProps) {
 }
 
 /** A truck from above, nose to the right, one stroke of road wide. */
-export function Truck({ color, load = 0.9 }: { color: string; load?: number }) {
+export function Truck({ color, load = 0.88 }: { color: string; load?: number }) {
   return (
     <g fill={color}>
-      <rect x={0.24 - load} y="-.28" width={load} height=".56" rx=".12" />
-      <rect x=".31" y="-.28" width=".35" height=".56" rx=".13" />
+      <rect x={0.22 - load} y="-.28" width={load} height=".56" rx=".08" />
+      <path d="M.38-.24H.5A.16.2 0 0 1 .66-.04V.04A.16.2 0 0 1 .5.24H.38A.08.08 0 0 1 .3.16V-.16A.08.08 0 0 1 .38-.24Z" />
     </g>
   );
 }

@@ -29,6 +29,7 @@
 .rig {
   --rig: 34px;
   display: inline-flex;
+  align-items: center;
   gap: 0.09em;
   width: max-content;
   max-width: 100%;
@@ -38,7 +39,7 @@
 .rig span,
 .rig i {
   height: var(--rig);
-  border-radius: calc(0.22 * var(--rig));
+  border-radius: calc(0.15 * var(--rig));
   background: var(--c);
   color: var(--ci);
 }
@@ -50,9 +51,14 @@
   white-space: nowrap;
   transition: transform 0.28s var(--ease) 30ms;
 }
+/* The cab is a little narrower than the load and round in front, like `Truck` in `kit.tsx`. */
 .rig i {
   flex: none;
-  width: calc(0.52 * var(--rig));
+  width: calc(0.56 * var(--rig));
+  height: calc(0.86 * var(--rig));
+  border-radius: calc(0.14 * var(--rig)) calc(0.28 * var(--rig)) calc(0.28 * var(--rig))
+    calc(0.14 * var(--rig)) / calc(0.14 * var(--rig)) calc(0.36 * var(--rig))
+    calc(0.36 * var(--rig)) calc(0.14 * var(--rig));
   transition: transform 0.28s var(--ease);
 }
 /* It pulls away: the cab first, then the load. */
@@ -494,7 +500,18 @@ a:is(:hover, :focus-visible) > .rig span {
   font-weight: 800;
   letter-spacing: -0.02em;
 }
-.floor-home svg {
+.floor-home .logo {
+  flex: none;
+  width: 0.98em;
+  fill: currentColor;
+}
+/* On the narrowest screens the four words need the room more. */
+@media (max-width: 349.98px) {
+  .floor-home .logo {
+    display: none;
+  }
+}
+.floor-home .arrow {
   display: none;
   width: 0.95em;
   fill: none;
@@ -586,8 +603,9 @@ a:is(:hover, :focus-visible) > .rig span {
 }
 .truck span,
 .truck i {
-  height: max(32px, 0.62 * var(--t));
-  border-radius: calc(0.14 * var(--t));
+  --high: max(32px, 0.62 * var(--t));
+  height: var(--high);
+  border-radius: calc(0.15 * var(--high));
   transition: background 0.2s;
 }
 .truck span {
@@ -598,7 +616,11 @@ a:is(:hover, :focus-visible) > .rig span {
 }
 .truck i {
   flex: none;
-  width: max(16px, 0.36 * var(--t));
+  width: calc(0.56 * var(--high));
+  height: calc(0.86 * var(--high));
+  border-radius: calc(0.14 * var(--high)) calc(0.28 * var(--high)) calc(0.28 * var(--high))
+    calc(0.14 * var(--high)) / calc(0.14 * var(--high)) calc(0.36 * var(--high))
+    calc(0.36 * var(--high)) calc(0.14 * var(--high));
   background: var(--c);
   box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--on) 30%, var(--c));
 }
@@ -793,10 +815,11 @@ a:is(:hover, :focus-visible) > .rig span {
   }
   /* Under an open page: the way home on the left, and three others on the right. A work
      leaves out the resume, which is one step further. */
-  .desk[data-open] .floor-home > :is(svg, span + span) {
+  .desk[data-open] .floor-home > :is(.arrow, span + span) {
     display: block;
   }
   .floor-home > span > span,
+  .desk[data-open] .floor-home > .logo,
   .desk[data-open] .floor-home > span:first-of-type,
   .desk[data-open] .floor-pages a[aria-current],
   .desk[data-open]:not([data-open="contact"], [data-open="projects"], [data-open="about"])

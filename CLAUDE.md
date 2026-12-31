@@ -34,6 +34,7 @@ npm run lint         # eslint, flat config
 npm run typecheck    # tsc --noEmit
 npm run test         # vitest (jsdom)
 npm run build        # produces ./out/
+npm run gen:logo     # icons and colours of the logo, from brand/
 npm run gen:og       # link previews and the pieces in All work, after a build. Needs Playwright, see the script
 npx prettier --check app components lib content tests scripts docs
 ```
@@ -50,6 +51,8 @@ npx prettier --check app components lib content tests scripts docs
 | `components/figures/`     | Drawings that cannot be operated                       |
 | `components/evidence/`    | Screenshots: details, rows, viewer                     |
 | `components/Choice.tsx`   | Answers to choose from. The only thing that draws them |
+| `components/Logo.tsx`     | The small mark beside the name                         |
+| `brand/`                  | The logo and its source. The icons in `app/` come from here |
 | `content/`                | About, resume, project MDX. See `docs/content.md`      |
 | `resume/`                 | LaTeX source for `public/resume.pdf`                   |
 | `lib/workspace/`          | Rules about windows and addresses, no React            |
@@ -77,6 +80,7 @@ npx prettier --check app components lib content tests scripts docs
 
 - "Is this good enough" / "What is already known to be weak" → [`docs/quality-standard.md`](docs/quality-standard.md) and [`docs/quality-baseline.md`](docs/quality-baseline.md).
 - "Why does it look like this" → [`docs/design.md`](docs/design.md). Read it before changing anything visible.
+- "The logo and the icons" → [`docs/logo.md`](docs/logo.md).
 - "How is it built" → [`docs/architecture.md`](docs/architecture.md).
 - "The toys and the road" → [`docs/toys.md`](docs/toys.md).
 - "What stands inside a window" → [`docs/windows.md`](docs/windows.md), and [`docs/instruments.md`](docs/instruments.md) for what can be operated.
@@ -108,6 +112,7 @@ In CSS:
 - A `fieldset` with a visible `legend` paints its background from the middle of the legend. `Choice` is a `div` with a role for that reason.
 - An image with `width: auto` and `height: auto` takes no room before it has loaded, whatever its attributes say. Give it a width and an `aspect-ratio`.
 - The road ends at a fixed place, in strokes, and small text does not shrink below 15 px. What stands above the end has a height and shares what is left (`.small` in `desk.css`).
+- The cab of a truck is a `path`. A rule for every `path` in a drawing with trucks on it hits their cabs too: write `svg > path`.
 - `::after` paints over a positioned sibling that has no `z-index`.
 - `scroll-snap-type` and the browser's own scrolling leave a focused item in a row cut off. `Screens.tsx` scrolls it in.
 - An absolutely placed child makes its scroll container scroll unless something between them is `position: relative`.

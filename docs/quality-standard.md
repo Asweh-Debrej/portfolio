@@ -509,6 +509,18 @@ something that runs, and the sentence about it follows. Reviewers found pages th
 begin with a paragraph alike. The cost is that the status and the role are not the
 first thing to read, so the status is also written on the road above the window.
 
+**2026-12-31, the logo is two trucks that pass each other.** The owner asked for two
+trucks, one above the other, driving opposite ways, and chose this one over the same two
+with flush lanes, which are closer to the sign for a dashboard. A third idea, the trucks in
+a bend, looked like the letter D and was dropped before that. It replaces the letter "a".
+The cost is that it needs a second drawing for small sizes and is less clear there. The
+rest is in [logo.md](./logo.md).
+
+**2026-12-31, one truck everywhere, with a front.** The cab was a smaller block, so only
+its place said which way a truck drove. Now it is narrower than the load and round in
+front, on the desk as in the logo. The owner saw both on the running site first. The cost
+is that four places still draw their own ([toys.md](./toys.md)).
+
 **2026-12-31, one field for choices.** A black pill meant "chosen", "to choose" and "do
 it". Now answers share a dark field and the chosen one is yellow, and a pill alone is a
 button. `components/Choice.tsx` is the only place that draws it.

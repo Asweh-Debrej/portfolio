@@ -24,7 +24,7 @@ views differed the lower one was recorded. The two numbers cannot be compared.
 | Interaction and motion | 15% | 8 | Everything runs by mouse, touch and keyboard, and slow phones are unproven |
 | Content and project presentation | 10% | 7 | Every fact has a source, and few works can show what they changed |
 | Responsive and accessibility | 10% | 8 | Clean in every automatic check, with no real device or screen reader yet |
-| Engineering and performance | 10% | 9 | 129 kB, complete without scripts, 300 tests |
+| Engineering and performance | 10% | 9 | 129 kB, complete without scripts, 303 tests |
 
 Weighted: 1.60 + 1.60 + 1.05 + 1.20 + 0.70 + 0.80 + 0.90 = 7.85, recorded as 7.8.
 
@@ -62,6 +62,8 @@ more exact. There was no round after that.
 
 - Looked at in five paints and at 14 sizes from 320x568 to 2560x1080. No text touches
   another text, the road or a toy that is not its own.
+- The logo and the new truck came after the reviews and have no score of their own. The
+  logo is weakest under 28 px, where it can pass for the sign of a dashboard.
 - The art director gave 7 in round 4. Of the reasons named then, a sliced preview, a
   crowded title in narrow windows and a weak end of the desk are gone.
 - **To reach 9:** larger pieces of the real screens on TruckScale, Toolkit and Heavy
@@ -106,7 +108,7 @@ more exact. There was no round after that.
 ### Engineering and performance: 9
 
 - First Load JS for `/` is 129 kB with twenty toys, under the ceiling of 130 kB.
-- 300 tests, among them the ported maths against vectors of its source repositories.
+- 303 tests, among them the ported maths against vectors of its source repositories.
 - Every page is complete without JavaScript.
 
 ## Blockers

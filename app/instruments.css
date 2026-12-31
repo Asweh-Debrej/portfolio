@@ -96,7 +96,7 @@
 .day-road svg + svg {
   display: none;
 }
-.day-road path {
+.day-road svg > path {
   fill: none;
 }
 .day-road .marks {

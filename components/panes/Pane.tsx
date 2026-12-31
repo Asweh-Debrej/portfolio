@@ -8,7 +8,7 @@ import {
   useRef,
 } from "react";
 import type { Desk } from "@/components/desk/useDesk";
-import { isStill } from "@/components/toys/kit";
+import { isStill, Truck } from "@/components/toys/kit";
 import { clamp, type PaneState, type Rect } from "@/lib/workspace/panes";
 import { getPlace } from "@/lib/workspace/places";
 import { isWide } from "@/lib/workspace/wide";
@@ -176,8 +176,7 @@ export function Pane({ state, desk, slot, of }: Props) {
           aria-label={`Move ${name}. Arrow keys move it, with Shift they resize it`}
         >
           <svg viewBox="-.74 -.34 1.48 .68" aria-hidden="true">
-            <rect x="-.66" y="-.28" width=".9" height=".56" rx=".12" />
-            <rect x=".31" y="-.28" width=".35" height=".56" rx=".13" />
+            <Truck color="var(--truck, #fff)" />
           </svg>
         </button>
         {/* Written on the road. The line under the first thing in the window says it in full. */}

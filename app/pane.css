@@ -594,7 +594,7 @@
   color: var(--ink);
 }
 .mail-truck > * {
-  border-radius: 16px;
+  border-radius: 14px;
   background: var(--on);
 }
 .mail-truck label {
@@ -629,6 +629,9 @@
 .mail-truck a {
   display: grid;
   place-items: center;
+  align-self: center;
+  height: 88%;
+  border-radius: 14px 36% 36% 14px / 14px 26% 26% 14px;
   font-size: 1.25rem;
   font-weight: 800;
   transition: transform 0.28s var(--ease);

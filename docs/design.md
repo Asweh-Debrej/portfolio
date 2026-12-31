@@ -30,7 +30,8 @@ decorate? Decoration needs a better reason than looking good.
    it stands. The name above it is a link.
 2. **A truck with a name on its load means: this opens.** It is the only sign for
    it, on the desk, on the floor, in lists and at the end of a page. Nothing else
-   may look like a truck with a name (`components/panes/Rig.tsx`).
+   may look like a truck with a name (`components/panes/Rig.tsx`). The two trucks of the
+   logo carry no name and have the colour of the text beside them ([logo.md](./logo.md)).
 3. **One colour per work, everywhere.** A toy uses the colour of its work, black
    and white, and yellow for the one thing that is chosen or lit. Red is an alarm,
    unless red is the colour of the work.
